@@ -98,8 +98,58 @@ list.appendChild(section);
 render();
 </script>
 </body>
-  <section id="tft-info" style="padding:16px;color:white">
-  <h2>Live TFT Data</h2>
-  <p>Champion database connection will be added here.</p>
+<section id="tft-info" style="padding:16px;color:white">
+  <h2>Live TFT Champions</h2>
+  <p id="tft-status">Loading champions...</p>
+  <div id="tft-champions"></div>
 </section>
+
+<script>
+async function loadTFTChampions() {
+  const status = document.getElementById("tft-status");
+  const list = document.getElementById("tft-champions");
+
+  try {
+    const response = await fetch(
+      "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) throw new Error("Data unavailable");
+
+    const data = await response.json();
+    const sets = data.setData || [];
+    const currentSet = sets[sets.length - 1];
+
+    if (!currentSet || !currentSet.champions) {
+      throw new Error("Champion data unavailable");
+    }
+
+    list.innerHTML = "";
+
+    currentSet.champions.forEach(champ => {
+      const card = document.createElement("div");
+      card.style.padding = "10px";
+      card.style.margin = "8px 0";
+      card.style.background = "#252a3a";
+      card.style.borderRadius = "10px";
+
+      card.textContent =
+        champ.name + " | Cost: " + champ.cost;
+
+      list.appendChild(card);
+    });
+
+    status.textContent =
+      "Current Set: " + (currentSet.name || "TFT") +
+      " | Champions: " + currentSet.champions.length;
+
+  } catch (error) {
+    status.textContent =
+      "Could not load live data. Please check your internet connection.";
+  }
+}
+
+loadTFTChampions();
+</script>
 </html>
