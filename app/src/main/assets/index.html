@@ -1,101 +1,58 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TFT META</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101522;color:#f5f6fa;font-family:Arial,sans-serif}
-header{padding:22px;background:#192438;text-align:center;border-bottom:1px solid #34445d}
-h1{margin:0;color:#e9bd65;letter-spacing:2px}
-header p{color:#aab8ca;margin-bottom:0}
-nav{display:flex;overflow:auto;background:#182236}
-nav button{flex:1;min-width:85px;padding:15px 8px;background:none;border:0;color:#cbd5e1;font-weight:bold}
-nav button.active{color:#e9bd65;border-bottom:3px solid #e9bd65}
-main{padding:16px;max-width:900px;margin:auto}
-h2{color:#e9bd65}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filters button{padding:10px 17px;border:1px solid #46536b;border-radius:9px;background:#202d43;color:white}
-.filters button.active{background:#e9bd65;color:#182236}
-.search{width:100%;padding:13px;border-radius:9px;border:1px solid #46536b;background:#202d43;color:white}
-.tier{display:flex;gap:12px;align-items:flex-start;margin:14px 0;background:#1a2639;border-radius:12px;padding:13px}
-.tier-label{width:43px;min-width:43px;height:43px;display:grid;place-items:center;border-radius:8px;font-size:23px;font-weight:bold;color:#101522}
-.S{background:#e9bd65}.A{background:#8acb9b}.B{background:#75a9e8}.C{background:#c18ad7}
-.champs{display:flex;flex-wrap:wrap;gap:8px}
-.champ{background:#293951;border-radius:8px;padding:11px 13px;font-size:14px}
-.note{color:#93a3b8;font-size:12px;margin-top:22px}
-</style>
-</head>
-<body>
-<header>
-<h1>⚔ TFT META</h1>
-<p>Teamfight Tactics Strategy Center</p>
-</header>
-<nav>
-<button class="active">Tier List</button>
-<button onclick="alert('Comps coming soon')">Comps</button>
-<button onclick="alert('Items coming soon')">Items</button>
-<button onclick="alert('Augments coming soon')">Augments</button>
-</nav>
-<main>
-<h2>Champion Tier List</h2>
-<p>Current Set · Champion Rankings</p>
-<input class="search" id="search" placeholder="Search champion..." oninput="render()">
-<div class="filters">
-<button class="active" onclick="filter('ALL',this)">All</button>
-<button onclick="filter('S',this)">S Tier</button>
-<button onclick="filter('A',this)">A Tier</button>
-<button onclick="filter('B',this)">B Tier</button>
-<button onclick="filter('C',this)">C Tier</button>
-</div>
-<div id="list"></div>
-<p class="note">Demo rankings only. Live statistical rankings are not connected yet.</p>
-</main>
+<section id="real-champions" style="padding:16px;color:white">
+  <h2>Real TFT Champions</h2>
+  <p id="champion-status">Loading champions...</p>
+  <div id="champion-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px"></div>
+</section>
+
 <script>
-const champions=[
-{n:"Example Champion 1",t:"S"},
-{n:"Example Champion 2",t:"S"},
-{n:"Example Champion 3",t:"A"},
-{n:"Example Champion 4",t:"A"},
-{n:"Example Champion 5",t:"B"},
-{n:"Example Champion 6",t:"B"},
-{n:"Example Champion 7",t:"C"}
-];
-let selected="ALL";
-function filter(t,b){
-selected=t;
-document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-render();
+async function loadRealChampions() {
+  const status = document.getElementById("champion-status");
+  const grid = document.getElementById("champion-grid");
+
+  try {
+    const versionsResponse = await fetch(
+      "https://ddragon.leagueoflegends.com/api/versions.json"
+    );
+    const versions = await versionsResponse.json();
+    const version = versions[0];
+
+    const response = await fetch(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_us/champion.json`
+    );
+    const data = await response.json();
+
+    const champions = Object.values(data.data);
+
+    grid.innerHTML = "";
+
+    champions.forEach(champion => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:#202d43;padding:12px;border-radius:12px;text-align:center";
+
+      const image = document.createElement("img");
+      image.src =
+        `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${champion.image.full}`;
+      image.alt = champion.name;
+      image.style.cssText =
+        "width:75px;height:75px;border-radius:10px";
+
+      const name = document.createElement("p");
+      name.textContent = champion.name;
+
+      card.append(image, name);
+      grid.appendChild(card);
+    });
+
+    status.textContent =
+      `${champions.length} champions loaded · Data Dragon ${version}`;
+
+  } catch (error) {
+    status.textContent =
+      "Could not load champions. Please check your internet connection.";
+  }
 }
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=document.getElementById("list");
-list.innerHTML="";
-["S","A","B","C"].forEach(t=>{
-let items=champions.filter(c=>c.t===t&&
-(selected==="ALL"||selected===t)&&c.n.toLowerCase().includes(q));
-if(!items.length)return;
-let section=document.createElement("div");
-section.className="tier";
-let label=document.createElement("div");
-label.className="tier-label "+t;
-label.textContent=t;
-let champs=document.createElement("div");
-champs.className="champs";
-items.forEach(c=>{
-let item=document.createElement("div");
-item.className="champ";
-item.textContent=c.n;
-champs.appendChild(item);
-});
-section.append(label,champs);
-list.appendChild(section);
-});
-}
-render();
+
+loadRealChampions();
 </script>
-</body>
-</html>
