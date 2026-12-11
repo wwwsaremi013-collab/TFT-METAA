@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>TFT META</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#f4f5fa;font-family:Arial,sans-serif}
+header{padding:22px;background:#1b2940}
+header h1{margin:0;color:#e9c66c;font-size:28px}
+header p{color:#aebbd0}
+nav{display:flex;overflow-x:auto;background:#182238;position:sticky;top:0}
+nav button{background:none;color:#b9c5dc;border:0;padding:15px;white-space:nowrap}
+nav button.active{color:#f2d27b;border-bottom:3px solid #e6c46b}
+main{padding:14px;max-width:850px;margin:auto}
+.page{display:none}.page.active{display:block}
+.panel{background:#1b263b;padding:16px;border-radius:13px;margin:14px 0}
+h2{font-size:20px;color:#f0d17a}
+h3{margin:8px 0}
+.muted{color:#aab5ca;font-size:13px;line-height:1.5}
+select,input{background:#101827;color:white;border:1px solid #52617b;padding:12px;border-radius:8px;width:100%;margin:7px 0}
+.tier{display:grid;grid-template-columns:45px 1fr;gap:12px;margin:10px 0}
+.grade{display:grid;place-items:center;border-radius:8px;font-weight:bold;font-size:21px;color:#111}
+.S{background:#e8c35e}.A{background:#69b8a2}.B{background:#76a4d5}.C{background:#b18acb}
+.item{background:#293852;padding:12px;border-radius:8px;margin:8px 0}
+.champ{display:inline-block;background:#293852;padding:9px;border-radius:7px;margin:4px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0}
+.hex{aspect-ratio:1;background:#34445f;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;text-align:center;font-size:10px;padding:2px}
+.hex.carry{background:#a67d36}.hex.tank{background:#367e78}
+footer{text-align:center;color:#8391a9;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚔ TFT META</h1>
+<p>Teamfight Tactics Strategy Companion</p>
+<p class="muted">Current Set • Strategy Dashboard</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('tiers',this)">Tier List</button>
+<button onclick="showPage('comps',this)">Comps</button>
+<button onclick="showPage('early',this)">Early Game</button>
+<button onclick="showPage('items',this)">Items</button>
+<button onclick="showPage('augments',this)">Augments</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="panel">
+<h2>Welcome to TFT META</h2>
+<p>Your companion for smarter Teamfight Tactics decisions.</p>
+<p class="muted">Explore team compositions, champions, items and augments.</p>
+</div>
+<div class="panel">
+<h2>Meta Overview</h2>
+<p class="muted">Demo data only. Live statistics connection is not yet configured.</p>
+<div class="tier"><div class="grade S">S</div><div><b>Top Tier</b><p class="muted">Highest priority strategies</p></div></div>
+<div class="tier"><div class="grade A">A</div><div><b>Strong Tier</b><p class="muted">Reliable alternatives</p></div></div>
+<div class="tier"><div class="grade B">B</div><div><b>Average Tier</b><p class="muted">Situational strategies</p></div></div>
+<div class="tier"><div class="grade C">C</div><div><b>Low Tier</b><p class="muted">Needs specific conditions</p></div></div>
+</div>
+</section>
+
+<section id="tiers" class="page">
+<div class="panel">
+<h2>Champion Tier List</h2>
+<p class="muted">Example rankings. Not live patch statistics.</p>
+<input id="search" placeholder="Search champion..." oninput="filterChampions()">
+<div id="champions">
+<div class="tier champion"><div class="grade S">S</div><div><b>Example Carry</b><p class="muted">High priority damage dealer</p></div></div>
+<div class="tier champion"><div class="grade A">A</div><div><b>Example Tank</b><p class="muted">Strong frontline</p></div></div>
+<div class="tier champion"><div class="grade B">B</div><div><b>Example Support</b><p class="muted">Situational utility</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="comps" class="page">
+<div class="panel">
+<h2>Team Compositions</h2>
+<label>Filter by tier</label>
+<select id="tierFilter" onchange="filterComps()">
+<option value="all">All tiers</option>
+<option>S</option><option>A</option><option>B</option><option>C</option>
+</select>
+<label>Filter by augment</label>
+<select id="augmentFilter" onchange="filterComps()">
+<option value="all">All augments</option>
+<option>Combat</option><option>Economy</option><option>Items</option>
+</select>
+<label>Filter by champion</label>
+<input id="champFilter" placeholder="Champion name..." oninput="filterComps()">
+<div id="compList">
+<div class="item comp" data-tier="S" data-augment="Combat" data-champ="Example Carry">
+<h3><span class="grade S">S</span> Example Carry Composition</h3>
+<p>Carry: Example Carry</p><p>Frontline: Example Tank</p>
+<p class="muted">Example strategy. Current set data not connected.</p>
+</div>
+<div class="item comp" data-tier="A" data-augment="Economy" data-champ="Example Mage">
+<h3><span class="grade A">A</span> Example Mage Composition</h3>
+<p>Carry: Example Mage</p><p>Frontline: Example Guardian</p>
+<p class="muted">Example strategy. Current set data not connected.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Board Positioning</h2>
+<p class="muted">Illustrative hex board. Gold = carry, teal = tank.</p>
+<div class="board">
+<div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div>
+<div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div>
+<div class="hex"></div><div class="hex"></div><div class="hex tank">Tank</div><div class="hex tank">Tank</div><div class="hex tank">Tank</div><div class="hex"></div><div class="hex"></div>
+<div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex carry">Carry</div><div class="hex"></div><div class="hex"></div><div class="hex"></div>
+</div>
+</div>
+</section>
+
+<section id="early" class="page">
+<div class="panel">
+<h2>Early Game Guide</h2>
+<div class="item"><h3>1. Strong opener</h3><p>Use your strongest upgraded champions instead of forcing a final composition too early.</p></div>
+<div class="item"><h3>2. Hold flexible units</h3><p>Keep possible carry and frontline options while scouting your shop.</p></div>
+<div class="item"><h3>3. Plan your transition</h3><p>Move items to your final carry when you find the right units.</p></div>
+<div class="item"><h3>4. Leveling</h3><p>Leveling decisions depend on the current patch, economy and game state.</p></div>
+</div>
+</section>
+
+<section id="items" class="page">
+<div class="panel">
+<h2>Item Recommendations</h2>
+<div class="item"><h3>Carry Items</h3><p>Infinity Edge • Last Whisper • Giant Slayer</p></div>
+<div class="item"><h3>Tank Items</h3><p>Warmog's Armor • Gargoyle Stoneplate • Dragon's Claw</p></div>
+<p class="muted">Generic examples only. Actual best items depend on champion and current set.</p>
+</div>
+</section>
+
+<section id="augments" class="page">
+<div class="panel">
+<h2>Augment Guide</h2>
+<label>Choose augment category</label>
+<select id="augCat">
+<option>Combat</option><option>Economy</option><option>Items</option>
+</select>
+<div class="item"><h3>Combat Augments</h3><p>Improve damage, survivability or team strength.</p></div>
+<div class="item"><h3>Economy Augments</h3><p>Improve gold income, interest or leveling flexibility.</p></div>
+<div class="item"><h3>Item Augments</h3><p>Improve item access and equipment strength.</p></div>
+<p class="muted">Augment recommendations and win-rate comparisons require a live data source.</p>
+</div>
+</section>
+</main>
+
+<footer>
+TFT META • Unofficial fan-made strategy companion
+</footer>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+window.scrollTo(0,0);
+}
+function filterChampions(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.champion').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'grid':'none';
+});
+}
+function filterComps(){
+let tier=document.getElementById('tierFilter').value;
+let aug=document.getElementById('augmentFilter').value;
+let champ=document.getElementById('champFilter').value.toLowerCase();
+document.querySelectorAll('.comp').forEach(c=>{
+let okTier=tier==='all'||c.dataset.tier===tier;
+let okAug=aug==='all'||c.dataset.augment===aug;
+let okChamp=c.dataset.champ.toLowerCase().includes(champ)||champ==='';
+c.style.display=okTier&&okAug&&okChamp?'block':'none';
+});
+}
+</script>
+</body>
+</html>
