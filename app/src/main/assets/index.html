@@ -224,6 +224,31 @@ champions.forEach(champ => {
       card.appendChild(info);
       list.appendChild(card);
     });
+    
+    // Load current TFT items
+    const itemResponse = await fetch(
+      "https://ddragon.leagueoflegends.com/cdn/" +
+      version + "/data/en_US/tft-item.json"
+    );
+
+    if (!itemResponse.ok) {
+      throw new Error("TFT item data unavailable");
+    }
+
+    const itemResult = await itemResponse.json();
+    const itemSelect = document.getElementById("comp-item");
+
+    itemSelect.innerHTML = "";
+
+    Object.values(itemResult.data || {})
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = item.name;
+        itemSelect.appendChild(option);
+      });
+
 
     status.textContent =
       "Live TFT data | Version: " + version +
