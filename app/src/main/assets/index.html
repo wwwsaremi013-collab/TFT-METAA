@@ -98,6 +98,33 @@ list.appendChild(section);
 render();
 </script>
 
+<section id="comp-filters" style="padding:16px;margin:16px;background:#192438;border-radius:12px;color:white">
+  <h2 style="color:#e9bd65">Find Your Best Comp</h2>
+  <p style="color:#aab8ca">Filter comps by your preferred choices</p>
+
+  <label>Champion</label>
+  <input id="comp-champion" placeholder="Search champion..." style="width:100%;padding:12px;margin:8px 0 16px;border-radius:8px">
+
+  <label>Item</label>
+  <select id="comp-item" disabled style="width:100%;padding:12px;margin:8px 0 16px">
+    <option>Item data not connected yet</option>
+  </select>
+
+  <label>Augment</label>
+  <select id="comp-augment" disabled style="width:100%;padding:12px;margin:8px 0 16px">
+    <option>Augment data not connected yet</option>
+  </select>
+
+  <label>Trait</label>
+  <select id="comp-trait" disabled style="width:100%;padding:12px;margin:8px 0 16px">
+    <option>Trait data not connected yet</option>
+  </select>
+
+  <p style="color:#93a3b8;font-size:12px">
+    Filters will become active when the real comp database is connected.
+  </p>
+</section>
+
 <section id="tft-info" style="padding:16px;color:white">
   <h2>Live TFT Champions</h2>
   <p id="tft-status">Loading champions...</p>
