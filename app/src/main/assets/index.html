@@ -169,6 +169,25 @@ async function loadTFTChampions() {
 
     const result = await response.json();
     const champions = Object.values(result.data || {});
+    const championInput = document.getElementById("comp-champion");
+
+let championList = document.getElementById("champion-suggestions");
+
+if (!championList) {
+  championList = document.createElement("datalist");
+  championList.id = "champion-suggestions";
+  document.body.appendChild(championList);
+}
+
+championInput.setAttribute("list", "champion-suggestions");
+
+championList.innerHTML = "";
+
+champions.forEach(champ => {
+  const option = document.createElement("option");
+  option.value = champ.name;
+  championList.appendChild(option);
+});
 
     if (!champions.length) {
       throw new Error("No champions found");
@@ -220,4 +239,4 @@ loadTFTChampions();
 </script>
 </body>
 </html>
-</html>
+
