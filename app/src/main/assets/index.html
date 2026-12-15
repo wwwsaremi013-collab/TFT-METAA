@@ -361,6 +361,10 @@ function filterComps() {
   const augmentSelect = document.getElementById("comp-augment");
   const selectedAugments = Array.from(augmentSelect.selectedOptions)
     .map(option => option.value.toLowerCase());
+  const traitSelect = document.getElementById("comp-trait");
+
+const selectedTraits = Array.from(traitSelect.selectedOptions)
+  .map(option => option.value.toLowerCase());
 
   document.querySelectorAll(".comp-card").forEach(card => {
     const text = card.textContent.toLowerCase();
@@ -374,17 +378,23 @@ function filterComps() {
     const augmentsMatch = selectedAugments.every(augment =>
       text.includes(augment)
     );
-
-    card.style.display =
-      championMatch && itemsMatch && augmentsMatch
-        ? "block"
-        : "none";
+const traitsMatch = selectedTraits.every(trait =>
+  text.includes(trait)
+);card.style.display =
+  championMatch &&
+  itemsMatch &&
+  augmentsMatch &&
+  traitsMatch
+    ? "block"
+    : "none";
   });
 }
 document.getElementById("comp-item")
   .addEventListener("change", filterComps);
 
 document.getElementById("comp-augment")
+  .addEventListener("change", filterComps);
+  document.getElementById("comp-trait")
   .addEventListener("change", filterComps);
 }
 
