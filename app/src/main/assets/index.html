@@ -272,6 +272,66 @@ champions.forEach(champ => {
           .includes(searchText);
       });
     });
+    
+    // Load TFT augments
+    const augmentResponse = await fetch(
+      "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
+    );
+
+    if (!augmentResponse.ok) {
+      throw new Error("Augment data unavailable");
+    }
+
+    const augmentData = await augmentResponse.json();
+    const augmentSelect = document.getElementById("comp-augment");
+    const augmentSearch = document.getElementById("augment-search");
+
+    augmentSelect.innerHTML = "";
+
+    const augmentList = [];
+
+    function findAugments(obj) {
+      if (!obj || typeof obj !== "object") return;
+
+      if (Array.isArray(obj)) {
+        obj.forEach(findAugments);
+        return;
+      }
+
+      Object.values(obj).forEach(findAugments);
+
+      if (
+        obj.apiName &&
+        obj.name &&
+        /augment/i.test(
+          String(obj.apiName) + " " + String(obj.name)
+        )
+      ) {
+        augmentList.push(obj.name);
+      }
+    }
+
+    findAugments(augmentData);
+
+    [...new Set(augmentList)]
+      .sort((a, b) => a.localeCompare(b))
+      .forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        augmentSelect.appendChild(option);
+      });
+
+    augmentSearch.addEventListener("input", function () {
+      const query = this.value.toLowerCase().trim();
+
+      Array.from(augmentSelect.options).forEach(option => {
+        option.hidden = !option.textContent
+          .toLowerCase()
+          .includes(query);
+      });
+    });
+
     status.textContent =
       "Live TFT data | Version: " + version +
       " | Champions: " + champions.length;
