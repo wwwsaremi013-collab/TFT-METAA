@@ -255,7 +255,17 @@ champions.forEach(champ => {
         itemSelect.appendChild(option);
       });
 
+    const itemSearch = document.getElementById("item-search");
 
+    itemSearch.addEventListener("input", function () {
+      const searchText = this.value.toLowerCase().trim();
+
+      Array.from(itemSelect.options).forEach(option => {
+        option.hidden = !option.textContent
+          .toLowerCase()
+          .includes(searchText);
+      });
+    });
     status.textContent =
       "Live TFT data | Version: " + version +
       " | Champions: " + champions.length;
