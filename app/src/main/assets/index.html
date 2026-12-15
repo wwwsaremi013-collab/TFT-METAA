@@ -346,13 +346,20 @@ champions.forEach(champ => {
     status.textContent =
       "Could not load TFT data. Please try again later.";
   }
-  function filterComps() {
+
+document.getElementById("comp-champion")
+  .addEventListener("input", filterComps);
+function filterComps() {
   const champion = document
     .getElementById("comp-champion")
     .value.toLowerCase().trim();
 
   const itemSelect = document.getElementById("comp-item");
   const selectedItems = Array.from(itemSelect.selectedOptions)
+    .map(option => option.value.toLowerCase());
+
+  const augmentSelect = document.getElementById("comp-augment");
+  const selectedAugments = Array.from(augmentSelect.selectedOptions)
     .map(option => option.value.toLowerCase());
 
   document.querySelectorAll(".comp-card").forEach(card => {
@@ -364,15 +371,20 @@ champions.forEach(champ => {
       text.includes(item)
     );
 
+    const augmentsMatch = selectedAugments.every(augment =>
+      text.includes(augment)
+    );
+
     card.style.display =
-      championMatch && itemsMatch ? "block" : "none";
+      championMatch && itemsMatch && augmentsMatch
+        ? "block"
+        : "none";
   });
 }
-
-document.getElementById("comp-champion")
-  .addEventListener("input", filterComps);
-
 document.getElementById("comp-item")
+  .addEventListener("change", filterComps);
+
+document.getElementById("comp-augment")
   .addEventListener("change", filterComps);
 }
 
