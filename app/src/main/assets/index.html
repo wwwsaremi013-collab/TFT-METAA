@@ -338,6 +338,41 @@ champions.forEach(champ => {
       });
     });
 
+    // Load current TFT traits
+    const traitResponse = await fetch(
+      "https://ddragon.leagueoflegends.com/cdn/" +
+      version + "/data/en_US/tft-trait.json"
+    );
+
+    if (!traitResponse.ok) {
+      throw new Error("TFT trait data unavailable");
+    }
+
+    const traitResult = await traitResponse.json();
+    const traitSelect = document.getElementById("comp-trait");
+    const traitSearch = document.getElementById("trait-search");
+
+    traitSelect.innerHTML = "";
+
+    Object.values(traitResult.data || {})
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach(trait => {
+        const option = document.createElement("option");
+        option.value = trait.name;
+        option.textContent = trait.name;
+        traitSelect.appendChild(option);
+      });
+
+    traitSearch.addEventListener("input", function () {
+      const searchText = this.value.toLowerCase().trim();
+
+      Array.from(traitSelect.options).forEach(option => {
+        option.hidden = !option.textContent
+          .toLowerCase()
+          .includes(searchText);
+      });
+    });
+
     status.textContent =
       "Live TFT data | Version: " + version +
       " | Champions: " + champions.length;
