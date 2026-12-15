@@ -40,63 +40,6 @@ h2{color:#e9bd65}
 <button onclick="alert('Augments coming soon')">Augments</button>
 </nav>
 <main>
-<h2>Champion Tier List</h2>
-<p>Current Set · Champion Rankings</p>
-<input class="search" id="search" placeholder="Search champion..." oninput="render()">
-<div class="filters">
-<button class="active" onclick="filter('ALL',this)">All</button>
-<button onclick="filter('S',this)">S Tier</button>
-<button onclick="filter('A',this)">A Tier</button>
-<button onclick="filter('B',this)">B Tier</button>
-<button onclick="filter('C',this)">C Tier</button>
-</div>
-<div id="list"></div>
-<p class="note">Demo rankings only. Live statistical rankings are not connected yet.</p>
-</main>
-<script>
-const champions=[
-{n:"Example Champion 1",t:"S"},
-{n:"Example Champion 2",t:"S"},
-{n:"Example Champion 3",t:"A"},
-{n:"Example Champion 4",t:"A"},
-{n:"Example Champion 5",t:"B"},
-{n:"Example Champion 6",t:"B"},
-{n:"Example Champion 7",t:"C"}
-];
-let selected="ALL";
-function filter(t,b){
-selected=t;
-document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-render();
-}
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=document.getElementById("list");
-list.innerHTML="";
-["S","A","B","C"].forEach(t=>{
-let items=champions.filter(c=>c.t===t&&
-(selected==="ALL"||selected===t)&&c.n.toLowerCase().includes(q));
-if(!items.length)return;
-let section=document.createElement("div");
-section.className="tier";
-let label=document.createElement("div");
-label.className="tier-label "+t;
-label.textContent=t;
-let champs=document.createElement("div");
-champs.className="champs";
-items.forEach(c=>{
-let item=document.createElement("div");
-item.className="champ";
-item.textContent=c.n;
-champs.appendChild(item);
-});
-section.append(label,champs);
-list.appendChild(section);
-});
-}
-render();
-</script>
 
 <section id="comp-filters" style="padding:16px;margin:16px;background:#192438;border-radius:12px;color:white">
   <h2 style="color:#e9bd65">Find Your Best Comp</h2>
@@ -142,7 +85,29 @@ render();
     Filters will become active when the real comp database is connected.
   </p>
 </section>
+<section id="comp-list" style="padding:16px;margin:16px;background:#192438;border-radius:12px;color:white">
+  <h2 style="color:#e9bd65">Ranked Meta Comps</h2>
+  <p style="color:#aab8ca">Set 19 · Patch 19.1b · Diamond+</p>
 
+  <div class="comp-card">
+    <h3> S Tier · Bodyguard Jax & Nasus</h3>
+    <p>Carry: Jax</p>
+    <p>Items: Titan's Resolve, Spear of Shojin, Bloodthirster</p>
+    <p>Average Place: 4.07 · Top 4: 56.6%</p>
+  </div>
+
+  <div class="comp-card">
+    <h3>S Tier · Pentakill Kayle & Yorick</h3>
+    <p>Carry: Kayle</p>
+    <p>Items: Jeweled Gauntlet, Guinsoo's Rageblade, Striker's Flail</p>
+    <p>Average Place: 4.19 · Top 4: 56.9%</p>
+  </div>
+
+  <div class="comp-card">
+    <h3>S Tier · Rock Aurora & Alistar</h3>
+    <p>Set 19 · Ranked Comp</p>
+  </div>
+</section>
 <section id="tft-info" style="padding:16px;color:white">
   <h2>Live TFT Champions</h2>
   <p id="tft-status">Loading champions...</p>
@@ -381,6 +346,34 @@ champions.forEach(champ => {
     status.textContent =
       "Could not load TFT data. Please try again later.";
   }
+  function filterComps() {
+  const champion = document
+    .getElementById("comp-champion")
+    .value.toLowerCase().trim();
+
+  const itemSelect = document.getElementById("comp-item");
+  const selectedItems = Array.from(itemSelect.selectedOptions)
+    .map(option => option.value.toLowerCase());
+
+  document.querySelectorAll(".comp-card").forEach(card => {
+    const text = card.textContent.toLowerCase();
+
+    const championMatch = !champion || text.includes(champion);
+
+    const itemsMatch = selectedItems.every(item =>
+      text.includes(item)
+    );
+
+    card.style.display =
+      championMatch && itemsMatch ? "block" : "none";
+  });
+}
+
+document.getElementById("comp-champion")
+  .addEventListener("input", filterComps);
+
+document.getElementById("comp-item")
+  .addEventListener("change", filterComps);
 }
 
 loadTFTChampions();
