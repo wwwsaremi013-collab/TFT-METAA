@@ -1,0 +1,32 @@
+
+name: Update TFT Meta Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  update-meta:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build ranked compositions
+        run: python tools/build_meta.py
+
+      - name: Upload composition data
+        uses: actions/upload-artifact@v4
+        with:
+          name: TFT-Meta-Data
+          path: meta_comps.json
