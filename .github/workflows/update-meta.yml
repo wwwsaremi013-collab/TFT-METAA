@@ -30,3 +30,4 @@ jobs:
         with:
           name: TFT-Meta-Data
           path: meta_comps.json
+          if-no-files-found: error
