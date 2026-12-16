@@ -304,6 +304,7 @@ function filterList(inputId,listId) {
   });
 }
 
+
 function renderList(id,data,baseUrl) {
   const container = document.getElementById(id);
   container.innerHTML = '';
@@ -315,17 +316,27 @@ function renderList(id,data,baseUrl) {
     const entry = document.createElement('div');
     entry.className = 'entry';
 
+    let imageUrl = '';
+
     if (item.image && item.image.full && baseUrl) {
+      imageUrl = baseUrl + encodeURIComponent(item.image.full);
+    }
+
+    if (imageUrl) {
       const img = document.createElement('img');
-      img.src = baseUrl + item.image.full;
+      img.src = imageUrl;
       img.alt = name;
       img.loading = 'lazy';
+      img.onerror = function() {
+        this.style.display = 'none';
+      };
       entry.appendChild(img);
     }
 
     const title = document.createElement('span');
     title.textContent = name;
     entry.appendChild(title);
+
     container.appendChild(entry);
   });
 
@@ -333,6 +344,7 @@ function renderList(id,data,baseUrl) {
     container.textContent = 'No data available.';
   }
 }
+
 
 async function loadGameData() {
   const status = document.getElementById('dataStatus');
