@@ -1,26 +1,40 @@
 
-name: Update TFT Meta Data
+name: Build TFT Meta APK
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * *"
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
-  update-meta:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
-          python-version: "3.12"
+          distribution: temurin
+          java-version: '17'
 
-      - name: Check TFT ranked data
-        run: python tools/build_meta.py
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TFT-Meta-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
