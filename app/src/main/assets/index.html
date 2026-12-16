@@ -227,45 +227,76 @@ function renderSection(listId,countId,items,kind){
   if(!container.children.length)container.textContent='No data available.';
 }
 
-function getBestSet(data){
-  const sets=Object.values(data.sets||{});
-  if(!sets.length)return data;
-  return sets.reduce((best,current)=>{
-    const score=s=>
-      (s.champions||[]).length+
-      (s.traits||[]).length+
-      (s.augments||[]).length+
-      (s.items||[]).length;
-    return score(current)>score(best)?current:best;
-  },sets[0]);
+
+function getBestSet(data) {
+  const sets = data.setData || [];
+
+  if (!sets.length) {
+    throw new Error('Set data not found');
+  }
+
+  const latestNumber = Math.max(...sets.map(s => Number(s.number) || 0));
+  const latestSets = sets.filter(s => Number(s.number) === latestNumber);
+
+  return latestSets.reduce((best, current) =>
+    (current.champions || []).length > (best.champions || []).length
+      ? current : best
+  );
 }
 
-async function loadGameData(){
-  const status=document.getElementById('dataStatus');
-  try{
-    const response=await fetch(DATA_URL);
-    if(!response.ok)throw new Error('Data request failed');
-    const data=await response.json();
-    const set=getBestSet(data);
+async function loadGameData() {
+  const status = document.getElementById('dataStatus');
 
-    const champions=set.champions||data.champions||[];
-    const items=set.items||data.items||[];
-    const augments=set.augments||data.augments||[];
-    const traits=set.traits||data.traits||[];
+  try {
+    const response = await fetch(DATA_URL);
+    if (!response.ok) throw new Error('Data request failed');
 
-    renderSection('championList','championCount',champions,'champion');
-    renderSection('itemList','itemCount',items,'item');
-    renderSection('augmentList','augmentCount',augments,'augment');
-    renderSection('traitList','traitCount',traits,'trait');
+    const data = await response.json();
+    const set = getBestSet(data);
 
-    status.textContent='GAME DATA LOADED · '+champions.length+' champions · '+items.length+' items · '+augments.length+' augments · '+traits.length+' traits. Ranked composition statistics are awaiting a verified source.';
-  }catch(error){
-    status.textContent='Game data could not be loaded. Check your internet connection and try again.';
-    ['championList','itemList','augmentList','traitList'].forEach(id=>{
-      document.getElementById(id).textContent='Data unavailable. Please try again later.';
+    const champions = set.champions || [];
+    const traits = set.traits || [];
+
+    const itemIds = new Set(set.items || []);
+    const augmentIds = new Set(set.augments || []);
+
+    const allItems = data.items || [];
+
+    const items = allItems.filter(item =>
+      item && item.apiName &&
+      itemIds.has(item.apiName) &&
+      !item.isAugment
+    );
+
+    const augments = allItems.filter(item =>
+      item && item.apiName &&
+      (augmentIds.has(item.apiName) || item.isAugment && augmentIds.has(item.apiName))
+    );
+
+    renderSection('championList', 'championCount', champions, 'champion');
+    renderSection('itemList', 'itemCount', items, 'item');
+    renderSection('augmentList', 'augmentCount', augments, 'augment');
+    renderSection('traitList', 'traitCount', traits, 'trait');
+
+    status.textContent =
+      'CURRENT SET ' + latestNumber +
+      ' · ' + champions.length + ' Champions' +
+      ' · ' + items.length + ' Items' +
+      ' · ' + augments.length + ' Augments' +
+      ' · ' + traits.length + ' Traits' +
+      ' · Ranked statistics awaiting verified data.';
+
+  } catch(error) {
+    console.error(error);
+    status.textContent = 'Game data could not be loaded. Please try again.';
+    ['championList','itemList','augmentList','traitList'].forEach(id => {
+      document.getElementById(id).textContent = 'Data unavailable.';
     });
   }
 }
+
+loadGameData();
+
 
 loadGameData();
 </script>
