@@ -4,402 +4,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TFT META</title>
+<meta name="theme-color" content="#10090b">
+<title>TFT META - Noxus</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101522;color:#f5f6fa;font-family:Arial,sans-serif}
-header{padding:22px;background:#192438;text-align:center;border-bottom:1px solid #34445d}
-h1{margin:0;color:#e9bd65;letter-spacing:2px}
-header p{color:#aab8ca;margin-bottom:0}
-nav{display:flex;overflow:auto;background:#182236}
-nav button{flex:1;min-width:85px;padding:15px 8px;background:none;border:0;color:#cbd5e1;font-weight:bold}
-nav button.active{color:#e9bd65;border-bottom:3px solid #e9bd65}
-main{padding:16px;max-width:900px;margin:auto}
-h2{color:#e9bd65}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filters button{padding:10px 17px;border:1px solid #46536b;border-radius:9px;background:#202d43;color:white}
-.filters button.active{background:#e9bd65;color:#182236}
-.search{width:100%;padding:13px;border-radius:9px;border:1px solid #46536b;background:#202d43;color:white}
-.tier{display:flex;gap:12px;align-items:flex-start;margin:14px 0;background:#1a2639;border-radius:12px;padding:13px}
-.tier-label{width:43px;min-width:43px;height:43px;display:grid;place-items:center;border-radius:8px;font-size:23px;font-weight:bold;color:#101522}
-.S{background:#e9bd65}.A{background:#8acb9b}.B{background:#75a9e8}.C{background:#c18ad7}
-.champs{display:flex;flex-wrap:wrap;gap:8px}
-.champ{background:#293951;border-radius:8px;padding:11px 13px;font-size:14px}
-.note{color:#93a3b8;font-size:12px;margin-top:22px}
+:root {
+  --bg:#10090b;
+  --panel:#1b1013;
+  --panel2:#261418;
+  --red:#9f2636;
+  --bright:#d74450;
+  --gold:#bd9958;
+  --text:#f1e8e4;
+  --muted:#a99a96;
+  --border:#563039;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:25px 18px 20px;
+  text-align:center;
+  background:linear-gradient(145deg,#32121a,#10090b 75%);
+  border-bottom:2px solid var(--gold);
+}
+.logo {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#e7c58b;
+  text-shadow:0 0 18px #9f2636;
+}
+.subtitle {
+  margin-top:8px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#c78d87;
+}
+nav {
+  display:flex;
+  overflow-x:auto;
+  background:#170d10;
+  border-bottom:1px solid var(--border);
+}
+nav button {
+  flex:1;
+  min-width:85px;
+  padding:15px 8px;
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-weight:bold;
+}
+nav button.active {
+  color:#f0c2a0;
+  border-bottom:3px solid var(--bright);
+  background:#281319;
+}
+main { padding:16px; max-width:850px; margin:auto; }
+h2 {
+  color:#e5c28a;
+  font-size:19px;
+  letter-spacing:1px;
+}
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.panel {
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+  margin:14px 0;
+  box-shadow:0 5px 18px #0005;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border:1px solid #63313a;
+  border-radius:6px;
+  background:#10090b;
+  color:var(--text);
+  font-size:14px;
+}
+select[multiple] { min-height:90px; }
+label {
+  display:block;
+  color:#d5b6a2;
+  font-size:12px;
+  margin-top:12px;
+}
+.primary {
+  width:100%;
+  padding:13px;
+  background:linear-gradient(90deg,#741b2a,#b52e40);
+  border:1px solid #d45a60;
+  border-radius:6px;
+  color:white;
+  font-weight:bold;
+  margin-top:12px;
+}
+.status {
+  color:#e5c28a;
+  font-size:12px;
+  border-left:3px solid var(--gold);
+  padding:10px;
+  background:#241519;
+  line-height:1.6;
+}
+.empty {
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.empty strong {
+  display:block;
+  color:#e5c28a;
+  font-size:17px;
+  margin-bottom:8px;
+}
+.hidden { display:none; }
+footer {
+  text-align:center;
+  padding:25px;
+  color:#806c69;
+  font-size:11px;
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>⚔ TFT META</h1>
-<p>Teamfight Tactics Strategy Center</p>
+  <div class="logo">⚔ TFT META ⚔</div>
+  <div class="subtitle">STRENGTH · HONOR · NOXUS</div>
 </header>
+
 <nav>
-<button class="active">Tier List</button>
-<button onclick="alert('Comps coming soon')">Comps</button>
-<button onclick="alert('Items coming soon')">Items</button>
-<button onclick="alert('Augments coming soon')">Augments</button>
+  <button class="active" onclick="showPage('comps',this)">COMPS</button>
+  <button onclick="showPage('champions',this)">CHAMPIONS</button>
+  <button onclick="showPage('items',this)">ITEMS</button>
+  <button onclick="showPage('augments',this)">AUGMENTS</button>
 </nav>
+
 <main>
-
-<section id="comp-filters" style="padding:16px;margin:16px;background:#192438;border-radius:12px;color:white">
-  <h2 style="color:#e9bd65">Find Your Best Comp</h2>
-  <p style="color:#aab8ca">Filter comps by your preferred choices</p>
-
-  <label>Champion</label>
-  <input id="comp-champion" placeholder="Search champion..." style="width:100%;padding:12px;margin:8px 0 16px;border-radius:8px">
-
-  <label>Item</label>
-  <input
-  id="item-search"
-  type="text"
-  placeholder="Search items..."
-  style="width:100%;padding:12px;margin:8px 0;border-radius:8px;box-sizing:border-box"
->
-  <select id="comp-item" multiple style="width:100%;padding:12px;margin:8px 0 16px">
-    <option>Item data not connected yet</option>
-  </select>
-
-  <label>Augment</label>
-  <input
-  id="augment-search"
-  type="text"
-  placeholder="Search augments..."
-  style="width:100%;padding:12px;margin:8px 0;border-radius:8px;box-sizing:border-box"
->
-  <select id="comp-augment" multiple style="width:100%;padding:12px;margin:8px 0 16px">
-    <option>Augment data not connected yet</option>
-  </select>
-
-  <label>Trait</label>
-  <input
-  id="trait-search"
-  type="text"
-  placeholder="Search traits..."
-  style="width:100%;padding:12px;margin:8px 0;border-radius:8px;box-sizing:border-box"
->
-  <select id="comp-trait" multiple style="width:100%;padding:12px;margin:8px 0 16px">
-    <option>Trait data not connected yet</option>
-  </select>
-
-  <p style="color:#93a3b8;font-size:12px">
-    Filters will become active when the real comp database is connected.
+<section id="comps">
+  <h2>NOXUS META COMPOSITIONS</h2>
+  <p class="description">
+    Discover the strongest team compositions based on ranked match data.
   </p>
-</section>
-<section id="comp-list" style="padding:16px;margin:16px;background:#192438;border-radius:12px;color:white">
-  <h2 style="color:#e9bd65">Ranked Meta Comps</h2>
-  <p style="color:#aab8ca">Set 19 · Patch 19.1b · Diamond+</p>
 
-  <div class="comp-card">
-    <h3> S Tier · Bodyguard Jax & Nasus</h3>
-    <p>Carry: Jax</p>
-    <p>Items: Titan's Resolve, Spear of Shojin, Bloodthirster</p>
-    <p>Average Place: 4.07 · Top 4: 56.6%</p>
+  <div class="panel">
+    <label>Search Champion</label>
+    <input id="championSearch" placeholder="Enter champion name...">
+
+    <label>Filter by Items</label>
+    <select id="itemFilter" multiple></select>
+
+    <label>Filter by Augments</label>
+    <select id="augmentFilter" multiple></select>
+
+    <label>Filter by Traits</label>
+    <select id="traitFilter" multiple></select>
+
+    <button class="primary" onclick="clearFilters()">CLEAR FILTERS</button>
   </div>
 
-  <div class="comp-card">
-    <h3>S Tier · Pentakill Kayle & Yorick</h3>
-    <p>Carry: Kayle</p>
-    <p>Items: Jeweled Gauntlet, Guinsoo's Rageblade, Striker's Flail</p>
-    <p>Average Place: 4.19 · Top 4: 56.9%</p>
+  <div class="status" id="dataStatus">
+    Ranked statistics have not been connected yet.
+    No unverified compositions or fabricated statistics are displayed.
   </div>
 
-  <div class="comp-card">
-    <h3>S Tier · Rock Aurora & Alistar</h3>
-    <p>Set 19 · Ranked Comp</p>
+  <div class="panel empty" id="compList">
+    <strong>THE NOXIAN ARMORY IS PREPARING</strong>
+    Verified ranked compositions will appear here when reliable match data is available.
   </div>
 </section>
-<section id="tft-info" style="padding:16px;color:white">
-  <h2>Live TFT Champions</h2>
-  <p id="tft-status">Loading champions...</p>
-  <div id="tft-champions"></div>
 
-  <a href="https://www.pivottft.com/stats/"
-     style="display:block;text-align:center;background:#7547d8;color:white;padding:14px;margin-top:18px;border-radius:10px;text-decoration:none;font-weight:bold;">
-     Open Live Meta Stats
-  </a>
+<section id="champions" class="hidden">
+  <h2>CHAMPION ARCHIVE</h2>
+  <p class="description">Champion information from TFT game data.</p>
+  <input id="championLookup" placeholder="Search champions..." oninput="searchList('championLookup','championList')">
+  <div class="panel" id="championList">Loading champions...</div>
 </section>
 
+<section id="items" class="hidden">
+  <h2>ITEM ARMORY</h2>
+  <p class="description">Explore available TFT items.</p>
+  <input id="itemLookup" placeholder="Search items..." oninput="searchList('itemLookup','itemList')">
+  <div class="panel" id="itemList">Loading items...</div>
+</section>
+
+<section id="augments" class="hidden">
+  <h2>AUGMENT ARCHIVE</h2>
+  <p class="description">Explore available TFT augments.</p>
+  <input id="augmentLookup" placeholder="Search augments..." oninput="searchList('augmentLookup','augmentList')">
+  <div class="panel" id="augmentList">Loading augments...</div>
+</section>
+</main>
+
+<footer>
+  TFT META · NOXUS EDITION
+</footer>
 
 <script>
-async function loadTFTChampions() {
-  const status = document.getElementById("tft-status");
-  const list = document.getElementById("tft-champions");
-
-  try {
-    status.textContent = "Loading latest TFT data...";
-
-    const versionsResponse = await fetch(
-      "https://ddragon.leagueoflegends.com/api/versions.json",
-      { cache: "no-store" }
-    );
-
-    if (!versionsResponse.ok) {
-      throw new Error("Version list unavailable");
-    }
-
-    const versions = await versionsResponse.json();
-    const version = versions[0];
-
-    const url =
-      "https://ddragon.leagueoflegends.com/cdn/" +
-      version + "/data/en_US/tft-champion.json";
-
-    const response = await fetch(url, { cache: "no-store" });
-
-    if (!response.ok) {
-      throw new Error("Champion data unavailable");
-    }
-
-    const result = await response.json();
-    const champions = Object.values(result.data || {});
-    const championInput = document.getElementById("comp-champion");
-
-let championList = document.getElementById("champion-suggestions");
-
-if (!championList) {
-  championList = document.createElement("datalist");
-  championList.id = "champion-suggestions";
-  document.body.appendChild(championList);
+function showPage(id,button) {
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
 }
 
-championInput.setAttribute("list", "champion-suggestions");
-
-championList.innerHTML = "";
-
-champions.forEach(champ => {
-  const option = document.createElement("option");
-  option.value = champ.name;
-  championList.appendChild(option);
-});
-
-    if (!champions.length) {
-      throw new Error("No champions found");
-    }
-
-    list.innerHTML = "";
-
-    champions.forEach(champ => {
-      const card = document.createElement("div");
-      card.style.cssText =
-        "display:flex;align-items:center;gap:12px;" +
-        "padding:10px;margin:8px 0;" +
-        "background:#252a3a;border-radius:10px;";
-
-      const icon = champ.image && champ.image.icon;
-
-      if (icon) {
-        const img = document.createElement("img");
-        img.src =
-          "https://ddragon.leagueoflegends.com/cdn/" +
-          version + "/img/tft-champion/" + icon;
-        img.width = 55;
-        img.height = 55;
-        img.style.borderRadius = "8px";
-        img.onerror = () => img.remove();
-        card.appendChild(img);
-      }
-
-      const info = document.createElement("div");
-      info.style.color = "white";
-      info.textContent =
-        champ.name + " | Cost: " + (champ.cost || "-");
-
-      card.appendChild(info);
-      list.appendChild(card);
-    });
-    
-    // Load current TFT items
-    const itemResponse = await fetch(
-      "https://ddragon.leagueoflegends.com/cdn/" +
-      version + "/data/en_US/tft-item.json"
-    );
-
-    if (!itemResponse.ok) {
-      throw new Error("TFT item data unavailable");
-    }
-
-    const itemResult = await itemResponse.json();
-    const itemSelect = document.getElementById("comp-item");
-
-    itemSelect.innerHTML = "";
-
-    Object.values(itemResult.data || {})
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach(item => {
-        const option = document.createElement("option");
-        option.value = item.name;
-        option.textContent = item.name;
-        itemSelect.appendChild(option);
-      });
-
-    const itemSearch = document.getElementById("item-search");
-
-    itemSearch.addEventListener("input", function () {
-      const searchText = this.value.toLowerCase().trim();
-
-      Array.from(itemSelect.options).forEach(option => {
-        option.hidden = !option.textContent
-          .toLowerCase()
-          .includes(searchText);
-      });
-    });
-    
-    // Load TFT augments
-    const augmentResponse = await fetch(
-      "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
-    );
-
-    if (!augmentResponse.ok) {
-      throw new Error("Augment data unavailable");
-    }
-
-    const augmentData = await augmentResponse.json();
-    const augmentSelect = document.getElementById("comp-augment");
-    const augmentSearch = document.getElementById("augment-search");
-
-    augmentSelect.innerHTML = "";
-
-    const augmentList = [];
-
-    function findAugments(obj) {
-      if (!obj || typeof obj !== "object") return;
-
-      if (Array.isArray(obj)) {
-        obj.forEach(findAugments);
-        return;
-      }
-
-      Object.values(obj).forEach(findAugments);
-
-      if (
-        obj.apiName &&
-        obj.name &&
-        /augment/i.test(
-          String(obj.apiName) + " " + String(obj.name)
-        )
-      ) {
-        augmentList.push(obj.name);
-      }
-    }
-
-    findAugments(augmentData);
-
-    [...new Set(augmentList)]
-      .sort((a, b) => a.localeCompare(b))
-      .forEach(name => {
-        const option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
-        augmentSelect.appendChild(option);
-      });
-
-    augmentSearch.addEventListener("input", function () {
-      const query = this.value.toLowerCase().trim();
-
-      Array.from(augmentSelect.options).forEach(option => {
-        option.hidden = !option.textContent
-          .toLowerCase()
-          .includes(query);
-      });
-    });
-
-    // Load current TFT traits
-    const traitResponse = await fetch(
-      "https://ddragon.leagueoflegends.com/cdn/" +
-      version + "/data/en_US/tft-trait.json"
-    );
-
-    if (!traitResponse.ok) {
-      throw new Error("TFT trait data unavailable");
-    }
-
-    const traitResult = await traitResponse.json();
-    const traitSelect = document.getElementById("comp-trait");
-    const traitSearch = document.getElementById("trait-search");
-
-    traitSelect.innerHTML = "";
-
-    Object.values(traitResult.data || {})
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach(trait => {
-        const option = document.createElement("option");
-        option.value = trait.name;
-        option.textContent = trait.name;
-        traitSelect.appendChild(option);
-      });
-
-    traitSearch.addEventListener("input", function () {
-      const searchText = this.value.toLowerCase().trim();
-
-      Array.from(traitSelect.options).forEach(option => {
-        option.hidden = !option.textContent
-          .toLowerCase()
-          .includes(searchText);
-      });
-    });
-
-    status.textContent =
-      "Live TFT data | Version: " + version +
-      " | Champions: " + champions.length;
-
-  } catch (error) {
-    status.textContent =
-      "Could not load TFT data. Please try again later.";
-  }
-
-document.getElementById("comp-champion")
-  .addEventListener("input", filterComps);
-function filterComps() {
-  const champion = document
-    .getElementById("comp-champion")
-    .value.toLowerCase().trim();
-
-  const itemSelect = document.getElementById("comp-item");
-  const selectedItems = Array.from(itemSelect.selectedOptions)
-    .map(option => option.value.toLowerCase());
-
-  const augmentSelect = document.getElementById("comp-augment");
-  const selectedAugments = Array.from(augmentSelect.selectedOptions)
-    .map(option => option.value.toLowerCase());
-  const traitSelect = document.getElementById("comp-trait");
-
-const selectedTraits = Array.from(traitSelect.selectedOptions)
-  .map(option => option.value.toLowerCase());
-
-  document.querySelectorAll(".comp-card").forEach(card => {
-    const text = card.textContent.toLowerCase();
-
-    const championMatch = !champion || text.includes(champion);
-
-    const itemsMatch = selectedItems.every(item =>
-      text.includes(item)
-    );
-
-    const augmentsMatch = selectedAugments.every(augment =>
-      text.includes(augment)
-    );
-const traitsMatch = selectedTraits.every(trait =>
-  text.includes(trait)
-);card.style.display =
-  championMatch &&
-  itemsMatch &&
-  augmentsMatch &&
-  traitsMatch
-    ? "block"
-    : "none";
+function clearFilters() {
+  document.getElementById('championSearch').value='';
+  ['itemFilter','augmentFilter','traitFilter'].forEach(id=>{
+    [...document.getElementById(id).options].forEach(o=>o.selected=false);
   });
 }
-document.getElementById("comp-item")
-  .addEventListener("change", filterComps);
 
-document.getElementById("comp-augment")
-  .addEventListener("change", filterComps);
-  document.getElementById("comp-trait")
-  .addEventListener("change", filterComps);
+function searchList(inputId,listId) {
+  const q=document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#'+listId+' .entry').forEach(el=>{
+    el.style.display=el.textContent.toLowerCase().includes(q)?'block':'none';
+  });
 }
 
-loadTFTChampions();
+async function loadGameData() {
+  const status=document.getElementById('dataStatus');
+  try {
+    const versions=await fetch('https://ddragon.leagueoflegends.com/api/versions.json').then(r=>r.json());
+    const version=versions[0];
+    const base='https://ddragon.leagueoflegends.com/cdn/'+version+'/data/en_US/';
+    const [champions,items,traits]=await Promise.all([
+      fetch(base+'tft-champion.json').then(r=>r.json()),
+      fetch(base+'tft-item.json').then(r=>r.json()),
+      fetch(base+'tft-trait.json').then(r=>r.json())
+    ]);
+    renderList('championList',champions.data);
+    renderList('itemList',items.data);
+    renderList('traitFilter',traits.data,true);
+    renderList('itemFilter',items.data,true);
+    status.textContent='Game data loaded. Ranked composition statistics are still awaiting a verified data source.';
+  } catch(e) {
+    status.textContent='Game data could not be loaded. Check your internet connection and try again.';
+  }
+}
+
+function renderList(id,data,selectMode=false) {
+  const el=document.getElementById(id);
+  if(selectMode) {
+    Object.values(data).forEach(item=>{
+      const option=document.createElement('option');
+      option.value=item.name;
+      option.textContent=item.name;
+      el.appendChild(option);
+    });
+  } else {
+    el.innerHTML='';
+    Object.values(data).forEach(item=>{
+      const div=document.createElement('div');
+      div.className='entry';
+      div.style.padding='9px 3px';
+      div.style.borderBottom='1px solid #563039';
+      div.textContent=item.name || item.displayName || '';
+      el.appendChild(div);
+    });
+  }
+}
+
+async function loadAugments() {
+  try {
+    const response=await fetch('https://raw.communitydragon.org/latest/cdragon/tft/en_us.json');
+    const data=await response.json();
+    const list=document.getElementById('augmentList');
+    list.innerHTML='';
+    const augments=data.sets ? Object.values(data.sets).flatMap(s=>s.augments||[]) : [];
+    augments.forEach(a=>{
+      const div=document.createElement('div');
+      div.className='entry';
+      div.style.padding='9px 3px';
+      div.style.borderBottom='1px solid #563039';
+      div.textContent=a.name || a.apiName || '';
+      list.appendChild(div);
+    });
+  } catch(e) {
+    document.getElementById('augmentList').textContent='Augment data unavailable.';
+  }
+}
+
+loadGameData();
+loadAugments();
 </script>
 </body>
 </html>
-
