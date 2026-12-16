@@ -252,7 +252,9 @@ async function loadGameData() {
     if (!response.ok) throw new Error('Data request failed');
 
     const data = await response.json();
+    console.log(data);
     const set = getBestSet(data);
+    const latestNumber = set.number;
 
     const champions = set.champions || [];
     const traits = set.traits || [];
