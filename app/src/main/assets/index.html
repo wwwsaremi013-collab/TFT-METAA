@@ -961,7 +961,9 @@ function renderDetailAugments(comp) {
   if (comp.augments && comp.augments.length) {
     const specific = document.createElement('p');
     specific.textContent =
-      'Composition-specific source suggestions: ' +
+      (comp.augment_source === 'heuristic'
+        ? 'Heuristic suggestions (not measured comp-specific stats): '
+        : 'Composition-specific source suggestions (NoxuTFT): ') +
       comp.augments.map(friendlyId).join(', ');
     container.appendChild(specific);
   } else {
