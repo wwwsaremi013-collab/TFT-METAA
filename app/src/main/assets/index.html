@@ -230,82 +230,155 @@ function renderSection(listId,countId,items,kind){
 
 
 
-function getBestSet(data) {
-  const sets = Array.isArray(data.setData) ? data.setData : [];
 
-  const candidates = sets.filter(s =>
-    Number(s.number) === 19
-  );
+function renderRiotList(listId, countId, payload, kind, version) {
+  const container = document.getElementById(listId);
+  container.innerHTML = '';
 
-  if (!candidates.length) {
-    throw new Error('Set 19 data not found');
+  const items = Object.values(payload.data || {});
+  const folders = {
+    champion: 'tft-champion',
+    item: 'tft-item',
+    augment: 'tft-augment',
+    trait: 'tft-trait'
+  };
+
+  const seen = new Set();
+
+  items.forEach(item => {
+    const name = cleanText(item.name || item.id);
+    if (!name || seen.has(name.toLowerCase())) return;
+    seen.add(name.toLowerCase());
+
+    const entry = document.createElement('div');
+    entry.className = 'entry';
+
+    const image = item.image || {};
+    const file = kind === 'champion'
+      ? (image.icon || image.full)
+      : image.full;
+
+    if (file) {
+      const img = document.createElement('img');
+      const folder = image.group || folders[kind];
+
+      img.src =
+        'https://ddragon.leagueoflegends.com/cdn/' +
+        version + '/img/' + folder + '/' + encodeURIComponent(file);
+
+      img.alt = name;
+      img.loading = 'lazy';
+      img.onerror = () => { img.style.display = 'none'; };
+
+      entry.appendChild(img);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'entry-info';
+
+    const title = document.createElement('div');
+    title.className = 'entry-name';
+    title.textContent = name;
+    info.appendChild(title);
+
+    const description = document.createElement('div');
+    description.className = 'entry-desc';
+
+    if (kind === 'champion' && item.cost) {
+      description.textContent = 'Cost: ' + item.cost;
+    } else {
+      description.textContent = cleanText(
+        item.description || item.desc || ''
+      );
+    }
+
+    if (description.textContent) {
+      info.appendChild(description);
+    }
+
+    entry.appendChild(info);
+    container.appendChild(entry);
+  });
+
+  document.getElementById(countId).textContent =
+    container.children.length + ' entries loaded';
+
+  if (!container.children.length) {
+    container.textContent = 'No data available.';
   }
-
-  return candidates.reduce((best, current) =>
-    (current.champions || []).length >
-    (best.champions || []).length
-      ? current
-      : best
-  );
 }
-
-
 
 async function loadGameData() {
   const status = document.getElementById('dataStatus');
 
   try {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error('Data request failed');
-
-    const data = await response.json();
-    console.log(data);
-    const set = getBestSet(data);
-    const latestNumber = set.number;
-
-    const champions = set.champions || [];
-    const traits = set.traits || [];
-
-    const itemIds = new Set(set.items || []);
-    const augmentIds = new Set(set.augments || []);
-
-    const allItems = data.items || [];
-
-    const items = allItems.filter(item =>
-      item && item.apiName &&
-      itemIds.has(item.apiName) &&
-      !item.isAugment
+    const versionResponse = await fetch(
+      'https://ddragon.leagueoflegends.com/api/versions.json'
     );
 
-    const augments = allItems.filter(item =>
-      item && item.apiName &&
-      (augmentIds.has(item.apiName) || item.isAugment && augmentIds.has(item.apiName))
-    );
+    if (!versionResponse.ok) {
+      throw new Error('Could not load Data Dragon versions');
+    }
 
-    renderSection('championList', 'championCount', champions, 'champion');
-    renderSection('itemList', 'itemCount', items, 'item');
-    renderSection('augmentList', 'augmentCount', augments, 'augment');
-    renderSection('traitList', 'traitCount', traits, 'trait');
+    const versions = await versionResponse.json();
+    const version = versions[0];
+
+    if (!version) throw new Error('No game version found');
+
+    const base =
+      'https://ddragon.leagueoflegends.com/cdn/' +
+      version + '/data/en_US/';
+
+    async function getFile(file) {
+      const response = await fetch(base + file);
+      if (!response.ok) {
+        throw new Error(file + ' failed: HTTP ' + response.status);
+      }
+      return response.json();
+    }
+
+    const [champions, items, augments, traits] =
+      await Promise.all([
+        getFile('tft-champion.json'),
+        getFile('tft-item.json'),
+        getFile('tft-augments.json'),
+        getFile('tft-trait.json')
+      ]);
+
+    const datasets = [
+      ['championList', 'championCount', champions, 'champion'],
+      ['itemList', 'itemCount', items, 'item'],
+      ['augmentList', 'augmentCount', augments, 'augment'],
+      ['traitList', 'traitCount', traits, 'trait']
+    ];
+
+    datasets.forEach(([listId, countId, payload, kind]) => {
+      if (!payload.data || !Object.keys(payload.data).length) {
+        throw new Error(kind + ' data is empty');
+      }
+
+      renderRiotList(listId, countId, payload, kind, version);
+    });
 
     status.textContent =
-      'CURRENT SET ' + latestNumber +
-      ' · ' + champions.length + ' Champions' +
-      ' · ' + items.length + ' Items' +
-      ' · ' + augments.length + ' Augments' +
-      ' · ' + traits.length + ' Traits' +
-      ' · Ranked statistics awaiting verified data.';
+      'LIVE TFT SET DATA LOADED · Data Dragon ' + version +
+      ' · Champions: ' + Object.keys(champions.data).length +
+      ' · Items: ' + Object.keys(items.data).length +
+      ' · Augments: ' + Object.keys(augments.data).length +
+      ' · Traits: ' + Object.keys(traits.data).length +
+      ' · Ranked composition statistics are awaiting a verified source.';
 
   } catch(error) {
     console.error(error);
     status.textContent = 'ERROR: ' + error.message;
-    ['championList','itemList','augmentList','traitList'].forEach(id => {
-      document.getElementById(id).textContent = 'Data unavailable.';
-    });
+
+    ['championList', 'itemList', 'augmentList', 'traitList']
+      .forEach(id => {
+        document.getElementById(id).textContent =
+          'Data unavailable: ' + error.message;
+      });
   }
 }
-
-loadGameData();
-
 
 loadGameData();
 </script>
