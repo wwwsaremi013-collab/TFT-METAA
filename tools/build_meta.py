@@ -159,10 +159,11 @@ def parse_noxu_augments(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
     with urllib.request.urlopen(request, timeout=10) as response:
         page = response.read().decode("utf-8", "ignore")
-    heading = re.search(r"Augments to look for", page, re.I)
-    if not heading:
+    headings = list(re.finditer(r"Augments to look for", page, re.I))
+    if not headings:
         return []
-    tail = page[heading.end():]
+    # The first occurrence can be a descriptive link; the last is the section heading.
+    tail = page[headings[-1].end():]
     next_section = re.search(r"<h[1-3]\b", tail, re.I)
     section = tail[:next_section.start()] if next_section else tail[:16000]
     result = []
@@ -172,7 +173,7 @@ def parse_noxu_augments(url):
     for chunk in anchors:
         plain = html.unescape(re.sub(r"<[^>]+>", " ", chunk))
         plain = re.sub(r"\bImage\b", " ", plain, flags=re.I)
-        plain = re.sub(r"\b[ SABC ]\b$", "", plain).strip()
+        plain = re.sub(r"\s+[SABC]$", "", plain).strip()
         plain = re.sub(r"\s+", " ", plain).strip()
         if plain and len(plain) < 70 and plain.lower() not in ("image", "icon"):
             if plain not in result:
