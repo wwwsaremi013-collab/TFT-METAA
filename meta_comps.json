@@ -4,7 +4,7 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T20:23:07.166000+00:00",
+  "updated_at": "2026-12-17T20:24:43.556000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1964539,
@@ -164,7 +164,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+",
+        "Hold the Line",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Boxing Lessons"
       ],
       "headliners": [],
       "star_units": [
@@ -337,7 +344,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "High Rolling",
+        "Cloning",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Champ Delivery+",
+        "Feeling Lucky+",
+        "Heroic Grab Bag"
       ],
       "headliners": [],
       "star_units": [
@@ -527,7 +541,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Feeling Lucky+",
+        "Kick Start",
+        "Patience Is A Virtue",
+        "Slightly Magic Roll",
+        "Advanced Loan+"
       ],
       "headliners": [],
       "star_units": [
@@ -713,7 +734,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Feeling Lucky+",
+        "Advanced Loan+"
       ],
       "headliners": [],
       "star_units": [
@@ -887,7 +915,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Epic Rolldown",
+        "Big Grab Bag",
+        "Wand Overflow",
+        "Calculated Loss",
+        "Mad Science",
+        "Rolling For Days",
+        "Commerce Core",
+        "Patient Study"
       ],
       "headliners": [],
       "star_units": [],
@@ -1056,7 +1091,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Construct a Companion",
+        "Armed and Generous",
+        "Cloning",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Champ Delivery+",
+        "Heroic Grab Bag",
+        "Heroic Grab Bag+"
       ],
       "headliners": [],
       "star_units": [
@@ -1243,7 +1285,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Bonus Gifts",
+        "Bonus Gifts+",
+        "Bodyguard Training",
+        "Swordsmith II",
+        "Sword Overflow",
+        "Epic Rolldown",
+        "Hold the Line",
+        "Mad Science"
       ],
       "headliners": [],
       "star_units": [],
@@ -1422,7 +1471,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Expedition",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Glass Cannon",
+        "Glass Cannon II",
+        "Immortalized in Theater",
+        "Patient Study"
       ],
       "headliners": [],
       "star_units": [],
@@ -1595,7 +1651,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Epic Rolldown",
+        "Big Grab Bag",
+        "Wand Overflow",
+        "Rolling For Days",
+        "Commerce Core",
+        "Patient Study",
+        "Slammin'+",
+        "Slice of Life"
       ],
       "headliners": [],
       "star_units": [],
@@ -1766,7 +1829,11 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Bonus Gifts",
+        "Bonus Gifts+",
+        "Bodyguard Training",
+        "Swordsmith II",
+        "Sword Overflow"
       ],
       "headliners": [],
       "star_units": [],
@@ -1940,7 +2007,11 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Flowing Tears",
+        "Big Grab Bag",
+        "Hold the Line",
+        "Wand Overflow",
+        "Small Grab Bag"
       ],
       "headliners": [],
       "star_units": [],
@@ -2112,7 +2183,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Fighter Flight II",
+        "Fighter Flight",
+        "Cloning",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Carve a Path",
+        "Champ Delivery+",
+        "Glass Cannon"
       ],
       "headliners": [],
       "star_units": [
@@ -2283,7 +2361,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Double Trouble",
+        "Cloning",
+        "Wand Overflow"
       ],
       "headliners": [],
       "star_units": [
@@ -2458,7 +2538,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Light up the Sky",
+        "Verticality",
+        "Verticality II",
+        "Verticality III",
+        "Our Hearts Aligned",
+        "Fighter Apprentice",
+        "Epic Rolldown",
+        "Rolling For Days"
       ],
       "headliners": [],
       "star_units": [],
@@ -2630,7 +2717,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Promised Protection",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Buried Treasures III",
+        "Commerce Core",
+        "Cybernetic Uplink",
+        "Patient Study",
+        "Slammin'+"
       ],
       "headliners": [],
       "star_units": [],
@@ -2798,7 +2892,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Trait Ladder",
+        "All That Shimmers",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Patient Study",
+        "Slammin'+",
+        "Slice of Life"
       ],
       "headliners": [],
       "star_units": [],
@@ -3119,7 +3220,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Missed Connections",
+        "Weight The Worth",
+        "Bite Marks"
       ],
       "headliners": [],
       "star_units": [
@@ -3301,7 +3404,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Champ Delivery+",
+        "Heroic Grab Bag",
+        "Heroic Grab Bag+",
+        "Heroic Grab Bag++",
+        "Patience Is A Virtue",
+        "Team Building"
       ],
       "headliners": [],
       "star_units": [
@@ -3472,7 +3582,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Flowing Tears",
+        "Big Grab Bag",
+        "Hold the Line",
+        "Wand Overflow",
+        "Small Grab Bag",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core"
       ],
       "headliners": [],
       "star_units": [],
@@ -3790,7 +3907,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Missed Connections",
+        "Big Solo",
+        "Punch Line"
       ],
       "headliners": [],
       "star_units": [
@@ -4150,7 +4269,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Champ Delivery+",
+        "Heroic Grab Bag",
+        "Heroic Grab Bag+",
+        "Heroic Grab Bag++",
+        "Patience Is A Virtue",
+        "Team Building"
       ],
       "headliners": [],
       "star_units": [
@@ -4328,7 +4454,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Champ Delivery+",
+        "Heroic Grab Bag",
+        "Heroic Grab Bag+",
+        "Heroic Grab Bag++",
+        "Patience Is A Virtue",
+        "Team Building"
       ],
       "headliners": [],
       "star_units": [
@@ -4505,7 +4638,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Hold the Line",
+        "The Drop",
+        "Twin Guardians",
+        "Boxing Lessons",
+        "Missed Connections",
+        "Spirit Of Redemption",
+        "Arcane Viktor-y",
+        "Ascension"
       ],
       "headliners": [],
       "star_units": [
@@ -4684,7 +4824,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Epic Rolldown",
+        "Big Grab Bag",
+        "Wand Overflow",
+        "Rolling For Days",
+        "The Trait Tree",
+        "The Trait Tree+",
+        "Commerce Core",
+        "Patient Study"
       ],
       "headliners": [],
       "star_units": [],
@@ -4861,7 +5008,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Pandora's Bench",
+        "reroll.exe",
+        "Rare Collection",
+        "Bonus Gifts",
+        "Bonus Gifts+",
+        "Prismatic Ticket",
+        "Cloning",
+        "All That Shimmers"
       ],
       "headliners": [],
       "star_units": [
@@ -5048,7 +5202,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Flowing Tears",
+        "Big Grab Bag",
+        "Hold the Line",
+        "Wand Overflow",
+        "Small Grab Bag",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core"
       ],
       "headliners": [],
       "star_units": [],
@@ -5223,7 +5384,13 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Feeling Lucky+",
+        "Missed Connections",
+        "Advanced Loan+",
+        "Dancin' n' Prancin'",
+        "K/DA Circlet"
       ],
       "headliners": [],
       "star_units": [
@@ -5558,7 +5725,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Champ Delivery+",
+        "Heroic Grab Bag",
+        "Heroic Grab Bag+",
+        "Heroic Grab Bag++",
+        "Team Building",
+        "Tibbers! I Can't See the Stage"
       ],
       "headliners": [],
       "star_units": [
@@ -5731,7 +5905,11 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Bonus Gifts",
+        "Bonus Gifts+",
+        "Bodyguard Training",
+        "Swordsmith II",
+        "Sword Overflow"
       ],
       "headliners": [],
       "star_units": [],
@@ -6884,7 +7062,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Flowing Tears",
+        "Big Grab Bag",
+        "Hold the Line",
+        "Wand Overflow",
+        "Small Grab Bag",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core"
       ],
       "headliners": [],
       "star_units": [],
@@ -7058,7 +7243,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Fighter Flight II",
+        "Fighter Flight",
+        "Cloning"
       ],
       "headliners": [],
       "star_units": [],
@@ -7219,7 +7406,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Feeling Lucky+",
+        "Kick Start"
       ],
       "headliners": [],
       "star_units": [
@@ -7382,7 +7576,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+"
       ],
       "headliners": [],
       "star_units": [
@@ -7548,7 +7744,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Upward Mobility",
+        "Level Up!",
+        "Invested++",
+        "Invested+",
+        "Rolling For Days",
+        "Feeling Lucky+",
+        "Slammin'+",
+        "Slice of Life"
       ],
       "headliners": [],
       "star_units": [],
@@ -8025,7 +8228,11 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Flowing Tears",
+        "Big Grab Bag",
+        "Hold the Line",
+        "Wand Overflow",
+        "Small Grab Bag"
       ],
       "headliners": [],
       "star_units": [],
@@ -8194,7 +8401,11 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Bonus Gifts",
+        "Bonus Gifts+",
+        "Bodyguard Training",
+        "Swordsmith II",
+        "Sword Overflow"
       ],
       "headliners": [],
       "star_units": [
@@ -8355,7 +8566,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Patient Study",
+        "Slammin'+",
+        "Slice of Life",
+        "Money Hungry",
+        "Money Hungry+"
       ],
       "headliners": [],
       "star_units": [],
@@ -8523,7 +8741,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Hold the Line",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Boxing Lessons",
+        "Feeling Lucky+",
+        "Glass Cannon",
+        "Glass Cannon II"
       ],
       "headliners": [],
       "star_units": [
@@ -8839,7 +9064,7 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Retribution"
       ],
       "headliners": [],
       "star_units": [],
@@ -9495,7 +9720,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Small Squad",
+        "Cloning",
+        "Trade Sector",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Feeling Lucky+",
+        "Kick Start"
       ],
       "headliners": [],
       "star_units": [
@@ -9992,7 +10224,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Double Trouble",
+        "Cloning",
+        "Wand Overflow"
       ],
       "headliners": [],
       "star_units": [
@@ -10625,7 +10859,14 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Expedition",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Glass Cannon",
+        "Glass Cannon II",
+        "Immortalized in Theater",
+        "Patient Study"
       ],
       "headliners": [],
       "star_units": [],
@@ -10782,7 +11023,9 @@
         }
       ],
       "augments": [
-        "augments chapter"
+        "Early Learnings",
+        "NO SCOUT NO PIVOT",
+        "Cloning"
       ],
       "headliners": [],
       "star_units": [
