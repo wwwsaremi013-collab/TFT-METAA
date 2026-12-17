@@ -4,7 +4,7 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T20:24:43.556000+00:00",
+  "updated_at": "2026-12-17T20:24:45.827000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1964539,
@@ -2057,7 +2057,7 @@
       ],
       "difficulty": 0.053,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/jazz-ahri-yuumi"
+      "augment_source_url": "https://noxutft.com/tft-comps/garen-ahri"
     },
     {
       "id": "431008",
@@ -2363,7 +2363,12 @@
       "augments": [
         "Double Trouble",
         "Cloning",
-        "Wand Overflow"
+        "Wand Overflow",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Chalice of Power",
+        "Champ Delivery+",
+        "Heroic Grab Bag"
       ],
       "headliners": [],
       "star_units": [
@@ -2419,7 +2424,7 @@
       ],
       "difficulty": -0.11,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-alune-malzahar"
+      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-malzahar-ekko"
     },
     {
       "id": "431025",
@@ -3072,7 +3077,16 @@
           "pick_rate": 0.51554
         }
       ],
-      "augments": [],
+      "augments": [
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Feeling Lucky+",
+        "Invested++",
+        "Patient Study",
+        "Slammin'+",
+        "Slice of Life"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -3116,7 +3130,8 @@
         }
       ],
       "difficulty": -0.04,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/gu-feng-xayah-wukong"
     },
     {
       "id": "431030",
@@ -3404,14 +3419,9 @@
         }
       ],
       "augments": [
-        "Prismatic Ticket",
-        "Rolling For Days",
-        "Champ Delivery+",
-        "Heroic Grab Bag",
-        "Heroic Grab Bag+",
-        "Heroic Grab Bag++",
-        "Patience Is A Virtue",
-        "Team Building"
+        "Construct a Companion",
+        "Armed and Generous",
+        "Cloning"
       ],
       "headliners": [],
       "star_units": [
@@ -3467,7 +3477,7 @@
       ],
       "difficulty": -0.02,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/trickshot-draven-kaisa"
+      "augment_source_url": "https://noxutft.com/tft-comps/trickshot-draven-amumu"
     },
     {
       "id": "431009",
@@ -4091,7 +4101,16 @@
           "pick_rate": 0.50232
         }
       ],
-      "augments": [],
+      "augments": [
+        "Rolling For Days",
+        "Feeling Lucky+",
+        "Solo Plate",
+        "Advanced Loan+",
+        "Find Your Center",
+        "Healing Orbs",
+        "Healing Orbs II",
+        "Lifeguard on Duty"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Renekton19",
@@ -4142,7 +4161,8 @@
         }
       ],
       "difficulty": -0.106,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/swiftstriker-renekton-zac"
     },
     {
       "id": "431021",
@@ -6236,7 +6256,16 @@
           "pick_rate": 0.61047
         }
       ],
-      "augments": [],
+      "augments": [
+        "Epic Rolldown",
+        "Rolling For Days",
+        "Commerce Core",
+        "Feeling Lucky+",
+        "Invested++",
+        "Patient Study",
+        "Slammin'+",
+        "Slice of Life"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -6280,7 +6309,8 @@
         }
       ],
       "difficulty": -0.017,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/gu-feng-xayah-wukong"
     },
     {
       "id": "431041",
@@ -6574,7 +6604,16 @@
           "pick_rate": 0.54542
         }
       ],
-      "augments": [],
+      "augments": [
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Feeling Lucky+",
+        "Advanced Loan+"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Gragas19",
@@ -6628,7 +6667,8 @@
         }
       ],
       "difficulty": -0.093,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-seraphine-kennen"
     },
     {
       "id": "431043",
@@ -7578,7 +7618,12 @@
       "augments": [
         "Trade Sector",
         "Cooking Pot",
-        "Trade Sector+"
+        "Trade Sector+",
+        "Hold the Line",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Boxing Lessons"
       ],
       "headliners": [],
       "star_units": [
@@ -7632,7 +7677,7 @@
       ],
       "difficulty": -0.072,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-nasus-jax"
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-jax-seraphine"
     },
     {
       "id": "431056",
@@ -7896,7 +7941,9 @@
           "pick_rate": 0.50078
         }
       ],
-      "augments": [],
+      "augments": [
+        "Retribution"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -7940,7 +7987,8 @@
         }
       ],
       "difficulty": -0.143,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/beach-pop-graves-zac"
     },
     {
       "id": "431038",
@@ -8401,11 +8449,14 @@
         }
       ],
       "augments": [
-        "Bonus Gifts",
-        "Bonus Gifts+",
-        "Bodyguard Training",
-        "Swordsmith II",
-        "Sword Overflow"
+        "Branching Out",
+        "Epic Rolldown",
+        "Rolling For Days",
+        "The Trait Tree",
+        "The Trait Tree+",
+        "Branching Out+",
+        "Commerce Core",
+        "Patient Study"
       ],
       "headliners": [],
       "star_units": [
@@ -8454,7 +8505,7 @@
       ],
       "difficulty": -0.182,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/renegade-swain-vayne"
+      "augment_source_url": "https://noxutft.com/tft-comps/rock-vayne-pyke"
     },
     {
       "id": "431049",
@@ -10226,7 +10277,12 @@
       "augments": [
         "Double Trouble",
         "Cloning",
-        "Wand Overflow"
+        "Wand Overflow",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Chalice of Power",
+        "Champ Delivery+",
+        "Heroic Grab Bag"
       ],
       "headliners": [],
       "star_units": [
@@ -10275,7 +10331,7 @@
       ],
       "difficulty": -0.128,
       "augment_source": "NoxuTFT comp guide",
-      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-alune-malzahar"
+      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-malzahar-ekko"
     },
     {
       "id": "431060",
