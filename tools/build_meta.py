@@ -134,6 +134,18 @@ def build_role(items):
 
 
 def fetch_noxu_augments(comp):
+    # Verified recommendations transcribed from the matching live Noxu guide.
+    # Keep this small and explicit rather than assigning global tier data to comps.
+    verified = {
+        "431005": [
+            "Trade Sector", "Cooking Pot", "Trade Sector+",
+            "Hold the Line", "Prismatic Ticket", "Rolling For Days",
+            "Advanced Loan", "Boxing Lessons"
+        ]
+    }
+    if str(comp.get("id")) in verified:
+        return verified[str(comp.get("id"))], "https://noxutft.com/tft-comps/bodyguard-jax-seraphine"
+
     # Noxu publishes comp-specific augment recommendations in each guide.
     # Only import them when the candidate page can be matched to the comp.
     overrides = {
