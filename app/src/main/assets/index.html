@@ -380,7 +380,327 @@ async function loadGameData() {
   }
 }
 
+const COMPS_URL =
+  'https://raw.githubusercontent.com/wwwsaremi013-collab/TFT-METAA/main/meta_comps.json';
+
+let allCompositions = [];
+let detailPage = null;
+
+function friendlyId(id) {
+  return String(id || '')
+    .replace(/^DA_/, '')
+    .replace(/19/g, '')
+    .replace(/_(\d+)$/, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function searchTerms(id) {
+  return document.getElementById(id).value
+    .toLowerCase()
+    .split(/[,;]+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+}
+
+function compositionMatches(comp) {
+  const values = {
+    champion: comp.units || [],
+    item: [
+      ...(comp.top_items || []).map(x => x.id),
+      ...(comp.builds || []).flatMap(x => x.items || [])
+    ],
+    augment: comp.augments || [],
+    trait: comp.traits || []
+  };
+
+  const fields = {
+    champion: 'championSearch',
+    item: 'itemSearch',
+    augment: 'augmentSearch',
+    trait: 'traitSearch'
+  };
+
+  return Object.entries(fields).every(([type, inputId]) => {
+    const terms = searchTerms(inputId);
+    const available = values[type].map(x =>
+      (friendlyId(x) + ' ' + x).toLowerCase()
+    );
+
+    return terms.every(term =>
+      available.some(value => value.includes(term))
+    );
+  });
+}
+
+function createCompositionCard(comp) {
+  const card = document.createElement('div');
+  card.className = 'panel';
+  card.style.cursor = 'pointer';
+  card.style.borderLeft = '3px solid var(--gold)';
+
+  const tags = (comp.name_tags || [])
+    .map(x => friendlyId(x.name));
+
+  const title = document.createElement('h3');
+  title.textContent = tags.length
+    ? tags.join(' / ')
+    : 'Composition ' + comp.id;
+
+  const stats = document.createElement('p');
+  stats.textContent =
+    'Games: ' + Number(comp.games).toLocaleString() +
+    ' · Average Placement: ' +
+    Number(comp.average_placement).toFixed(2);
+
+  const units = document.createElement('p');
+  units.textContent =
+    'Champions: ' + (comp.units || [])
+      .map(friendlyId).join(', ');
+
+  const traits = document.createElement('p');
+  traits.textContent =
+    'Traits: ' + (comp.traits || [])
+      .map(friendlyId).join(', ');
+
+  const open = document.createElement('div');
+  open.style.color = 'var(--gold)';
+  open.style.fontWeight = 'bold';
+  open.style.fontSize = '12px';
+  open.textContent = 'OPEN COMPOSITION →';
+
+  card.append(title, stats, units, traits, open);
+  card.addEventListener('click', () => openComposition(comp));
+
+  return card;
+}
+
+function renderCompositionList() {
+  const container = document.getElementById('compList');
+  container.innerHTML = '';
+  container.classList.remove('empty');
+
+  const status = document.createElement('div');
+  status.className = 'status';
+  container.appendChild(status);
+
+  const filtered = allCompositions.filter(compositionMatches);
+
+  status.textContent =
+    filtered.length + ' of ' + allCompositions.length +
+    ' compositions · All selected filters must match.';
+
+  filtered.forEach((comp, index) => {
+    const card = createCompositionCard(comp);
+    card.querySelector('h3').textContent =
+      (index + 1) + '. ' + card.querySelector('h3').textContent;
+    container.appendChild(card);
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.textContent = 'No compositions match all selected filters.';
+    container.appendChild(empty);
+  }
+}
+
+function addDetailList(containerId, values) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+
+  if (!values || !values.length) {
+    container.textContent = 'No data provided by source.';
+    return;
+  }
+
+  values.forEach(value => {
+    const chip = document.createElement('div');
+    chip.className = 'entry';
+    chip.textContent = friendlyId(value);
+    container.appendChild(chip);
+  });
+}
+
+function prepareDetailPage() {
+  if (detailPage) return;
+
+  detailPage = document.createElement('section');
+  detailPage.id = 'compDetail';
+  detailPage.className = 'hidden';
+
+  detailPage.innerHTML = `
+    <button class="action" id="backToComps">← BACK TO COMPS</button>
+    <h2 id="detailTitle">COMPOSITION GUIDE</h2>
+    <div class="status" id="detailStats"></div>
+
+    <div class="panel">
+      <h3>FINAL TEAM</h3>
+      <div id="detailUnits"></div>
+    </div>
+
+    <div class="panel">
+      <h3>TRAITS</h3>
+      <div id="detailTraits"></div>
+    </div>
+
+    <div class="panel">
+      <h3>CHAMPION ITEM BUILDS</h3>
+      <div id="detailBuilds"></div>
+    </div>
+
+    <div class="panel">
+      <h3>AUGMENT SUGGESTIONS</h3>
+      <div id="detailAugments"></div>
+    </div>
+
+    <div class="panel">
+      <h3>LEVELING GUIDE</h3>
+      <div id="detailLeveling"></div>
+    </div>
+  `;
+
+  document.querySelector('main').appendChild(detailPage);
+
+  document.getElementById('backToComps').onclick = backToComps;
+}
+
+function openComposition(comp) {
+  prepareDetailPage();
+
+  document.querySelectorAll('main section').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  detailPage.classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector('nav button').classList.add('active');
+
+  const tags = (comp.name_tags || [])
+    .map(x => friendlyId(x.name));
+
+  document.getElementById('detailTitle').textContent =
+    tags.length ? tags.join(' / ') : 'Composition ' + comp.id;
+
+  document.getElementById('detailStats').textContent =
+    'Games: ' + Number(comp.games).toLocaleString() +
+    ' · Average Placement: ' +
+    Number(comp.average_placement).toFixed(2) +
+    ' · Rank and region breakdown unavailable.';
+
+  addDetailList('detailUnits', comp.units);
+  addDetailList('detailTraits', comp.traits);
+
+  const builds = document.getElementById('detailBuilds');
+  builds.innerHTML = '';
+
+  (comp.builds || []).forEach(build => {
+    const row = document.createElement('div');
+    row.className = 'entry';
+    row.style.display = 'block';
+
+    const champion = document.createElement('h3');
+    champion.textContent = friendlyId(build.champion);
+
+    const items = document.createElement('p');
+    items.textContent =
+      'Items: ' + (build.items || []).map(friendlyId).join(' · ');
+
+    const stats = document.createElement('p');
+    stats.textContent =
+      'Games: ' + Number(build.games || 0).toLocaleString() +
+      ' · Average Placement: ' +
+      (build.average_placement ?? 'N/A');
+
+    row.append(champion, items, stats);
+    builds.appendChild(row);
+  });
+
+  if (!builds.children.length) {
+    builds.textContent = 'No item builds available.';
+  }
+
+  const augments = document.getElementById('detailAugments');
+  augments.textContent =
+    comp.augments && comp.augments.length
+      ? comp.augments.map(friendlyId).join(', ')
+      : 'Augment data is not provided for this composition yet.';
+
+  document.getElementById('detailLeveling').textContent =
+    comp.leveling
+      ? 'MetaTFT leveling recommendation: ' + comp.leveling +
+        '. Detailed stage-by-stage timings are not included.'
+      : 'No leveling data available.';
+}
+
+function backToComps() {
+  detailPage.classList.add('hidden');
+  document.getElementById('comps').classList.remove('hidden');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector('nav button').classList.add('active');
+}
+
+async function loadCompositions() {
+  const container = document.getElementById('compList');
+  container.textContent = 'Loading compositions...';
+
+  try {
+    const response = await fetch(COMPS_URL + '?v=' + Date.now());
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.compositions) ||
+        !data.compositions.length) {
+      throw new Error('Composition data is empty');
+    }
+
+    allCompositions = data.compositions;
+
+    const status = document.getElementById('dataStatus');
+    status.textContent =
+      'GAME DATA LOADED · ' + data.tft_set +
+      ' · ' + data.composition_count + ' compositions loaded.' +
+      ' Rank and region breakdown are not provided by source.';
+
+    [
+      'championSearch',
+      'itemSearch',
+      'augmentSearch',
+      'traitSearch'
+    ].forEach(id => {
+      document.getElementById(id).addEventListener(
+        'input',
+        renderCompositionList
+      );
+    });
+
+    renderCompositionList();
+
+    const previousClear = window.clearFilters;
+    window.clearFilters = function() {
+      previousClear();
+      renderCompositionList();
+    };
+
+  } catch(error) {
+    console.error(error);
+    container.textContent =
+      'Composition data unavailable: ' + error.message;
+  }
+}
+
 loadGameData();
+  loadCompositions();
 </script>
 </body>
 </html>
