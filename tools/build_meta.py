@@ -176,8 +176,8 @@ def parse_noxu_augments(url):
 
     # Some guides omit the ranked augment section but give comp-specific
     # late-game examples such as "Augments: ... such as X, Y and Z".
-    late = re.search(r"Augments:\s*([^<]+)", page, re.I)
-    if late:
+    late_sections = list(re.finditer(r"Augments:\s*([^<]+)", page, re.I))
+    for late in reversed(late_sections):
         text = html.unescape(re.sub(r"\s+", " ", late.group(1))).strip()
         examples = re.search(r"such as\s+(.+?)(?:\.|$)", text, re.I)
         if examples:
@@ -186,6 +186,8 @@ def parse_noxu_augments(url):
                 name = name.strip(" .;")
                 if name and name not in result:
                     result.append(name)
+            if result:
+                break
     return result
 
 
