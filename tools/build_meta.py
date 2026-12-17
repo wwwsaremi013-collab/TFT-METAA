@@ -242,8 +242,41 @@ def fetch_noxu_augments(comp):
         print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
         return [], None
 
+def heuristic_composition_augments(comp):
+    # Explicit fallback only when no comp-specific Noxu recommendations exist.
+    # These are trait/playstyle heuristics, not measured comp performance.
+    trait_keys = [slug_part(x).replace("-", "") for x in (comp.get("traits") or [])]
+    mapping = {
+        "bodyguard": ["DA_BodyguardTraining"],
+        "truedamage": ["DA_TrueDamage19_PainIntoPassion"],
+        "kda": ["DA_KDA19_RunningWild", "DA_KDA19_StarPower"],
+        "renegade": ["DA_Renegade19_HighRolling"],
+        "swiftstriker": ["DA_Swiftstriker19_DeathByAThousandCuts"],
+        "oceansong": ["DA_19_OceanSongCrown", "DA_Oceansong19_EconAugment"],
+        "manager": ["DA_Augment19_Manager_StakeholderMeeting"],
+        "pentakill": ["DA_Pentakill19_GatheringStorm"],
+        "jazz": ["DA_Jazz19_DigOnThis"],
+        "choreographer": ["DA_Choreographer19_DanceParty"],
+        "ionicspark": ["DA_IonicSpark19_LightUpTheSky", "DA_IonicSpark19_OurHeartsAligned"],
+        "heartsteel": ["DA_Augment19_Heartsteel_BigSolo", "DA_Augment19_Heartsteel_SmallSquad"],
+    }
+    result = []
+    for trait, augments in mapping.items():
+        if any(trait in key for key in trait_keys):
+            result.extend(augments)
+    unit_count = len(comp.get("units") or [])
+    if unit_count <= 7:
+        result.extend(["DA_RollingForDays", "DA_PrismaticTicket", "DA_PatienceIsAVirtue"])
+    else:
+        result.extend(["DA_EpicRolldown", "DA_HoldTheLine"])
+    if len(comp.get("traits") or []) >= 6:
+        result.append("DA_TheTraitTree")
+    return list(dict.fromkeys(result))[:6]
+
+
 def enrich_composition_augments(compositions):
     enriched = 0
+    heuristic = 0
     pending = [comp for comp in compositions if not comp.get("augments")]
     # Load the index once, then fetch matched guides concurrently to keep CI fast.
     fetch_noxu_catalog()
@@ -256,8 +289,16 @@ def enrich_composition_augments(compositions):
             comp["augment_source_url"] = source_url
             enriched += 1
         else:
-            comp["augment_source"] = "unavailable"
+            fallback = heuristic_composition_augments(comp)
+            if fallback:
+                comp["augments"] = fallback
+                comp["augment_source"] = "heuristic"
+                comp["augment_source_detail"] = "Trait and composition-size heuristic; not measured comp-specific performance"
+                heuristic += 1
+            else:
+                comp["augment_source"] = "unavailable"
     print("Composition augment recommendations imported from Noxu guides:", enriched)
+    print("Heuristic augment suggestions added for compositions without guide data:", heuristic)
 
 
 def normalize_composition(cluster_id, cluster):
@@ -352,7 +393,7 @@ def main():
             "average_placement",
             "item_builds",
             "leveling",
-            "composition_augment_recommendations_when_available"
+            "composition_augment_recommendations_with_source_labels"
         ],
         "unavailable_metrics": [
             "win_rate",
