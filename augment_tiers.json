@@ -1,0 +1,2848 @@
+{
+  "tags": {},
+  "content": {
+    "author": {
+      "platform": "NA1",
+      "puuid": "ahwwITcjezvdoVLiAW92j3Chu1VFqWNNJtbPtKttpyQ1nlQ488qv_fI5itrgbDRmn1fXJMtFt0ENug",
+      "gameName": "META Spencer",
+      "tagLine": "TFT"
+    },
+    "content": {
+      "tierList": [
+        {
+          "content": [
+            {
+              "id": "DA_TheDrop",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CalculatedLoss",
+              "type": "augment"
+            },
+            {
+              "id": "DA_EpicRolldown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MagicRoll",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BaronsLair",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PrismaticTicket",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheTraitTree",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheTraitTreePlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_RollingForDays",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BranchingOut",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MadScience",
+              "type": "augment"
+            },
+            {
+              "id": "DA_AllThatShimmers",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HoldTheLine",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TrueDamage19_PainIntoPassion",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TwinGuardians",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PromisedProtection",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VIPAccessII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VIPAccessIIPlus",
+              "type": "augment"
+            }
+          ],
+          "label": "S",
+          "color": "#ff7e83"
+        },
+        {
+          "content": [
+            {
+              "id": "DA_BranchingOutPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BeltSmith1",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SliceOfLife",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BoxingLessons",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CaretakersAlly",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LatentForge",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CarveAPath",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CasterApprentice",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChampDeliveryPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChampDeliveryPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ComponentBuffet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FlowingTears",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GlassCannon_Silver",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IronAssets",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ItemGrabBag",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KnowledgeDownload",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MissedConnections",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasItemsI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SilverDestinyPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SilverDestinyPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SlightlyMagicRoll",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StaffSmith1",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StandUnited",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheDropGold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SmallGrabBag",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SwordSmith1",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasBench",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PatienceIsAVirtue",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WorldTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BodyguardTraining",
+              "type": "augment"
+            },
+            {
+              "id": "DA_AllThatShimmers+",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ExplosiveGrowth",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CheatCodeGold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GlassCannon_Gold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ClutteredMind",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BoosterPack",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BoosterPackPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BoosterPackPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChaliceOfPowerAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DuoQueue",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ExclusiveCustomization",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ExplosiveGrowthPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PortableForge",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HeroicGrabBag",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HeroicGrabBagPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HeroicGrabBagPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GainGold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LegionOfThrees",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TradeSector",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PatientStudy",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Replication",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SlamminPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SoloLeveling",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SoloPlate",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Staffsmith",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SpreadingRootsPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KDA19_RunningWild",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SpiritOfRedemption",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SalvageBin",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SalvageBinPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Swordsmith",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TimeSkip",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WovenMagic",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CallToChaos",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CommerceCore",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ExpectedUnexpectedness",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldenGamble",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldenGamblePlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldenGamblePlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ThreeStepsAhead",
+              "type": "augment"
+            },
+            {
+              "id": "DA_InvestedPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ThreeFourTime",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CheatCode",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BigGrabBag",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_StakeholderMeeting",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WandOverflow",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SwordOverflow",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TonsOfStatsII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StarOfTheShow",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PrismaticDestinyPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_NestingAnvilsPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_NestingAnvils",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KickStart",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FeelingLucky",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CritQuintessence",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TankApprentice",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_OceanSongCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_OneBuffTwoBuff",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SpreadingRoots",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RareCollection",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TacticiansKitchen",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WorththeWaitII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BonusGift",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BeltOverflow",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BuriedTreasuresIII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MarksmanApprentice",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BundleOShrooms",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Kingslayer",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BackupBows",
+              "type": "augment"
+            },
+            {
+              "id": "DA_AdvancedLoan",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Classical19_CombatAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CyberneticUplink_Gold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Renegade19_HighRolling",
+              "type": "augment"
+            }
+          ],
+          "label": "A",
+          "color": "#ffbf7f"
+        },
+        {
+          "content": [
+            {
+              "id": "DA_AugmentedPower",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FourFourTime",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CapitalGainsI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CelestialBlessingI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChampDelivery",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CognitiveTax",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CognitiveTaxPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CraftedCrafting",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Dummify",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ElectrochargeI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ExtraBuckles",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FighterApprentice",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FocusedFire",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FighterFlight",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Expedition",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FindYourCenter",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FutureFocused",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ForgeAFriend",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GroupHugI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Recombobulator",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoodForSomethingI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SilverDestiny",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HealingOrbsI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Steamroll",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LateGameSpecialist",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LoadedDice",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MakeshiftArmorI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_OneTwoFive",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PartialAscension",
+              "type": "augment"
+            },
+            {
+              "id": "DA_QuickStreaks",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ReunionShowI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SilverSpoon",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DangerousDuet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_YoungAndWildAndFree",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheTower",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TeamBuilding",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_OceanSongCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ForgedInStrength",
+              "type": "augment"
+            },
+            {
+              "id": "DA_AdvancedLoanPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ArcaneViktory",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ZekesHeraldAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ArmorStand",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Glitterbomb19_RerollExe",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ZZRotAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SubmitToThePit",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Ascension",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CapitalGainsII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_AimHigh",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BirthdayReunion",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BronzeForLifeI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_LightUpTheSky",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GildedSteel",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FrontlineFoundation",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BeltSmith2",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CelestialBlessingII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KDA19_StarPower",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CaretakersFavor",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_ForeverBurningBrighter",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BonusGiftPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WorththeWait",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChallengersGrace",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CognitiveOverload",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ConstructACompanion",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ElectrochargeII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Epoch",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BacklineBlueprint",
+              "type": "augment"
+            },
+            {
+              "id": "DA_EpochPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_18_FOURcing",
+              "type": "augment"
+            },
+            {
+              "id": "DA_FighterFlightII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_EarlyLearnings",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MakeshiftArmorII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldDestinyPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Heartsteel_BigSolo",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GroupHugII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CyberneticImplants_Gold",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HealingOrbsII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Heartsteel_SmallSquad",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HardBargain",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HeartOfSteel",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MaxBuild",
+              "type": "augment"
+            },
+            {
+              "id": "DA_InfinityProtection",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ItsMeBaby",
+              "type": "augment"
+            },
+            {
+              "id": "DA_JeweledLotus_I",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KnowYourEnemy",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LateGameScaling",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MaliciousMonetization",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Renekton19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MoneyHungry_NotBroken",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Pentakill19_GatheringStorm",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MoneyHungryPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_OurHeartsAligned",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PlotArmor",
+              "type": "augment"
+            },
+            {
+              "id": "DA_RanduinsOmenAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoodFOURtune",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ReunionShowII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TradeSectorPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VerticalityII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SeraphimsStaff",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Slammin",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SpeedyDoubleKill",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Warpath",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChampionAirdrop",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ArmedAndGenerous",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TonsOfStatsI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ThatsThatEspresso",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheGoldenDragon",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BattleOfTheBands",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DoubleTrouble",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BandOfThievesIIPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BandOfThievesIIPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BronzeForLifeII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BirthdayPresent",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_VirtuososCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ComponentQuest",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DeadlierBlades",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasBox",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DeadlierCaps",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Flexible",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GiantAndMighty",
+              "type": "augment"
+            },
+            {
+              "id": "DA_HedgeFund",
+              "type": "augment"
+            },
+            {
+              "id": "DA_InvestedPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SoulAwakening",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Royalties",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasItemsIII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VerticalityIII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ShoppingSpree",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LevelUp",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VIPAccess",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasItemsIIMinus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasItemsIIPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasItemsIIPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ShimmerscaleEssence",
+              "type": "augment"
+            },
+            {
+              "id": "DA_URF",
+              "type": "augment"
+            },
+            {
+              "id": "DA_18_WeightTheWorth",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CookingPot",
+              "type": "augment"
+            },
+            {
+              "id": "DA_JeweledLotus_II",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LuckyGloves",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DuplicatorDeal",
+              "type": "augment"
+            },
+            {
+              "id": "DA_MoneyMonsoon",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LuckyGlovesPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DangerousDuetIII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_UpwardMobility",
+              "type": "augment"
+            },
+            {
+              "id": "DA_UrfsGrabBag",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Retribution",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SweetTreats",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Oceansong19_EconAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_TrueDamageCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_JazzCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CheatCodePrismatic",
+              "type": "augment"
+            },
+            {
+              "id": "DA_WeStickTogether",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_RadiantRelic",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PrismaticDestiny",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_PyramidScheme",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TraitLadder",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Min_Max",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_SwiftstrikerCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_MosherCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LivingForge",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HitmakerCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IllBeatsCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VerticalityI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DangerousDuetII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Annie19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ComebackStory",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BoosterBox",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CryMeARiver",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CelestialBlessingIII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BandOfThieves",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDACrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDACirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_PentakillCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_ChoreographerCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_ChoreographerCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Cloning",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Lillia19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Kennen19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Jazz19_DigOnThis",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DemonVision19_RockAllNite",
+              "type": "augment"
+            },
+            {
+              "id": "DA_NoScoutNoPivot",
+              "type": "augment"
+            }
+          ],
+          "label": "B",
+          "color": "#ffdf80"
+        },
+        {
+          "content": [
+            {
+              "id": "DA_VIPAccessPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VIPAccessPlusPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CalledShot",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Corrosion",
+              "type": "augment"
+            },
+            {
+              "id": "DA_OneTwosThree",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ClearMind",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ClockworkAccelerator",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Choreographer19_DanceParty",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldDestiny",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Hustler",
+              "type": "augment"
+            },
+            {
+              "id": "DA_InvestmentStrategyI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Pilfer",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Pinata",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StatsOnStatsII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BandOfThievesII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BuildABud",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoingLong",
+              "type": "augment"
+            },
+            {
+              "id": "DA_InvestmentStrategy",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_ManagementTrack",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_ManagementTrackPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Olaf19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_RadiantRascal",
+              "type": "augment"
+            },
+            {
+              "id": "DA_LuxurySubscription",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HeartsteelCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IllBeatsCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_MosherCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_PentakillCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_GoldenEgg",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_JazzCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_ArcanistCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_TrueDamagePrismaticTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_TrueDamageCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_SwiftstrikerCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_DemonVisionCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDAPrismaticTourPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDAPrismaticTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_VirtuososCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HeartsteelCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IonicSparkCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IonicSparkCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HitmakerCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_DemonVision19_Deathbringer",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Omelas",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Elise19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_DemonVisionCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_ArcanistCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CursedCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Sett19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HundredPercentChanceOfSlay",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StatsOnStats",
+              "type": "augment"
+            }
+          ],
+          "label": "C",
+          "color": "#feff7f"
+        },
+        {
+          "content": [
+            {
+              "id": "DA_Heavenscale19_TheImmortalJourney",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_PentakillPrismaticTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_PentakillPrismaticTourPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IonicSparkPrismaticTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_IonicSparkPrismaticTourPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HeartsteelPrismaticTour",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_HeartsteelPrismaticTourPlus",
+              "type": "augment"
+            }
+          ],
+          "label": "D",
+          "color": "#bffe7f"
+        }
+      ],
+      "tierListType": "Augments",
+      "notes": {},
+      "tags": {
+        "TFT6_Augment_PortableForge": "items",
+        "TFT9_Augment_PandorasItems2": "items,scaling",
+        "TFT9_Augment_BigGrabBag": "items",
+        "TFT7_Augment_PandorasBench": "econ",
+        "TFT_Augment_DuoQueue": "items,econ",
+        "TFT_Augment_PiercingLotus1": "combat",
+        "TFT10_Augment_HeroicGrabBag": "econ",
+        "TFT_Augment_Overheal": "combat",
+        "TFT11_Augment_WanderingTrainerGold": "combat,misc",
+        "TFT_Augment_WealthyRehab2": "combat,econ",
+        "TFT_Augment_TowerDefense": "combat",
+        "TFT11_Augment_Reinfourcement": "econ",
+        "TFT_Augment_BranchingOut": "misc",
+        "TFT6_Augment_PandorasItems": "items",
+        "TFT_Augment_MagicRoll": "misc",
+        "TFT9_Augment_PandorasRadiantBox": "items",
+        "TFT11_Augment_Calltochaos": "misc",
+        "TFT_Augment_SatedSpellweaver": "combat",
+        "TFT_Augment_PrismaticPipeline": "items,econ,scaling",
+        "TFT_Augment_Manaflow2": "combat",
+        "TFT13_Augment_ConquerorCrest": "trait",
+        "TFT_Augment_ShojinSpirit": "combat,items",
+        "TFT_Augment_Coronation": "combat",
+        "TFT_Augment_ClockworkAccelerator": "combat",
+        "TFT11_Augment_RadiantRefactor": "items",
+        "TFT_Augment_GuardbreakerSpirit": "combat,items",
+        "TFT6_Augment_RadiantRelics": "items",
+        "TFT13_Augment_Conqueror": "combat,trait",
+        "TFT_Augment_SpiritLink1": "combat",
+        "TFT9_Augment_SupportCache": "combat",
+        "TFT_Augment_PowerUp": "scaling,misc",
+        "TFT10_Augment_InspiringEpitaph": "combat",
+        "TFT_Augment_GlassCannonII": "combat",
+        "TFT9_Augment_AllThatShimmers": "econ",
+        "TFT_Augment_InvestedPlusPlus": "econ",
+        "TFT_Augment_CrownguardSpirit": "combat,items",
+        "TFT_Augment_PiercingLotus2": "combat",
+        "TFT13_Augment_ChembaronCrest": "trait",
+        "TFT11_Augment_RainingGoldPlus": "econ",
+        "TFT13_Augment_AnotherAnomaly": "combat,scaling",
+        "TFT_Augment_AllThatShimmersPlus": "econ",
+        "TFT_Augment_ShopGlitch": "econ,scaling",
+        "TFT9_Augment_Commander_RollingForDays": "econ",
+        "TFT_Augment_Replication": "items",
+        "TFT9_Augment_LearningFromExperience2": "econ",
+        "TFT_Augment_BlazingSoul": "combat",
+        "TFT_Augment_FiresalePlus": "econ",
+        "TFT13_TeamupAugment_UnlikelyDuo": "combat,trait,misc",
+        "TFT_Augment_StarryNight": "econ",
+        "TFT_Augment_ForwardThinking": "econ",
+        "TFT6_Augment_GachaAddict": "econ",
+        "TFT11_Augment_RainingGold": "econ",
+        "TFT9_Augment_Commander_TeamingUp2": "combat,econ",
+        "TFT_Augment_UnleashTheBeast": "combat,items",
+        "TFT13_Augment_AGoldenFind": "econ",
+        "TFT_Augment_WorthTheWaitGold": "econ,scaling,misc",
+        "TFT9_Augment_RedBuff": "combat",
+        "TFT_Augment_InvestedPlus": "econ",
+        "TFT9_Augment_DravenSpoilsOfWar2": "econ",
+        "TFT_Augment_CookingPot": "combat,scaling,misc",
+        "TFT_Augment_Pyromaniac": "combat,items",
+        "TFT6_Augment_TradeSector": "econ",
+        "TFT_Augment_Warpath": "items,econ,scaling",
+        "TFT13_Augment_EnforcerCrest": "trait",
+        "TFT6_Augment_TheGoldenEgg": "items,econ,scaling",
+        "TFT10_Augment_LittleBuddies": "combat",
+        "TFT_Augment_ClimbTheLadder2": "combat",
+        "TFT7_Augment_ClutteredMind": "econ",
+        "TFT8_Augment_SalvageBinPlus": "items",
+        "TFT13_TeamupAugment_Mentorship": "combat,trait,misc",
+        "TFT_Augment_CloningFacility": "combat",
+        "TFT13_Augment_ConquerorCrown": "trait",
+        "TFT_Augment_Scavenger": "combat",
+        "TFT13_Augment_FamilyCrest": "trait",
+        "TFT11_Augment_EpochPlus": "econ",
+        "TFT_Augment_HighVoltage": "combat,items",
+        "TFT13_TeamupAugment_Sisters": "combat,trait,misc",
+        "TFT_Augment_StarryNightPlus": "econ",
+        "TFT_Augment_TwoTrick": "econ",
+        "TFT_Augment_Artifactory": "items,misc",
+        "TFT11_Augment_Epoch": "econ",
+        "TFT_Augment_ItemCollector2": "combat",
+        "TFT9_Augment_WanderingTrainer": "combat,misc",
+        "TFT13_Augment_Chembaron": "econ",
+        "TFT_Augment_WealthyRehab1": "combat,econ",
+        "TFT11_Augment_DragonSpirit": "combat,items",
+        "TFT_Augment_FlurryOfBlows": "combat",
+        "TFT13_Augment_ChembaronCrown": "trait",
+        "TFT_Augment_Dhampyr": "combat,misc",
+        "TFT_Augment_RanduinsImmovableObject": "combat",
+        "TFT_Augment_MirroredMonetization": "econ",
+        "TFT_Augment_PlaceboPlus": "combat,econ",
+        "TFT13_Augment_PrimeCarry": "combat,misc",
+        "TFT_Augment_NobleSacrifice": "combat",
+        "TFT_Augment_TitanicTitan": "misc",
+        "TFT13_Augment_VladCarry": "combat",
+        "TFT9_Augment_ArmyBuilding": "econ",
+        "TFT7_Augment_LuckyGlovesPlus": "items",
+        "TFT9_Augment_NotToday": "combat,items",
+        "TFT_Augment_BlazingSoul2": "combat",
+        "TFT6_Augment_ItemGrabBag1": "items",
+        "TFT_Augment_PairOfFours": "combat",
+        "TFT9_Augment_YoungAndWildAndFree": "items,econ",
+        "TFT13_Augment_VisionaryCrest": "trait",
+        "TFT_Augment_ThornPlatedArmor": "combat,items",
+        "TFT_Augment_DefenseCall": "combat",
+        "TFT_Augment_BulkyBuddies2": "combat",
+        "TFT11_Augment_Slammin_Plus": "items,econ",
+        "TFT9_Augment_LongDistanceRelationship2": "combat",
+        "TFT13_Augment_RebelCrest": "scaling",
+        "TFT13_Augment_CabalCrest": "trait",
+        "TFT13_Augment_Ambusher": "items,econ",
+        "TFT7_Augment_LategameSpecialist": "econ,scaling",
+        "TFT_Augment_CalculatedEnhancement": "combat",
+        "TFT_Augment_Pilfer": "econ",
+        "TFT_Augment_CategoryFive": "combat,items",
+        "TFT13_Augment_PitFighterCrest": "trait",
+        "TFT_Augment_Manaflow1": "combat",
+        "TFT13_Augment_Sniper": "combat,trait",
+        "TFT9_Augment_PumpingUp2": "combat,scaling",
+        "TFT_Augment_HallOfMirrors": "combat,misc",
+        "TFT_Augment_OneBuffTwoBuff": "items,econ",
+        "TFT11_Augment_Slammin": "items,econ",
+        "TFT13_Augment_Visionary": "combat,trait",
+        "TFT13_Augment_SorcererCrest": "trait",
+        "TFT_Augment_Mentorship2": "combat",
+        "TFT9_Augment_TiniestTitanPlus": "econ,misc",
+        "TFT_Augment_InvestmentStrategy1": "combat,scaling",
+        "TFT_Augment_ImTheCarryNow": "combat",
+        "TFT_Augment_TacticiansKitchen": "combat,items",
+        "TFT11_Augment_Prizefighter": "items",
+        "TFT9_Augment_RollTheDice": "items",
+        "TFT13_Augment_Enforcer": "combat,econ,trait",
+        "TFT_Augment_RiggedShopPlus": "econ",
+        "TFT_Augment_FindYourCenter": "combat",
+        "TFT13_Augment_ScrapCrest": "trait",
+        "TFT_Augment_ExpectedUnexpectedness": "items,econ,misc",
+        "TFT13_Augment_SniperCrest": "trait",
+        "TFT_Augment_GlassCannonI": "combat",
+        "TFT_Augment_LoneHero": "combat",
+        "TFT7_Augment_BandOfThieves1": "items",
+        "TFT13_Augment_Rebel": "combat,scaling",
+        "TFT13_TeamupAugment_Reunion": "combat,trait,misc",
+        "TFT6_Augment_MaxLevel10": "econ",
+        "TFT_Augment_SupportMiningPlus": "combat",
+        "TFT_Augment_TombRaider1": "items,scaling",
+        "TFT_Augment_EyeForAnEyePlus": "items,scaling",
+        "TFT13_Augment_AmbusherCrest": "trait",
+        "TFT13_Augment_WatcherCrest": "trait",
+        "TFT13_Augment_AutomataCrest": "trait",
+        "TFT_Augment_HardCommit": "econ,misc",
+        "TFT_Augment_Trifecta1": "combat,econ",
+        "TFT_Augment_BRB": "items,scaling",
+        "TFT13_Augment_Family": "econ,trait",
+        "TFT_Augment_Kingslayer": "econ",
+        "TFT9_Augment_Commander_TeamingUp1": "items,econ",
+        "TFT10_Augment_CrownGuarded": "combat,items",
+        "TFT_Augment_WandOverflow": "items",
+        "TFT13_Augment_EnforcerCrown": "trait",
+        "TFT_Augment_SwordOverflow": "items",
+        "TFT9_Augment_CustomerIsAlwaysRight": "items",
+        "TFT_Augment_OopsAllRageblades": "combat,items,misc",
+        "TFT9_Augment_BuildingACollectionPlusPlus": "items",
+        "TFT13_Augment_Watcher": "combat",
+        "TFT_Augment_BronzeForLifeI": "combat",
+        "TFT_Augment_GreaterMoonlight": "combat",
+        "TFT13_Augment_SentinelCrest": "trait",
+        "TFT9_Augment_HedgeFund": "econ",
+        "TFT9_Augment_OneTwosThree": "econ",
+        "TFT_Augment_BeltOverflow": "combat,items",
+        "TFT10_Augment_Scapegoat": "econ",
+        "TFT9_Augment_WhatDoesntKillYou": "items,scaling",
+        "TFT_Augment_BulkyBuddies3": "combat",
+        "TFT_Augment_GoldForDummies": "econ",
+        "TFT13_Augment_Sorcerer": "combat,trait",
+        "TFT13_Augment_Automata": "combat,trait",
+        "TFT13_Augment_Sentinel": "combat,trait",
+        "TFT_Augment_RiggedShop": "econ",
+        "TFT6_Augment_ClearMind": "econ",
+        "TFT9_Augment_BardPlaybook2": "items,scaling",
+        "TFT_Augment_Survivor": "econ,scaling",
+        "TFT9_Augment_SilverSpoon": "econ",
+        "TFT_Augment_Superstars": "combat,econ,scaling",
+        "TFT_Augment_TraitTracker": "misc",
+        "TFT_Augment_SubscriptionService": "econ",
+        "TFT_Augment_Moonlight": "combat",
+        "TFT13_Augment_FamilyCrown": "trait",
+        "TFT_Augment_Corrosion": "combat",
+        "TFT6_Augment_SalvageBin": "items",
+        "TFT6_Augment_Recombobulator": "econ",
+        "TFT9_Augment_BlindingSpeed": "items",
+        "TFT_Augment_BeggarsCanBeChoosers": "econ,misc",
+        "TFT9_Augment_PhreakyFridayPlus": "items",
+        "TFT_Augment_Flexible": "misc",
+        "TFT13_Augment_AcademyCrest": "trait",
+        "TFT_Augment_Sponging": "combat",
+        "TFT9_Augment_DravenSpoilsOfWar": "econ",
+        "TFT13_Augment_DominatorCrest": "trait",
+        "TFT13_Augment_FirelightCrest": "trait",
+        "TFT_Augment_ClimbTheLadder1": "combat",
+        "TFT13_Augment_ArtilleristCrest": "trait",
+        "TFT9_Augment_LongTimeCrafting": "items,scaling",
+        "TFT13_Augment_BruiserCrest": "trait",
+        "TFT9_Augment_MissedConnections": "econ",
+        "TFT11_Augment_ScoreboardScrapper": "combat,scaling",
+        "TFT_Augment_QualityOverQuantity": "combat",
+        "TFT13_Augment_Bruiser": "combat,trait",
+        "TFT11_Augment_BloodBank": "econ",
+        "TFT_Augment_MaxCap": "combat,econ",
+        "TFT13_Augment_Quickstriker": "combat,trait",
+        "TFT13_Augment_Firelight": "combat,trait",
+        "TFT_Augment_Lineup": "combat",
+        "TFT13_Augment_Formswapper": "combat,trait",
+        "TFT13_Augment_PitFighterCrown": "trait",
+        "TFT_Augment_NoScoutNoPivot": "combat,scaling",
+        "TFT6_Augment_OneTwoFive": "items,econ",
+        "TFT_Augment_BulkyBuddies1": "combat",
+        "TFT13_Augment_RebelCrown": "trait",
+        "TFT13_TeamupAugment_Geniuses": "combat,trait,misc",
+        "TFT13_Augment_QuickstrikerCrest": "trait",
+        "TFT_Augment_TwoMuchValue": "econ",
+        "TFT_Augment_FinalPolish": "items",
+        "TFT13_Augment_VisionaryCrown": "trait",
+        "TFT7_Augment_BirthdayPresents": "econ",
+        "TFT13_Augment_CabalCrown": "trait",
+        "TFT_Augment_TableScraps": "items,econ,scaling",
+        "TFT13_Augment_ChainsawCarry": "combat",
+        "TFT_Augment_BadLuckProtection": "combat",
+        "TFT13_Augment_TrundleCarry": "combat",
+        "TFT_Augment_BronzeForLife2": "combat",
+        "TFT11_Augment_Buildabud": "econ,misc",
+        "TFT13_Augment_Dominator": "combat,trait",
+        "TFT13_Augment_SingedCarry": "combat",
+        "TFT13_Augment_SorcererCrown": "trait",
+        "TFT_Augment_ItemCollector1": "combat",
+        "TFT13_Augment_IreliaCarry": "combat",
+        "TFT9_Augment_BardPlaybook1": "econ",
+        "TFT_Augment_Backup": "combat",
+        "TFT_Augment_TombRaider2": "items,scaling",
+        "TFT9_Augment_IronAssets": "combat,items",
+        "TFT_Augment_Trifecta2": "combat,econ",
+        "TFT_Augment_InvestmentStrategy2": "combat,econ,scaling",
+        "TFT13_Augment_ScrapCrown": "trait",
+        "TFT9_Augment_DravenSpoilsOfWar3": "econ",
+        "TFT_Augment_Mentorship1": "combat",
+        "TFT13_TeamupAugment_Menaces": "trait,misc",
+        "TFT_Augment_UpwardMobility": "econ",
+        "TFT13_Augment_SniperCrown": "trait",
+        "TFT13_Augment_Academy": "items,trait",
+        "TFT13_Augment_FishCarry": "combat",
+        "TFT_Augment_AllForOneII": "combat",
+        "TFT_Augment_DualPurpose": "econ",
+        "TFT_Augment_EyeForAnEye": "items",
+        "TFT_Augment_RestartMission": "econ",
+        "TFT_Augment_CraftedCrafting": "econ",
+        "TFT13_Augment_Artillerist": "combat,trait",
+        "TFT_Augment_Golemify": "combat,misc",
+        "TFT_Augment_SupportMining": "combat",
+        "TFT_Augment_Placebo": "combat,econ",
+        "TFT13_Augment_AmbusherCrown": "trait",
+        "TFT_Augment_PatienceIsAVirtue": "econ",
+        "TFT9_Augment_PumpingUp": "combat,scaling",
+        "TFT_Augment_Voidborne": "combat",
+        "TFT11_Augment_AtWhatCost": "econ",
+        "TFT9_Augment_RiskyMoves": "econ",
+        "TFT13_Augment_AutomataCrown": "trait",
+        "TFT13_Augment_BlueCarry": "combat",
+        "TFT7_Augment_LivingForge": "items",
+        "TFT_Augment_WorthTheWaitPrismatic": "econ",
+        "TFT_Augment_ShimmerscaleEssence": "items,econ",
+        "TFT13_Augment_Scrap": "items,trait",
+        "TFT13_Augment_Cabal": "combat,trait",
+        "TFT_Augment_DiversifiedPortfolio2": "econ",
+        "TFT_Augment_GhostOfUnitsPast": "combat",
+        "TFT11_Augment_OverEncumbered": "econ",
+        "TFT9_Augment_TiniestTitan": "econ",
+        "TFT_Augment_AnExaltedAdventure": "misc",
+        "TFT13_Augment_SentinelCrown": "trait",
+        "TFT13_Augment_WatcherCrown": "items,trait",
+        "TFT13_TeamupAugment_BloodBrothers": "combat,trait,misc",
+        "TFT13_Augment_Experiment": "combat,trait",
+        "TFT_Augment_SuperstarsSilver": "combat",
+        "TFT13_Augment_AcademyCrown": "items,trait",
+        "TFT13_Augment_PitFighter": "combat,trait",
+        "TFT10_Augment_GoodForSomethingSilver": "econ",
+        "TFT13_Augment_QuickstrikerCrown": "trait",
+        "TFT13_Augment_DominatorCrown": "trait",
+        "TFT13_Augment_FirelightCrown": "trait",
+        "TFT13_Augment_ArtilleristCrown": "trait",
+        "TFT_Augment_Contested": "econ",
+        "TFT_Augment_DarkAlleyDealings": "items",
+        "TFT11_Augment_FineVintage": "combat",
+        "TFT13_Augment_BruiserCrown": "trait",
+        "TFT6_Augment_Traitless2": "combat",
+        "TFT_Augment_RerollTransfer": "econ",
+        "TFT9_Augment_PumpingUp3": "combat,scaling",
+        "TFT7_Augment_LuckyGloves": "items",
+        "TFT_Augment_CalledShot": "econ",
+        "TFT10_Augment_GoingLong": "misc",
+        "TFT9_Augment_BardPlaybook3": "items,scaling",
+        "TFT_Augment_DiversifiedPortfolio1": "econ",
+        "TFT9_Augment_HighEndSector": "econ",
+        "TFT_Augment_AllForOneI": "combat",
+        "TFT_Augment_Dummify": "combat,misc",
+        "TFT_Augment_Spellsword": "combat",
+        "TFT9_Augment_PhreakyFriday": "items",
+        "TFT13_Augment_ArtilleristPlus": "combat,trait",
+        "TFT10_Augment_HelpIsOnTheWay": "",
+        "TFT6_Augment_Keepers2": "combat",
+        "TFT_Augment_VoidborneHR": "combat",
+        "TFT6_Augment_SalvageBinHR": "items",
+        "TFT6_Augment_ForceOfNature": "econ,misc",
+        "TFT9_Augment_BalancedBudgetPlus": "",
+        "TFT9_Augment_BalancedBudget2": "",
+        "TFT9_Augment_CombatCaster": "",
+        "TFT_Augment_TwoTanky": "combat,econ,misc",
+        "TFT13_TeamupAugment_Betrayal": "combat,trait,misc",
+        "TFT13_Augment_ExperimentCrest": "trait",
+        "TFT13_Augment_Grant6Cost_Warwick": "items,scaling,misc",
+        "TFT13_Augment_Grant6Cost_Viktor": "items,scaling,misc",
+        "TFT13_Augment_Grant6Cost_MissMage": "items,scaling,misc",
+        "TFT13_Augment_ExperimentCrown": "trait",
+        "TFT_Augment_HeadStart": "scaling,misc",
+        "TFT9_Augment_ArmyBuildingHR": "econ",
+        "TFT9_Augment_PhreakyFridayHR": "items",
+        "TFT9_Augment_PhreakyFridayPlusHR": "items",
+        "TFT9_Augment_LongTimeCraftingHR": "items",
+        "TFT14_Augment_DynamoCirclet": "trait",
+        "TFT14_Augment_SyndicateCirclet": "trait",
+        "TFT14_Augment_VanguardCirclet": "trait",
+        "TFT14_Augment_ArmorcladCrest": "trait",
+        "TFT14_Augment_Bruiser_Vertical": "combat,trait,scaling",
+        "TFT14_Augment_Divinicorp_Vertical": "combat,trait",
+        "TFT14_Augment_CypherCrown": "items,trait",
+        "TFT14_Augment_Supercharge_Vertical": "combat,trait",
+        "TFT14_Augment_Marksman_Vertical": "combat,trait",
+        "TFT14_Augment_Swift_Vertical": "combat,econ,trait",
+        "TFT14_Augment_DivinicorpCrown": "items,trait",
+        "TFT14_Augment_TechieCrest": "trait",
+        "TFT14_Augment_InvokerCrest": "trait",
+        "TFT14_Augment_DynamoCrown": "items,trait",
+        "TFT14_Augment_Immortal_Vertical": "econ,trait",
+        "TFT14_Augment_RapidfireCirclet": "trait",
+        "TFT14_Augment_AnimaSquad_PowerUp": "combat,econ,trait",
+        "TFT14_Augment_GragasCarryPlus": "combat,misc",
+        "TFT14_Augment_SlayerCrown": "items,trait",
+        "TFT14_Augment_DuelistCrest": "trait",
+        "TFT14_Augment_AnimaSquadCrest": "trait",
+        "TFT14_Augment_Syndicate_KeepYourFriendsClose": "combat,trait",
+        "TFT14_Augment_GoldenOxCrown": "items,trait",
+        "TFT14_Augment_BruiserCrown": "items,trait",
+        "TFT14_Augment_Syndicate_DummyWithAGun": "combat,trait",
+        "TFT14_Augment_StrategistCirclet": "trait",
+        "TFT14_Augment_StrategistCrown": "items,trait",
+        "TFT14_Augment_DivinicorpCirclet": "trait",
+        "TFT14_Augment_ExecutionerCrest": "trait",
+        "TFT14_Augment_Techie_Vertical": "combat,trait,scaling",
+        "TFT14_Augment_ViCarry": "combat,misc",
+        "TFT14_Augment_ExotechCirclet": "trait",
+        "TFT14_Augment_SylasCarry": "combat,misc",
+        "TFT14_Augment_Techie_Splash": "combat,trait",
+        "TFT14_Augment_StreetDemonCrest": "trait",
+        "TFT14_Augment_AnimaSquad_SupportSpire": "combat,trait",
+        "TFT14_Augment_LifeLongLearningBlackMarket": "combat,scaling",
+        "TFT14_Augment_Guardian_Vertical": "combat,trait",
+        "TFT14_Augment_Immortal_Splash": "combat,trait",
+        "TFT14_Augment_Nitro_PolishedChrome": "combat,econ,trait",
+        "TFT14_Augment_Supercharge_Splash": "combat,trait",
+        "TFT14_Augment_Cutter_Splash": "econ,trait",
+        "TFT14_Augment_Boombots_BigBoom": "combat,trait",
+        "TFT14_Augment_StreetDemonCirclet": "trait",
+        "TFT14_Augment_BruiserCrest": "trait",
+        "TFT14_Augment_MarksmanCrown": "items,trait",
+        "TFT14_Augment_BoomBotsCrown": "items,trait",
+        "TFT14_Augment_VanguardCrown": "items,trait",
+        "TFT14_Augment_TechieCrown": "items,trait",
+        "TFT14_Augment_GoldenOxCrest": "trait",
+        "TFT14_Augment_RhaastCarry": "combat,misc",
+        "TFT14_Augment_StreetDemon_TaggingSpree": "combat,trait",
+        "TFT14_Augment_DivinicorpCrest": "trait",
+        "TFT14_Augment_Strong_Vertical": "combat,trait",
+        "TFT14_Augment_CryptoCrest": "trait",
+        "TFT14_Augment_TechieCirclet": "trait",
+        "TFT14_Augment_Divinicorp_Splash": "combat,trait",
+        "TFT14_Augment_ExotechCrest": "trait",
+        "TFT14_Augment_Immortal_VerticalPlus": "econ,trait",
+        "TFT14_Augment_AnimaSquadCirclet": "trait",
+        "TFT14_Augment_BastionCirclet": "trait",
+        "TFT14_Augment_Controller_VerticalPlus": "items,econ,trait,misc",
+        "TFT14_Augment_StreetDemon_Freestyling": "econ,trait,misc",
+        "TFT14_Augment_RapidfireCrown": "items,trait",
+        "TFT14_Augment_Cyberboss_HighScore": "combat,econ,trait",
+        "TFT14_Augment_Exotech_Cyberdeck": "items,trait",
+        "TFT14_Augment_SlayerCrest": "trait",
+        "TFT14_Augment_GoldenOxCirclet": "trait",
+        "TFT14_Augment_Exotech_TrialRun": "combat,trait",
+        "TFT14_Augment_Controller_Vertical": "items,econ,trait",
+        "TFT14_Augment_StrategistCrest": "trait",
+        "TFT14_Augment_BruiserCirclet": "trait",
+        "TFT14_Augment_PoppyCarry": "combat,misc",
+        "TFT14_Augment_MarksmanCrest": "trait",
+        "TFT14_Augment_Thirsty_Vertical": "combat,trait,scaling",
+        "TFT14_Augment_Armorclad_Splash": "combat,trait",
+        "TFT14_Augment_Immortal_SplashPlus": "combat,econ,trait",
+        "TFT14_Augment_SlayerCirclet": "trait",
+        "TFT14_Augment_Suits_Liquidate": "econ,trait,misc",
+        "TFT14_Augment_Boombots_SelfDestruct": "combat,trait",
+        "TFT14_Augment_JaxCarry": "combat,misc",
+        "TFT14_Augment_StreetDemonCrown": "items,trait",
+        "TFT14_Augment_Cyberboss_Cower": "combat,trait",
+        "TFT14_Augment_SyndicateCrown": "items,trait",
+        "TFT14_Augment_Mob_Splash": "combat,trait",
+        "TFT14_Augment_VanguardCrest": "trait",
+        "TFT14_Augment_MobCrest": "trait",
+        "TFT14_Augment_BoomBotsCirclet": "trait",
+        "TFT14_Augment_ExecutionerCrown": "items,trait",
+        "TFT14_Augment_BastionCrown": "items,trait",
+        "TFT14_Augment_GragasCarry": "combat,misc",
+        "TFT14_Augment_ExotechCrown": "items,trait",
+        "TFT14_Augment_Nitro_SpareParts": "combat,trait",
+        "TFT14_Augment_BoomBotsCrest": "trait",
+        "TFT14_Augment_ExecutionerCirclet": "trait",
+        "TFT14_Augment_AnimaSquadCrown": "items,trait",
+        "TFT14_Augment_MarksmanCirclet": "trait",
+        "TFT14_Augment_Suits_CorporateCashOut": "combat,trait",
+        "TFT14_Augment_BlackMarketBlueBattery": "combat,items",
+        "TFT14_Augment_BlackMarketShockTreatment": "combat,items",
+        "TFT14_Augment_BlackMarketShockTreatmentPlus": "combat,items",
+        "TFT14_Augment_BlackMarketGargantuanResolve": "combat,items",
+        "TFT14_Augment_BlackMarketUnstableEvolution": "combat,scaling",
+        "TFT14_Augment_BlackMarketGargantuanResolvePlus": "combat,items",
+        "TFT14_Augment_BlackMarket_ScopedWeapons": "combat",
+        "TFT14_Augment_BlackMarketTitanicStrength": "combat",
+        "TFT6_Augment_TheGoldenEggHR": "econ,scaling",
+        "TFT7_Augment_LivingForgeHR": "items,scaling",
+        "TFT6_Augment_HyperRoll": "econ",
+        "TFT6_Augment_CyberneticImplants3": "combat",
+        "TFT6_Augment_LudensEcho3": "combat",
+        "TFT6_Augment_CyberneticImplants2": "combat",
+        "TFT7_Augment_LastStand": "combat,scaling",
+        "TFT6_Augment_ThriftShop": "econ",
+        "TFT9_Augment_CyberneticBulk2": "combat",
+        "TFT9_Augment_CyberneticBulk3": "combat",
+        "TFT7_Augment_BigFriend": "combat",
+        "TFT9_Augment_HealingOrbsI": "combat",
+        "TFT_Augment_Pirates3": "econ",
+        "TFT6_Augment_WoodlandCharm": "combat",
+        "TFT_Augment_BranchingOutPlus": "trait,misc",
+        "TFT_Augment_ChemtechOverdrive": "combat,econ",
+        "TFT_Augment_Dominance3": "econ",
+        "TFT7_Augment_ThinkFast": "econ,misc",
+        "TFT7_Augment_AFK": "econ",
+        "TFT_Augment_HeroicGrabBagPlus": "econ",
+        "TFT_Augment_ShareTheSpotlight": "combat",
+        "TFT7_Augment_SacrificialPact": "",
+        "TFT_Augment_HeroicGrabBagPlusPlus": "econ",
+        "TFT6_Augment_HighEndShopping": "econ",
+        "TFT9_Augment_OneHundredDuckSizedHorses": "combat,misc",
+        "TFT9_Augment_OneHundredDuckSizedHorsesPlus": "combat,misc",
+        "TFT7_Augment_Preparation2": "combat,scaling",
+        "TFT6_Augment_Diversify1": "combat,misc",
+        "TFT6_Augment_BinaryAirdrop": "items",
+        "TFT_Augment_AxiomArc3": "combat,items",
+        "TFT_Augment_FutureSight2": "combat,misc",
+        "TFT7_Augment_CursedCrown": "combat,misc",
+        "TFT7_Augment_Preparation": "combat,scaling",
+        "TFT9_Augment_Commander_Ascension": "combat",
+        "TFT9_Augment_Commander_FinalAscension": "combat",
+        "TFT6_Augment_CalculatedLoss": "econ",
+        "TFT7_Augment_BigFriend2": "combat",
+        "TFT6_Augment_Twins3": "combat,misc",
+        "TFT9_Augment_FinalReserves": "econ,scaling",
+        "TFT9_Augment_HealingOrbsII": "combat",
+        "TFT6_Augment_CyberneticUplink2": "combat",
+        "TFT6_Augment_CyberneticUplink3": "combat",
+        "TFT9_Augment_Legend_PandorasItems2": "items",
+        "TFT9_Augment_Legend_BardPlaybook2": "items,scaling",
+        "TFT15_Augment_BattleAcademia_Hero101": "combat,scaling",
+        "TFT15_Augment_EdgelordCrown": "items,trait",
+        "TFT15_Augment_ProtectorCrest": "trait",
+        "TFT15_Augment_BastionCrest": "trait",
+        "TFT15_Augment_ProdigyCrown": "items,trait",
+        "TFT15_Augment_SupremeCellsCirclet": "trait",
+        "TFT15_Augment_TheCrew_SpaceCamp": "econ,trait",
+        "TFT15_Augment_KennenCarry": "combat,misc",
+        "TFT15_Augment_DrMundoCarry": "combat,misc",
+        "TFT15_Augment_CrystalGambit_DiamondHands": "econ,trait,misc",
+        "TFT15_Augment_Executioner_GoldenGuillotine": "econ,trait",
+        "TFT15_Augment_RingKingCrest": "trait",
+        "TFT15_Augment_SentaiCirclet": "trait",
+        "TFT15_Augment_Prodigy_UnboundArcana": "trait",
+        "TFT15_Augment_BattleAcademia_ClassPresident": "combat,trait",
+        "TFT15_Augment_Heavyweight_RingTheBell": "combat,trait",
+        "TFT15_Augment_SniperCrown": "trait",
+        "TFT15_Augment_CrystalRoseCirclet": "trait",
+        "TFT15_Augment_StarGuardian_Superstar": "combat,trait",
+        "TFT15_Augment_BastionCirclet": "trait",
+        "TFT15_Augment_StarGuardianCrest": "trait",
+        "TFT15_Augment_BattleAcademiaCrown": "items,trait",
+        "TFT15_Augment_StrategistCirclet": "trait",
+        "TFT15_Augment_SpellslingerCrown": "items,trait",
+        "TFT15_Augment_MalphiteCarry": "combat,misc",
+        "TFT15_Augment_SupremeCells_AllForOne": "combat,trait",
+        "TFT15_Augment_SoulFighterCrown": "items,trait",
+        "TFT15_Augment_SoulFighter_TheGodsEyeOpens": "combat,trait",
+        "TFT15_Augment_Bastion_RaidBoss": "combat,trait",
+        "TFT15_Augment_StrategistCrown": "items,trait",
+        "TFT15_Augment_Mentor_LearnFromTheBest": "combat,trait,scaling",
+        "TFT15_Augment_DestroyerCrown": "items,trait",
+        "TFT15_Augment_JuggernautCrest": "trait",
+        "TFT15_Augment_SentaiRanger_BeTheLegs": "combat,trait,misc",
+        "TFT15_Augment_Luchador_GrandSlam": "combat,trait",
+        "TFT15_Augment_JuggernautCirclet": "trait",
+        "TFT15_Augment_SentaiCrown": "items,trait",
+        "TFT15_Augment_BattleAcademiaCirclet": "trait",
+        "TFT15_Augment_ChallengerCirclet": "trait",
+        "TFT15_Augment_StarGuardian_PowerOfFriendship": "combat,trait",
+        "TFT15_Augment_CrystalRoseCrest": "trait",
+        "TFT15_Augment_NeekoCarry": "combat,misc",
+        "TFT15_Augment_SpellslingerCrest": "trait",
+        "TFT15_Augment_HeavyweightCirclet": "trait",
+        "TFT15_Augment_HeavyweightCrown": "items,trait",
+        "TFT15_Augment_TheCrew_EscapeVelocity": "combat,trait",
+        "TFT15_Augment_Edgelord_GainTheEdge": "combat,trait",
+        "TFT15_Augment_SupremeCells_NewContenders": "combat,trait",
+        "TFT15_Augment_UdyrCarry": "combat,misc",
+        "TFT15_Augment_ChallengerCrest": "trait",
+        "TFT15_Augment_Juggernaut_Indomitable": "combat,trait",
+        "TFT15_Augment_Wraith_ShadowHomunculous": "combat,trait",
+        "TFT15_Augment_StarGuardianCrown": "items,trait",
+        "TFT15_Augment_SentaiRanger_BeTheHead": "combat,trait,misc",
+        "TFT15_Augment_MightyMech_PowerUpload": "combat,trait",
+        "TFT15_Augment_Protector_PreemptiveProtection": "combat,trait",
+        "TFT15_Augment_ZacCarry": "combat,misc",
+        "TFT15_Augment_Mentor_TeachersCouncil": "combat,trait",
+        "TFT15_Augment_EmpyreanCrest": "trait",
+        "TFT15_Augment_ProtectorCirclet": "trait",
+        "TFT15_Augment_Strategist_GamePlan": "combat,trait",
+        "TFT15_Augment_EdgelordCrest": "trait",
+        "TFT15_Augment_SniperCirclet": "trait",
+        "TFT15_Augment_Luchador_TournamentTitans": "combat,trait",
+        "TFT15_Augment_DestroyerCirclet": "trait",
+        "TFT15_Augment_BastionCrown": "items,trait",
+        "TFT15_Augment_SupremeCellsCrown": "items,trait",
+        "TFT15_Augment_EdgelordCirclet": "trait",
+        "TFT15_Augment_Sorcerer_DazzlingDisplay": "combat,trait",
+        "TFT15_Augment_EmpyreanCirclet": "trait",
+        "TFT15_Augment_RingKingCrown": "items,trait",
+        "TFT15_Augment_ProtectorCrown": "items,trait",
+        "TFT15_Augment_HeavyweightCrest": "trait",
+        "TFT15_Augment_StarGuardian_TinyTeam": "combat,trait",
+        "TFT15_Augment_ViCarry": "combat,misc",
+        "TFT15_Augment_EmpyreanCrown": "items,trait",
+        "TFT15_Augment_Wraith_DeepeningShadows": "combat,trait",
+        "TFT15_Augment_JuggernautCrown": "items,trait",
+        "TFT15_Augment_StarGuardianCirclet": "trait",
+        "TFT15_Augment_SoulFighterCirclet": "trait",
+        "TFT15_Augment_ProdigyCrest": "trait",
+        "TFT15_Augment_BattleAcademiaCrest": "trait",
+        "TFT15_Augment_ProdigyCirclet": "trait",
+        "TFT15_Augment_SoulFighter_TournamentFavorites": "econ,trait,scaling",
+        "TFT15_Augment_SentaiRanger_BeTheHead_Gold": "combat,trait,misc",
+        "TFT15_Augment_SentaiCrest": "trait",
+        "TFT15_Augment_StrategistCrest": "trait",
+        "TFT15_Augment_Duelist_AdaptiveStyle": "combat,trait",
+        "TFT15_Augment_ChallengerCrown": "items,trait",
+        "TFT15_Augment_BattleAcademia_TransferStudents": "econ,trait,scaling",
+        "TFT15_Augment_CrystalRoseCrown": "items,trait",
+        "TFT15_Augment_RingKingCirclet": "trait",
+        "TFT15_Augment_Sniper_PreciseShot": "combat,trait",
+        "TFT15_Augment_DestroyerCrest": "trait",
+        "TFT15_Augment_ShenCarry": "combat,misc",
+        "TFT15_Augment_SniperCrest": "trait",
+        "TFT15_Augment_GarenCarry": "combat,misc",
+        "TFT15_Augment_MightyMech_MultiMech": "combat,trait,misc",
+        "TFT15_Augment_SentaiRanger_BeTheArms": "combat,trait,misc",
+        "TFT15_Augment_SoulFighter_SoulSurge": "combat,trait",
+        "TFT15_Augment_SoulFighterCrest": "trait",
+        "TFT15_Augment_SpellslingerCirclet": "trait",
+        "TFT15_Augment_SupremeCellsCrest": "trait",
+        "TFT_Augment_WaterLotus1": "combat",
+        "TFT_Augment_TrickstersGlassAugment": "combat",
+        "TFT_Augment_DeadlierCaps": "combat,items",
+        "TFT_Augment_FoodfightTactics": "combat",
+        "TFT10_Augment_FullyAdapted": "combat,items",
+        "TFT_Augment_ChaosEvolution": "combat,scaling",
+        "TFT_Augment_Crossfire2": "combat",
+        "TFT_Augment_Isekai_Sorcerer": "combat,items,trait",
+        "TFT_Augment_AnotherOne": "items,econ",
+        "TFT_Augment_ExplosiveGrowthPlus": "econ",
+        "TFT_Augment_AimForTheTop": "items,econ,misc",
+        "TFT_Augment_SilverDestiny": "econ,misc",
+        "TFT_Augment_ExplosiveGrowth": "econ",
+        "TFT_Augment_PsychicForge": "items",
+        "TFT7_Augment_BestFriends2": "combat",
+        "TFT7_Augment_BestFriends1": "combat",
+        "TFT_Augment_SilverDestinyPlus": "econ,misc",
+        "TFT_Augment_HeavyIsTheCrown": "combat,misc",
+        "TFT_Augment_LastSecondSave": "combat",
+        "TFT_Augment_StoryOfSeven": "scaling,misc",
+        "TFT_Augment_HowlingGale": "combat",
+        "TFT_Augment_Isekai_Strategist": "combat,items,trait",
+        "TFT_Augment_GoldenQuest": "scaling,misc",
+        "TFT_Augment_GoldDestiny": "econ,misc",
+        "TFT_Augment_NineLives": "misc",
+        "TFT_Augment_QuietQuitting": "items,econ",
+        "TFT_Augment_HoldTheLine": "combat",
+        "TFT6_Augment_SunfireBoard": "combat",
+        "TFT_Augment_HeftyRolls": "combat,scaling",
+        "TFT_Augment_GoldDestinyPlus": "econ,misc",
+        "TFT_Augment_HardBargain": "econ,scaling,misc",
+        "TFT_Augment_BackupDancers": "combat",
+        "TFT_Augment_PlotArmor": "combat",
+        "TFT_Augment_PocketRecombobulator": "econ,misc",
+        "TFT_Augment_WaterLotus2": "combat",
+        "TFT_Augment_SoloLeveling": "items,scaling,misc",
+        "TFT_Augment_TreasureHunt": "scaling,misc",
+        "TFT6_Augment_Keepers1": "combat",
+        "TFT_Augment_BloodRage": "combat",
+        "TFT6_Augment_SecondWind1": "combat",
+        "TFT9_Augment_StarsAreBorn": "econ",
+        "TFT_Augment_HomeCooking": "econ,scaling,misc",
+        "TFT_Augment_AuraFarming": "items,scaling",
+        "TFT_Augment_TeslaCoil": "combat",
+        "TFT_Augment_Incoming": "combat",
+        "TFT_Augment_ExclusiveCustomization": "items",
+        "TFT_Augment_EfficientShopper": "econ,scaling",
+        "TFT_Augment_TimeSkip": "econ,scaling",
+        "TFT_Augment_CryMeARiver": "combat,items",
+        "TFT_Augment_SilverDestinyPlusPlus": "econ,misc",
+        "TFT_Augment_Protagonist": "combat,items,misc",
+        "TFT9_Augment_StarterKit": "econ",
+        "TFT_Augment_PrismaticDestiny": "econ,misc",
+        "TFT_Augment_UnlimitedPower": "items",
+        "TFT_Augment_EvilBeyondMeasure": "combat",
+        "TFT_Augment_Isekai_Prodigy": "combat,items,trait",
+        "TFT_Augment_SliceOfLife": "econ,scaling",
+        "TFT_Augment_AHeroArrives": "combat",
+        "TFT_Augment_AnotherOnePlus": "items",
+        "TFT9_Augment_KnowYourEnemy": "combat",
+        "TFT6_Augment_Twins2": "combat,misc",
+        "TFT9_Augment_TonsOfStats": "combat",
+        "TFT_Augment_TragicalBlade": "items,scaling",
+        "TFT9_Augment_Legend_PumpingUp2": "combat,scaling",
+        "TFT_Augment_Underdogs": "combat",
+        "TFT16_Augment_RumbleCarry": "combat,misc",
+        "TFT16_Augment_Arcanist_ChaosMagic": "combat,trait",
+        "TFT16_Augment_BandleBounty": "econ,trait",
+        "TFT16_Augment_SlayerCrown": "items,trait",
+        "TFT16_Augment_IoniaCrown": "items,trait",
+        "TFT16_Augment_DarkinWeapon_Scythe": "items,trait",
+        "TFT16_Augment_BilgewaterCrown": "items,trait",
+        "TFT16_Augment_Targon_ClimbtheMountain": "combat,trait",
+        "TFT16_Augment_DefenderCirclet": "items,trait",
+        "TFT16_Augment_TheDarkinForge": "items",
+        "TFT16_Augment_ZaunCirclet": "items,trait",
+        "TFT16_Augment_TenetGuile": "combat",
+        "TFT16_Augment_Slayer_TotalDominationPlus": "combat,trait",
+        "TFT16_CarouselOfChaosAugment_TimeUndilator": "combat",
+        "TFT16_Augment_VoidCirclet": "items,trait",
+        "TFT16_Augment_Yordle_WildGrowth": "combat,econ",
+        "TFT16_Augment_ArtifactExpert_LichBane": "items,scaling",
+        "TFT16_Augment_NoxianInvasion": "combat,trait",
+        "TFT16_Augment_IxtalCrest": "items,trait",
+        "TFT16_Augment_UltraRapidFire": "combat,items",
+        "TFT16_Augment_CompleteCollection": "trait,misc",
+        "TFT16_Augment_ArtifactExpert_LudensTempest": "items",
+        "TFT16_TeamupAugment_SingedTeemo": "combat,misc",
+        "TFT16_Augment_WalkTheTruePath": "econ,trait",
+        "TFT16_Augment_DemaciaCirclet": "items,trait",
+        "TFT16_Augment_WardenCrown": "items,trait",
+        "TFT16_Augment_DefenderCrown": "items,trait",
+        "TFT16_Augment_Noxus_BringerOfRuin": "combat,scaling",
+        "TFT16_Augment_BrawlerCirclet": "items,trait",
+        "TFT16_Augment_VoidCrest": "items,trait",
+        "TFT16_Augment_ZaunCrown": "items,trait",
+        "TFT16_Augment_ChoGathCarry": "combat,misc",
+        "TFT16_Augment_DarkinWeapon_Aegis": "items,trait",
+        "TFT16_Augment_DarkinWeapon_Staff": "items,trait",
+        "TFT16_Augment_TheTrifarix": "combat",
+        "TFT16_Augment_WardenCirclet": "items,trait",
+        "TFT16_Augment_ShadowIsles_RuinedKing": "combat,trait",
+        "TFT16_Augment_ArtifactExpert_Manazane": "items",
+        "TFT16_Augment_GunslingerCrown": "items,trait",
+        "TFT16_Augment_PiltoverCrest": "items,trait",
+        "TFT16_Augment_YordleCrown": "items,trait",
+        "TFT16_Augment_DisruptorCirclet": "items,trait",
+        "TFT16_TeamupAugment_SpinToWin": "combat,scaling,misc",
+        "TFT16_Augment_LongshotCrest": "items,trait",
+        "TFT16_Augment_FreljordCrest": "items,trait",
+        "TFT16_Augment_EarthAxiom": "combat",
+        "TFT16_Augment_PiltoverCirclet": "items,trait",
+        "TFT16_Augment_BrawlerCrest": "items,trait",
+        "TFT16_Augment_FreljordCirclet": "items,trait",
+        "TFT16_Augment_ArtifactExpert_ZhonyasParadox": "items",
+        "TFT16_Augment_QuickstrikerCrest": "combat,items,trait",
+        "TFT16_Augment_Longshot_KeepAway": "trait",
+        "TFT16_Augment_XinZhaoCarry": "combat,misc",
+        "TFT16_Augment_ArtifactExpert_Fishbones": "items",
+        "TFT16_Augment_JuggernautCrown": "items,trait",
+        "TFT16_Augment_VanquisherCrown": "items,trait",
+        "TFT16_Augment_DisruptorCrown": "items,trait",
+        "TFT16_Augment_DarkinWeapon_Bow": "items",
+        "TFT16_Augment_ArcanistCrest": "items,trait",
+        "TFT16_Augment_ArtifactExpert_DeathfireGrasp": "items",
+        "TFT16_Augment_Ixtal_Expeditionist": "econ,trait,scaling",
+        "TFT16_Augment_ArtifactExpert_NavoriFlickerblades": "items",
+        "TFT16_Augment_BilgewaterCrest": "items,trait",
+        "TFT16_Augment_SlayerCrest": "items,trait",
+        "TFT16_Augment_DefenseOfIonia": "combat,trait",
+        "TFT16_Augment_ArtifactExpert_Hullbreaker": "items",
+        "TFT16_Augment_IoniaCrest": "items,trait",
+        "TFT16_Augment_DefenderCrest": "items,trait",
+        "TFT16_Augment_YordleCirclet": "items,trait",
+        "TFT16_Augment_WaterAxiom": "combat",
+        "TFT16_TeamupAugment_JarvanShyvana": "combat,econ,misc",
+        "TFT16_Augment_ArtifactExpert_BlightingJewel": "items",
+        "TFT16_Augment_Void_EvolveAndOvercome": "econ,trait",
+        "TFT16_Augment_DemaciaForever": "combat,trait,scaling",
+        "TFT16_Augment_DemaciaCrown": "items,trait",
+        "TFT16_Augment_ArtifactExpert_IndomitableGauntlet": "items",
+        "TFT16_Augment_Slayer_TotalDomination": "items",
+        "TFT16_Augment_LongshotCirclet": "items,trait",
+        "TFT16_Augment_BlitzcrankCarry": "combat,misc",
+        "TFT16_Augment_AirAxiom": "combat",
+        "TFT16_Augment_VanquisherCirclet": "items,trait",
+        "TFT16_Augment_ArtifactExpert_InnvervatingLocket": "items",
+        "TFT16_Augment_IxtalCrown": "items,trait",
+        "TFT16_Augment_BandleBountyPlus": "econ,trait",
+        "TFT16_Augment_ArtifactExpert_Dawncore": "items",
+        "TFT16_Augment_TenetVision": "items,econ,scaling",
+        "TFT16_Augment_WoodAxiom": "combat",
+        "TFT16_Augment_FireAxiom": "combat",
+        "TFT16_Augment_HeroOfThePlacidium": "combat,trait",
+        "TFT16_Augment_IxtalCirclet": "items,trait",
+        "TFT16_Augment_ZaunCrest": "items,trait",
+        "TFT16_Augment_InvokerCrest": "items,trait",
+        "TFT16_Augment_JuggernautCirclet": "items,trait",
+        "TFT16_Augment_FreljordCrown": "items,trait",
+        "TFT16_Augment_VanquisherCrest": "items,trait",
+        "TFT16_Augment_ArtifactExpert_ProwlersClaw": "items",
+        "TFT16_Augment_ShenCarry": "combat,misc",
+        "TFT16_Augment_ArcanistCrown": "items,trait",
+        "TFT16_Augment_SlayerCirclet": "items,trait",
+        "TFT16_Augment_ArtifactExpert_TitanicHydra": "items",
+        "TFT16_Augment_IoniaCirclet": "items,trait",
+        "TFT16_Augment_NoxusCrown": "items,trait",
+        "TFT16_Augment_WalkTheTruePathPlus": "econ,trait",
+        "TFT16_Augment_ArtifactExpert_SpectralCutlass": "items",
+        "TFT16_Augment_Zaun_SilcosRevenge": "combat,trait",
+        "TFT16_Augment_TheWorldRunes": "items,scaling,misc",
+        "TFT16_Augment_ArtifactExpert_TalismanOfAscension": "items",
+        "TFT16_Augment_DisruptorCrest": "items,trait",
+        "TFT16_Augment_LongshotCrown": "items,trait",
+        "TFT16_Augment_VoidCrown": "items,trait",
+        "TFT16_Augment_ArtifactExpert_HorizonFocus": "items",
+        "TFT16_Augment_Piltover_HexgateTravel": "econ,trait",
+        "TFT16_Augment_ArtifactExpert_SnipersFocus": "items",
+        "TFT16_Augment_IllaoiCarry": "combat,misc",
+        "TFT16_Augment_ArtifactExpert_WitsEnd": "items",
+        "TFT16_TeamupAugment_LucianVayne": "combat,misc",
+        "TFT16_Augment_TenetMight": "combat",
+        "TFT16_Augment_PiltoverCrown": "items,trait",
+        "TFT16_Augment_DemaciaCrest": "items,trait",
+        "TFT16_Augment_JuggernautCrest": "items,trait",
+        "TFT16_Augment_YordleCrest": "items,trait",
+        "TFT16_Augment_BrawlerCrown": "items,trait",
+        "TFT16_Augment_NoxusCrest": "items,trait",
+        "TFT16_Augment_QuickstrikerCrown": "items,trait",
+        "TFT16_TeamupAugment_AmbessaKindred": "combat,misc",
+        "TFT16_Augment_InvokerCirclet": "items,trait",
+        "TFT16_Augment_GunslingerCrest": "items,trait",
+        "TFT16_Augment_GunslingerCirclet": "items,trait",
+        "TFT16_Augment_ArtifactExpert_LightshieldCrest": "items,trait",
+        "TFT16_Augment_Vanquisher_PerfectParry": "combat,trait",
+        "TFT16_Augment_TheAxiomata": "combat,scaling",
+        "TFT16_Augment_ArtifactExpert_Shiv": "items",
+        "TFT16_Augment_Weightlifting": "trait,scaling,misc",
+        "TFT16_TeamupAugment_EkkoZilean": "combat,econ,misc",
+        "TFT16_Augment_Shurima_SecretsOfTheSands": "econ,trait,misc",
+        "TFT16_Augment_ArtifactExpert_UnendingDespair": "items",
+        "TFT16_Augment_InvokerCrown": "items,trait",
+        "TFT16_Augment_NoxusCirclet": "items,trait",
+        "TFT16_Augment_ArcanistCirclet": "items,trait",
+        "TFT16_Augment_WardenCrest": "items,trait",
+        "TFT16_Augment_QuickstrikerCirclet": "items,trait",
+        "TFT16_Augment_BilgewaterCirclet": "items,trait",
+        "TFT16_Augment_ArtifactExpert_SeekersArmguard": "items",
+        "TFT_Augment_Retribution": "combat,items",
+        "TFT_Augment_MinMaxer": "items",
+        "TFT_Augment_Indecision2": "econ,misc",
+        "TFT_Augment_ArcaneViktory": "combat",
+        "TFT_Augment_EpicRolldown": "econ,scaling",
+        "TFT_Augment_MaxBuild": "econ,scaling",
+        "TFT_Augment_SpreadingRoots": "items,econ",
+        "TFT_Augment_Indecision1": "econ,scaling",
+        "TFT_Augment_SmallGrabBag": "items",
+        "TFT_Augment_Unforgotten": "combat",
+        "TFT6_Augment_BandOfThieves2Plus": "items",
+        "TFT_Augment_GiantAndMighty": "combat",
+        "TFT10_Augment_CrashTestDummies": "combat",
+        "TFT11_Augment_TinyButDeadly": "combat",
+        "TFT_Augment_WinOut": "econ,scaling",
+        "TFT_Augment_EarlyLearning": "combat,scaling,misc",
+        "TFT_Augment_GrowthMindset": "econ",
+        "TFT_Augment_PrismaticDestinyPlus": "econ,misc",
+        "TFT6_Augment_MakeshiftArmor1": "combat",
+        "TFT6_Augment_MakeshiftArmor2": "combat",
+        "TFT_Augment_ChallengerDash": "combat",
+        "TFT_Augment_SeraphimsStaff": "combat,items",
+        "TFT_Augment_TheVidalion": "items,scaling,misc",
+        "TFT_Augment_TraitTreePlus": "items,econ,misc",
+        "TFT_Augment_ForgeRod": "items",
+        "TFT_Augment_FeedTheFlames": "combat,items",
+        "TFT_Augment_ComponentQuestBow": "items,scaling",
+        "TFT_Augment_WarmogsBuckle": "combat,items,scaling",
+        "TFT_Augment_UrfsGambit": "items,econ",
+        "TFT16_Augment_BilgewaterVsShadowIsles": "trait,misc",
+        "TFT6_Augment_Distancing": "combat",
+        "TFT_Augment_MagicRollMinus": "misc",
+        "TFT_Augment_ItemSpiritVisage": "combat,items",
+        "TFT_Augment_SpeedyDoubleKill": "items,econ,scaling",
+        "TFT_Augment_TwinGuardians": "combat",
+        "TFT_Augment_AdvancedLoan": "econ,misc",
+        "TFT_Augment_TheGoldenDragon": "items,econ,misc",
+        "TFT_Augment_ComponentQuestRod": "items,scaling,misc",
+        "TFT_Augment_InfinityProtection": "combat,items",
+        "TFT_Augment_ForgeSword": "items",
+        "TFT_Augment_FuriousBlows": "combat",
+        "TFT_Augment_MuseumHeist": "items",
+        "TFT_Augment_ForgedInStrength": "items,scaling",
+        "TFT_Augment_TraitTree": "items,econ,misc",
+        "TFT_Augment_SavingsAccount": "econ,scaling",
+        "TFT9_Augment_JeweledLotus": "combat",
+        "TFT_Augment_BirthdayReunion": "items,econ,scaling",
+        "TFT_Augment_SpreadingRootsPlus": "items,econ,misc",
+        "TFT_Augment_LuxurySubscription": "econ,scaling",
+        "TFT_Augment_AdvancedLoanPlus": "econ,misc",
+        "TFT6_Augment_TradeSector2": "econ",
+        "TFT_Augment_MarksMan": "combat",
+        "TFT_Augment_BodyguardTraining": "combat",
+        "TFT_Augment_WeStickTogether": "combat,trait,misc",
+        "TFT6_Augment_BandOfThieves2": "items",
+        "TFT_Augment_BoxingLessons": "combat",
+        "TFT_Augment_JustSlayer": "combat,items",
+        "TFT_Augment_ComponentQuestTear": "items,scaling",
+        "TFT_Augment_ItemGargoyleStoneplate": "combat,items",
+        "TFT_Augment_SweetTreats": "combat,items",
+        "TFT6_Augment_Distancing2": "combat",
+        "TFT6_Augment_BandOfThieves2PlusPlus": "items",
+        "TFT_Augment_LateGameScaling": "combat,econ",
+        "TFT_Augment_Waverider": "econ,scaling",
+        "TFT_Augment_ThreeThrees": "econ",
+        "TFT_Augment_ComponentQuestGlove": "items,scaling",
+        "TFT6_Augment_CelestialBlessing1": "combat",
+        "TFT6_Augment_CelestialBlessing2": "combat",
+        "TFT_Augment_ComponentQuestSword": "items,scaling",
+        "TFT6_Augment_CelestialBlessing3": "combat",
+        "TFT_Augment_ConstructACompanion": "econ,misc",
+        "TFT_Augment_AwakenedSoul": "combat",
+        "TFT9_Augment_GreaterJeweledLotus": "combat",
+        "TFT_Augment_MoneyMonsoon": "econ,scaling",
+        "TFT_Augment_TheDarkinBlade": "combat,items",
+        "TFT_Augment_ComponentQuestBelt": "items,scaling",
+        "TFT_Augment_LegionOfThrees": "combat,items,misc",
+        "TFT_Augment_GainGold": "econ",
+        "TFT_Augment_ComebackStory": "combat,scaling",
+        "TFT_Augment_PromisedProtection": "combat,items",
+        "TFT9_Augment_Legend_HighEndSector": "econ",
+        "TFT_Augment_JustHit": "econ",
+        "TFT16_Augment_DemaciaVsNoxus": "trait,misc",
+        "TFT16_Augment_XinZhaoCarryII": "combat,misc",
+        "TFT16_Augment_Targon_CosmicCalling": "items,econ",
+        "TFT_Augment_GildedSteel": "combat,econ",
+        "TFT17_Augment_EkkoGodAugment": "items",
+        "TFT17_Augment_SorakaGodAugment": "combat,scaling,misc",
+        "TFT17_Augment_AnimaSquad_Commander": "econ,trait,misc",
+        "TFT17_Augment_AurelionSolGodAugment": "misc",
+        "TFT17_Augment_AurelionSolGodAugment_SmallQuest": "combat",
+        "TFT17_Augment_InvaderZed": "items,econ",
+        "TFT17_Augment_AhriGodAugment": "combat,econ,scaling",
+        "TFT17_Augment_AurelionSolGodAugment_BoonOfResurrection": "misc",
+        "TFT17_Augment_AatroxCarry": "combat,misc",
+        "TFT17_Augment_YasuoGodAugment_MoreHexes": "combat",
+        "TFT17_Augment_PoppyCarry": "combat,misc",
+        "TFT17_Augment_IvernMinionCarry": "combat,misc",
+        "TFT17_Augment_PykeCarry": "combat,econ,misc",
+        "TFT17_Augment_YasuoGodAugment_GoldenHex": "combat,econ",
+        "TFT17_Augment_ThreshGodAugment": "combat,misc",
+        "TFT17_Augment_JaxCarry": "combat,misc",
+        "TFT17_Augment_ApotheoticForge": "items",
+        "TFT17_Augment_EvelynnGodAugment": "combat,misc",
+        "TFT17_Augment_NasusCarry": "combat,misc",
+        "TFT17_Augment_KayleGodAugment": "items",
+        "TFT17_Augment_YasuoGodAugment_PaintedPower": "combat,econ",
+        "TFT17_Augment_KayleGodAugment_Scrapper": "items",
+        "TFT17_Augment_VarusGodAugment_BoonOfStars": "combat,econ,scaling",
+        "TFT17_Augment_EvelynnGodAugment_BloodPrice": "econ,misc",
+        "TFT6_Augment_TinyTitans": "misc",
+        "TFT7_Augment_UrfsGrabBag2": "items,econ",
+        "TFT_Augment_TheBaronsLair": "combat,items",
+        "TFT_Augment_FrontlineFoundation": "econ,trait",
+        "TFT_Augment_BacklineBlueprint": "econ,trait",
+        "TFT_Augment_CognitiveTax": "econ",
+        "TFT9_Augment_YouHaveMyBow": "combat,items",
+        "TFT_Augment_CognitiveTaxPlus": "econ",
+        "TFT_Augment_GroupHug2": "combat",
+        "TFT_Augment_GroupHug1": "combat",
+        "TFT_Augment_Expedition": "econ,misc",
+        "TFT6_Augment_Electrocharge2": "combat",
+        "TFT6_Augment_Electrocharge1": "combat",
+        "TFT9_Augment_HedgeFundPlus": "econ",
+        "TFT_Augment_GoldenGamble": "items,econ,misc",
+        "TFT_Augment_ChargeTransfer1": "combat",
+        "TFT_Augment_ChargeTransfer2": "combat",
+        "TFT_Augment_CosmicRestart": "econ,trait,misc",
+        "TFT_Augment_Dhampyr1": "combat,misc",
+        "TFT_Augment_Dhampyr2": "combat,misc",
+        "TFT6_Augment_SecondWind2": "combat",
+        "TFT_Augment_GoldenGamblePlus": "items,econ,misc",
+        "TFT_Augment_FeelingLucky": "econ,misc",
+        "TFT_Augment_ForgeAFriend": "econ,misc",
+        "TFT_Augment_ExclusiveCustomization2": "items,econ",
+        "TFT_Augment_BoosterPack": "econ",
+        "TFT_Augment_GoldenGamblePlusPlus": "items,econ,misc",
+        "TFT_Augment_SideEffects": "combat",
+        "TFT_Augment_TheTower": "combat,scaling,misc",
+        "TFT_Augment_Misfits": "combat,econ",
+        "TFT_Augment_MoneyHungry": "econ,misc",
+        "TFT_Augment_MayTheFoursBeWithYou": "combat,econ",
+        "TFT_Augment_SizeMatters": "items",
+        "TFT_Augment_BoosterPackPlusPlus": "econ",
+        "TFT_Augment_BoosterPackPlus": "econ",
+        "TFT9_Augment_Commander_PartialAscension": "combat",
+        "TFT_Augment_CognitiveOverload": "econ",
+        "TFT_Augment_KickStart": "econ",
+        "DA_BoxingLessons": "combat",
+        "DA_CelestialBlessingI": "combat",
+        "DA_Corrosion": "combat",
+        "DA_ElectrochargeI": "combat",
+        "DA_FindYourCenter": "combat",
+        "DA_FocusedFire": "combat",
+        "DA_GlassCannon_Silver": "combat",
+        "DA_GroupHugI": "combat",
+        "DA_HealingOrbsI": "combat",
+        "DA_MakeshiftArmorI": "combat",
+        "DA_PartialAscension": "combat",
+        "DA_TheTower": "combat",
+        "DA_Lineup": "combat",
+        "DA_TwinGuardians": "combat",
+        "DA_Dummify": "combat,misc",
+        "DA_18_ResidualMagic": "combat,scaling",
+        "DA_18_ResidualMagicPlus": "combat,scaling",
+        "DA_18_ResidualMagicPlusPlus": "combat,scaling",
+        "DA_18_InfernoTraitAugment": "combat,trait",
+        "DA_StandUnited": "combat,trait",
+        "DA_VerticalityI": "combat,trait",
+        "DA_CalledShot": "econ",
+        "DA_CapitalGainsI": "econ",
+        "DA_ChampDelivery": "econ",
+        "DA_ChampDeliveryPlus": "econ",
+        "DA_ChampDeliveryPlusPlus": "econ",
+        "DA_CognitiveTax": "econ",
+        "DA_CognitiveTaxPlus": "econ",
+        "DA_CraftedCrafting": "econ",
+        "DA_18_GoodForSomethingI": "econ",
+        "DA_KickStart": "econ",
+        "DA_Kingslayer": "econ",
+        "DA_MissedConnections": "econ",
+        "DA_18_OnesTwosThree": "econ",
+        "DA_PandorasBench": "econ",
+        "DA_PatienceIsAVirtue": "econ",
+        "DA_QuickStreaks": "econ",
+        "DA_RollingForDays": "econ",
+        "DA_SilverSpoon": "econ",
+        "DA_TeamBuilding": "econ",
+        "DA_18_WispRebatePlus": "econ",
+        "DA_18_WispRebatePlusPlus": "econ",
+        "DA_Expedition": "econ,misc",
+        "DA_FeelingLucky": "econ,misc",
+        "DA_ForgeAFriend": "econ,misc",
+        "DA_FutureFocused": "econ,misc",
+        "DA_LoadedDice": "econ,misc",
+        "DA_Recombobulator": "econ,misc",
+        "DA_SilverDestiny": "econ,misc",
+        "DA_SilverDestinyPlus": "econ,misc",
+        "DA_SilverDestinyPlusPlus": "econ,misc",
+        "DA_SlightlyMagicRoll": "econ,misc",
+        "DA_YoungAndWildAndFree": "econ,misc",
+        "DA_18_CaretakersAlly": "econ,scaling",
+        "DA_LateGameSpecialist": "econ,scaling",
+        "DA_SliceOfLife": "econ,scaling",
+        "DA_BandOfThieves": "items",
+        "DA_ComponentBuffet": "items",
+        "DA_ItemGrabBag": "items",
+        "DA_LatentForge": "items",
+        "DA_PandorasItemsI": "items",
+        "DA_SmallGrabBag": "items",
+        "DA_IronAssets": "items,econ",
+        "DA_18_OneTwoFive": "items,econ",
+        "DA_BackupBows": "items,scaling",
+        "DA_CarveAPath": "items,scaling",
+        "DA_ExtraBuckles": "items,scaling",
+        "DA_FlowingTears": "items,scaling",
+        "DA_18_BranchingOut": "items,trait",
+        "DA_18_BranchingOutPlus": "items,trait",
+        "DA_AugmentedPower": "misc",
+        "DA_ArcaneViktory": "combat",
+        "DA_Ascension": "combat",
+        "DA_BodyguardTraining": "combat",
+        "DA_BronzeForLifeI": "combat",
+        "DA_CelestialBlessingII": "combat",
+        "DA_ChallengersGrace": "combat",
+        "DA_ClockworkAccelerator": "combat",
+        "DA_ElectrochargeII": "combat",
+        "DA_GlassCannon_Gold": "combat",
+        "DA_GroupHugII": "combat",
+        "DA_HealingOrbsII": "combat",
+        "DA_JeweledLotus_I": "combat",
+        "DA_MakeshiftArmorII": "combat",
+        "DA_PlotArmor": "combat",
+        "DA_TonsOfStatsI": "combat",
+        "DA_18_FOURcing": "combat,econ",
+        "DA_GildedSteel": "combat,econ",
+        "DA_ItsMeBaby": "combat,econ",
+        "DA_SoloLeveling": "combat,econ,misc",
+        "DA_LateGameScaling": "combat,econ,scaling",
+        "DA_CryMeARiver": "combat,items",
+        "DA_CyberneticImplants_Gold": "combat,items",
+        "DA_CyberneticUplink_Gold": "combat,items",
+        "DA_InfinityProtection": "combat,items",
+        "DA_PromisedProtection": "combat,items",
+        "DA_SeraphimsStaff": "combat,items",
+        "DA_SoloPlate": "combat,items",
+        "DA_SpiritOfRedemption": "combat,items",
+        "DA_URF": "combat,items",
+        "DA_CookingPot": "combat,items,scaling",
+        "DA_HeartOfSteel": "combat,items,scaling",
+        "DA_LegionOfThrees": "combat,items,trait",
+        "DA_DoubleTrouble": "combat,misc",
+        "DA_InvestmentStrategyI": "combat,econ,scaling",
+        "DA_EarlyLearnings": "combat,scaling,misc",
+        "DA_NoScoutNoPivot": "combat,scaling,misc",
+        "DA_18_CovenTraitAugment_LootToAP": "combat,trait",
+        "DA_18_FaeTraitAugment": "combat,trait",
+        "DA_18_ElderwoodTraitAugment": "combat,trait",
+        "DA_18_SprykinAugment": "combat,trait",
+        "DA_18_LunarTraitAugment": "combat,trait",
+        "DA_18_LunarTraitAugmentPlus": "combat,trait",
+        "DA_18_RivalsAugment": "combat,trait",
+        "DA_18_RivalsAugmentPlus": "combat,trait",
+        "DA_VerticalityII": "combat,trait",
+        "DA_BonusGift": "econ",
+        "DA_BonusGiftPlus": "econ",
+        "DA_BoosterPack": "econ",
+        "DA_BoosterPackPlus": "econ",
+        "DA_BoosterPackPlusPlus": "econ",
+        "DA_CalculatedLoss": "econ",
+        "DA_CapitalGainsII": "econ",
+        "DA_ClearMind": "econ",
+        "DA_ClutteredMind": "econ",
+        "DA_CognitiveOverload": "econ",
+        "DA_Epoch": "econ",
+        "DA_EpochPlus": "econ",
+        "DA_ExplosiveGrowth": "econ",
+        "DA_ExplosiveGrowthPlus": "econ",
+        "DA_GainGold": "econ",
+        "DA_HeroicGrabBag": "econ",
+        "DA_HeroicGrabBagPlus": "econ",
+        "DA_HeroicGrabBagPlusPlus": "econ",
+        "DA_Hustler": "econ",
+        "DA_MaliciousMonetization": "econ",
+        "DA_MoneyHungry_NotBroken": "econ",
+        "DA_MoneyHungryPlus": "econ",
+        "DA_PatientStudy": "econ",
+        "DA_Pilfer": "econ",
+        "DA_TradeSector": "econ",
+        "DA_TradeSectorPlus": "econ",
+        "DA_AdvancedLoan": "econ,misc",
+        "DA_AdvancedLoanPlus": "econ,misc",
+        "DA_ConstructACompanion": "econ,misc",
+        "DA_GoldDestiny": "econ,misc",
+        "DA_GoldDestinyPlus": "econ,misc",
+        "DA_HardBargain": "econ,misc",
+        "DA_MagicRoll": "econ,misc",
+        "DA_TimeSkip": "econ,misc",
+        "DA_18_WeightTheWorth": "econ,misc",
+        "DA_EpicRolldown": "econ,scaling",
+        "DA_MaxBuild": "econ,scaling",
+        "DA_WorththeWait": "econ,scaling",
+        "DA_18_BlossomTraitAugment": "econ,trait",
+        "DA_18_RiftbeastTraitAugmentStampede": "econ,trait",
+        "DA_18_BigGrabBag": "items",
+        "DA_PandorasItemsII": "items",
+        "DA_PortableForge": "items",
+        "DA_Replication": "items",
+        "DA_SalvageBin": "items",
+        "DA_SalvageBinPlus": "items",
+        "DA_Staffsmith": "items",
+        "DA_Swordsmith": "items",
+        "DA_18_DuoQueue": "items,econ",
+        "DA_ExclusiveCustomization": "items,econ",
+        "DA_Slammin": "items,econ",
+        "DA_SlamminPlus": "items,econ",
+        "DA_SpeedyDoubleKill": "items,econ",
+        "DA_TheGoldenDragon": "items,econ,misc",
+        "DA_BirthdayReunion": "items,econ,scaling",
+        "DA_Warpath": "items,econ,scaling",
+        "DA_BacklineBlueprint": "items,econ,trait",
+        "DA_FrontlineFoundation": "items,econ,trait",
+        "DA_SpreadingRoots": "items,trait",
+        "DA_SpreadingRootsPlus": "items,econ,trait",
+        "DA_CaretakersFavor": "items,scaling",
+        "DA_WovenMagic": "items,scaling",
+        "DA_18_FloraFatalisAugment": "items,trait",
+        "DA_18_FloraFatalisAugmentPlus": "items,trait",
+        "DA_18_FloraFatalisAugmentPlusPlus": "items,trait",
+        "DA_BlackthornTraitAugment": "items,trait",
+        "DA_18_PrimalAugment_Nidalee": "trait",
+        "DA_18_PrimalAugment_Sivir": "trait",
+        "DA_18_PrimalAugmentPlus_Nidalee": "trait",
+        "DA_18_PrimalAugmentPlus_Sivir": "trait",
+        "DA_18_CovenTraitAugment": "trait",
+        "DA_18_RiftbeastTraitAugment": "trait",
+        "DA_18_SolarTraitAugment": "trait,scaling",
+        "DA_BronzeForLifeII": "combat",
+        "DA_CelestialBlessingIII": "combat",
+        "DA_GiantAndMighty": "combat",
+        "DA_HoldTheLine": "combat",
+        "DA_JeweledLotus_II": "combat",
+        "DA_SoulAwakening": "combat",
+        "DA_TonsOfStatsII": "combat",
+        "DA_InvestmentStrategy": "combat,econ,scaling",
+        "DA_BaronsLair": "combat,items",
+        "DA_BeltOverflow": "combat,items",
+        "DA_Coronation": "combat,items",
+        "DA_OneBuffTwoBuff": "combat,items",
+        "DA_Retribution": "combat,items",
+        "DA_SweetTreats": "combat,items",
+        "DA_SwordOverflow": "combat,items",
+        "DA_WandOverflow": "combat,items",
+        "DA_WeStickTogether": "combat,items,trait",
+        "DA_CursedCrown": "combat,misc",
+        "DA_NestingDolls": "combat,misc",
+        "DA_NestingDollsPlus": "combat,misc",
+        "DA_NestingDollsPlusPlus": "combat,misc",
+        "DA_ComebackStory": "combat,scaling",
+        "DA_VerticalityIII": "combat,trait",
+        "DA_CommerceCore": "econ",
+        "DA_HedgeFund": "econ",
+        "DA_InvestedPlus": "econ",
+        "DA_InvestedPlusPlus": "econ",
+        "DA_LevelUp": "econ",
+        "DA_PrismaticTicket": "econ",
+        "DA_UpwardMobility": "econ",
+        "DA_GoingLong": "econ,misc",
+        "DA_PrismaticDestiny": "econ,misc",
+        "DA_PrismaticDestinyPlus": "econ,misc",
+        "DA_StarringUp": "econ,misc",
+        "DA_BirthdayPresent": "econ,scaling",
+        "DA_LuxurySubscription": "econ,scaling",
+        "DA_MoneyMonsoon": "econ,scaling",
+        "DA_ShoppingSpree": "econ,scaling",
+        "DA_SubscriptionService": "econ,scaling",
+        "DA_WorththeWaitII": "econ,scaling",
+        "DA_BandOfThievesII": "items",
+        "DA_BandOfThievesIIPlus": "items",
+        "DA_BandOfThievesIIPlusPlus": "items",
+        "DA_BuriedTreasuresIII": "items",
+        "DA_ForgedInStrength": "items",
+        "DA_LuckyGloves": "items",
+        "DA_LuckyGlovesPlus": "items",
+        "DA_Min_Max": "items",
+        "DA_PandorasItemsIII": "items",
+        "DA_RadiantRascal": "items",
+        "DA_RadiantRelic": "items",
+        "DA_ComponentQuest": "items,econ",
+        "DA_NestingAnvils": "items,econ",
+        "DA_NestingAnvilsPlus": "items,econ",
+        "DA_ShimmerscaleEssence": "items,econ",
+        "DA_UrfsGrabBag": "items,econ",
+        "DA_GoldenGamble": "items,econ,misc",
+        "DA_GoldenGamblePlus": "items,econ,misc",
+        "DA_GoldenGamblePlusPlus": "items,econ,misc",
+        "DA_GoldenEgg": "items,econ,scaling",
+        "DA_HardCommit": "items,econ,trait",
+        "DA_TheTraitTree": "items,econ,trait",
+        "DA_TheTraitTreePlus": "items,econ,trait",
+        "DA_DeadlierBlades": "items,scaling",
+        "DA_DeadlierCaps": "items,scaling",
+        "DA_LivingForge": "items,scaling",
+        "DA_18_LuxAugmentII": "items,trait",
+        "DA_TacticiansKitchen": "items,trait",
+        "DA_TraitLadder": "items,trait,misc",
+        "DA_Flexible": "items,trait,scaling",
+        "DA_CallToChaos": "misc",
+        "DA_GoodForSomethingI": "econ",
+        "DA_OneTwoFive": "items,econ",
+        "DA_BranchingOut": "items,trait",
+        "DA_BranchingOutPlus": "items,trait",
+        "DA_KnowYourEnemy": "combat",
+        "DA_BigGrabBag": "items",
+        "DA_PandorasItemsIIMinus": "items",
+        "DA_PandorasItemsIIPlus": "items",
+        "DA_PandorasItemsIIPlusPlus": "items",
+        "DA_BuildABud": "econ",
+        "DA_ExpectedUnexpectedness": "econ,misc",
+        "DA_Olaf19_HeroAugment": "combat",
+        "DA_Elise19_HeroAugment": "combat",
+        "DA_Lillia19_HeroAugment": "combat",
+        "DA_FighterFlight": "combat",
+        "DA_Sett19_HeroAugment": "combat",
+        "DA_DangerousDuet": "combat",
+        "DA_TheDrop": "combat",
+        "DA_CritQuintessence": "combat,econ",
+        "DA_Kennen19_HeroAugment": "combat,scaling",
+        "DA_StatsOnStats": "combat,scaling",
+        "DA_ThreeFourTime": "econ",
+        "DA_FourFourTime": "econ",
+        "DA_BundleOShrooms": "econ",
+        "DA_Steamroll": "econ",
+        "DA_KnowledgeDownload": "econ",
+        "DA_OneTwosThree": "econ",
+        "DA_ReunionShowI": "econ",
+        "DA_19_PyramidScheme_Level2": "econ,misc",
+        "DA_19_PyramidScheme_Level3": "econ,misc",
+        "DA_19_PyramidScheme_Level4": "econ,misc",
+        "DA_19_PyramidScheme_Level5": "econ,misc",
+        "DA_19_PyramidScheme_Level6": "econ,misc",
+        "DA_19_PyramidScheme_Level7": "econ,misc",
+        "DA_19_PyramidScheme_Level8": "econ,misc",
+        "DA_CaretakersAlly": "econ,scaling",
+        "DA_BeltSmith1": "items",
+        "DA_CasterApprentice": "items",
+        "DA_FighterApprentice": "items",
+        "DA_MarksmanApprentice": "items",
+        "DA_StaffSmith1": "items",
+        "DA_SwordSmith1": "items",
+        "DA_TankApprentice": "items",
+        "DA_WorldTour": "items",
+        "DA_VIPAccess": "misc",
+        "DA_VIPAccessPlus": "misc",
+        "DA_VIPAccessPlusPlus": "misc",
+        "DA_CheatCode": "misc",
+        "DA_FighterFlightII": "combat",
+        "DA_Renekton19_HeroAugment": "combat",
+        "DA_19_RareCollection": "combat",
+        "DA_Omelas": "combat",
+        "DA_DangerousDuetII": "combat",
+        "DA_SubmitToThePit": "combat",
+        "DA_TheDropGold": "combat",
+        "DA_Annie19_HeroAugment": "combat",
+        "DA_ArmedAndGenerous": "combat,items",
+        "DA_ArmorStand": "combat,items",
+        "DA_ChaliceOfPowerAugment": "combat,items",
+        "DA_ThatsThatEspresso": "combat,items",
+        "DA_RanduinsOmenAugment": "combat,items",
+        "DA_ZekesHeraldAugment": "combat,items",
+        "DA_ZZRotAugment": "combat,items",
+        "DA_StatsOnStatsII": "combat,scaling",
+        "DA_BattleOfTheBands": "combat,trait",
+        "DA_Augment19_Heartsteel_BigSolo": "combat,trait",
+        "DA_Jazz19_DigOnThis": "combat,trait",
+        "DA_Classical19_CombatAugment": "combat,trait",
+        "DA_IonicSpark19_LightUpTheSky": "combat,trait",
+        "DA_IonicSpark19_OurHeartsAligned": "combat,trait",
+        "DA_DemonVision19_RockAllNite": "combat,trait",
+        "DA_KDA19_RunningWild": "combat,trait",
+        "DA_Augment19_Heartsteel_SmallSquad": "combat,trait",
+        "DA_Augment19_Manager_StakeholderMeeting": "combat,trait",
+        "DA_Augment19_Manager_StakeholderMeetingLate": "combat,trait",
+        "DA_DemonVision19_Deathbringer": "combat,trait,scaling",
+        "DA_IonicSpark19_ForeverBurningBrighter": "combat,trait,scaling",
+        "DA_Pentakill19_GatheringStorm": "combat,trait,scaling",
+        "DA_GoodFOURtune": "econ",
+        "DA_ReunionShowII": "econ",
+        "DA_ChampionAirdrop": "econ,scaling",
+        "DA_Choreographer19_DanceParty": "econ,trait",
+        "DA_Renegade19_HighRolling": "econ,trait",
+        "DA_KDA19_StarPower": "econ,trait",
+        "DA_Glitterbomb19_RerollExe": "econ,trait,scaling",
+        "DA_19_AimHigh": "items",
+        "DA_BeltSmith2": "items",
+        "DA_AllThatShimmers": "items,econ",
+        "DA_AllThatShimmers+": "items,econ",
+        "DA_DuoQueue": "items,econ",
+        "DA_Pinata": "items,econ",
+        "DA_Swiftstriker19_DeathByAThousandCuts": "items,econ,trait",
+        "DA_VIPAccessII": "misc",
+        "DA_VIPAccessIIPlus": "misc",
+        "DA_CheatCodeGold": "misc",
+        "DA_MadScience": "combat",
+        "DA_DangerousDuetIII": "combat",
+        "DA_TrueDamage19_PainIntoPassion": "combat,econ,trait",
+        "DA_BoosterBox": "econ",
+        "DA_DuplicatorDeal": "econ,misc",
+        "DA_Cloning": "econ,scaling",
+        "DA_19_PyramidScheme": "econ,scaling,misc",
+        "DA_Oceansong19_EconAugment": "econ,trait",
+        "DA_ThreeStepsAhead": "items,econ",
+        "DA_PandorasBox": "items,econ,misc",
+        "DA_Royalties": "items,econ,scaling",
+        "DA_Augment19_Manager_ManagementTrack": "items,econ,trait",
+        "DA_Augment19_Manager_ManagementTrackPlus": "items,econ,trait",
+        "DA_StarOfTheShow": "items,econ,trait",
+        "DA_19_ArcanistCirclet": "items,trait",
+        "DA_19_ArcanistCrown": "items,trait",
+        "DA_19_OceanSongCirclet": "items,trait",
+        "DA_19_OceanSongCrown": "items,trait",
+        "DA_19_ChoreographerCirclet": "items,trait",
+        "DA_19_ChoreographerCrown": "items,trait",
+        "DA_19_VirtuososCirclet": "items,trait",
+        "DA_19_VirtuososCrown": "items,trait",
+        "DA_19_HeartsteelCirclet": "items,trait",
+        "DA_19_HeartsteelCrown": "items,trait",
+        "DA_19_HitmakerCirclet": "items,trait",
+        "DA_19_HitmakerCrown": "items,trait",
+        "DA_19_IllBeatsCirclet": "items,trait",
+        "DA_19_IllBeatsCrown": "items,trait",
+        "DA_19_IonicSparkCirclet": "items,trait",
+        "DA_19_IonicSparkCrown": "items,trait",
+        "DA_19_JazzCirclet": "items,trait",
+        "DA_19_JazzCrown": "items,trait",
+        "DA_19_KDACirclet": "items,trait",
+        "DA_19_KDACrown": "items,trait",
+        "DA_19_PentakillCirclet": "items,trait",
+        "DA_19_PentakillCrown": "items,trait",
+        "DA_19_RenegadeCirclet": "items,trait",
+        "DA_19_RenegadeCrown": "items,trait",
+        "DA_19_DemonVisionCirclet": "items,trait",
+        "DA_19_DemonVisionCrown": "items,trait",
+        "DA_19_MosherCirclet": "items,trait",
+        "DA_19_MosherCrown": "items,trait",
+        "DA_19_SwiftstrikerCirclet": "items,trait",
+        "DA_19_SwiftstrikerCrown": "items,trait",
+        "DA_Heavenscale19_TheImmortalJourney": "items,trait",
+        "DA_19_TrueDamageCirclet": "items,trait",
+        "DA_19_TrueDamageCrown": "items,trait",
+        "DA_CheatCodePrismatic": "misc",
+        "DA_19_HeartsteelPrismaticTour": "trait,misc",
+        "DA_19_HeartsteelPrismaticTourPlus": "trait,misc",
+        "DA_19_IonicSparkPrismaticTour": "trait,misc",
+        "DA_19_IonicSparkPrismaticTourPlus": "trait,misc",
+        "DA_19_KDAPrismaticTour": "trait,misc",
+        "DA_19_KDAPrismaticTourPlus": "trait,misc",
+        "DA_19_PentakillPrismaticTour": "trait,misc",
+        "DA_19_PentakillPrismaticTourPlus": "trait,misc",
+        "DA_19_TrueDamagePrismaticTour": "trait,misc"
+      }
+    },
+    "created_at": "2026-11-24T21:26:40.995Z",
+    "updated_at": "2026-12-17T11:32:00.307Z",
+    "content_id": "dfd85639"
+  },
+  "updated": 1797517149442,
+  "tft_set": "TFTSet19",
+  "tier_list_set": "TFTSet19",
+  "queue_id": 1100
+}

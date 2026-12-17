@@ -1,0 +1,2247 @@
+{
+  "results": [
+    {
+      "itemName": "DA_18_EmblemBlackthorn",
+      "places": [
+        6,
+        2,
+        7,
+        3,
+        5,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemBlossom",
+      "places": [
+        5,
+        3,
+        6,
+        5,
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemBrawler",
+      "places": [
+        7,
+        7,
+        6,
+        2,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemCoven",
+      "places": [
+        3,
+        1,
+        4,
+        2,
+        1,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemDefender",
+      "places": [
+        7,
+        2,
+        3,
+        5,
+        0,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemElderwood",
+      "places": [
+        27,
+        17,
+        23,
+        10,
+        5,
+        5,
+        1,
+        2
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemExecutioner",
+      "places": [
+        12,
+        7,
+        4,
+        2,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemFae",
+      "places": [
+        3,
+        4,
+        6,
+        2,
+        2,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemFloraFatalis",
+      "places": [
+        3,
+        3,
+        7,
+        2,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemFloraFatalisAugment",
+      "places": [
+        2,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemHunter",
+      "places": [
+        7,
+        4,
+        4,
+        5,
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemInferno",
+      "places": [
+        12,
+        5,
+        3,
+        1,
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemInvoker",
+      "places": [
+        16,
+        10,
+        9,
+        5,
+        4,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemJuggernaut",
+      "places": [
+        4,
+        6,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemLunar",
+      "places": [
+        28,
+        16,
+        6,
+        5,
+        5,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemPrimal",
+      "places": [
+        1,
+        0,
+        5,
+        5,
+        2,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemRapidfire",
+      "places": [
+        7,
+        6,
+        5,
+        10,
+        1,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemSlayer",
+      "places": [
+        10,
+        3,
+        4,
+        3,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemSpellweaver",
+      "places": [
+        7,
+        2,
+        4,
+        6,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemSprykin",
+      "places": [
+        4,
+        6,
+        5,
+        5,
+        1,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "itemName": "DA_18_EmblemVanguard",
+      "places": [
+        14,
+        4,
+        7,
+        1,
+        3,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "itemName": "DA_AdaptiveHelm",
+      "places": [
+        1524897,
+        1398578,
+        1277489,
+        1128345,
+        938091,
+        818717,
+        714026,
+        553171
+      ]
+    },
+    {
+      "itemName": "DA_AdaptiveHelm_Radiant",
+      "places": [
+        14688,
+        12320,
+        12036,
+        11925,
+        11433,
+        10969,
+        10668,
+        10017
+      ]
+    },
+    {
+      "itemName": "DA_Arcanist19_Emblem",
+      "places": [
+        139730,
+        124642,
+        106036,
+        103085,
+        97658,
+        90654,
+        83481,
+        76860
+      ]
+    },
+    {
+      "itemName": "DA_ArchangelsStaff",
+      "places": [
+        1205054,
+        1255942,
+        1196695,
+        1099533,
+        952002,
+        844189,
+        715609,
+        541258
+      ]
+    },
+    {
+      "itemName": "DA_ArchangelsStaffRadiant",
+      "places": [
+        13812,
+        13870,
+        13840,
+        13191,
+        11965,
+        11408,
+        9971,
+        8078
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_AegisOfDawn",
+      "places": [
+        39953,
+        44861,
+        45956,
+        44857,
+        41962,
+        39734,
+        35851,
+        29544
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_AegisOfDusk",
+      "places": [
+        31747,
+        33655,
+        34708,
+        34576,
+        33080,
+        31876,
+        30006,
+        25718
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_BlightingJewel",
+      "places": [
+        79071,
+        55468,
+        46584,
+        43338,
+        39712,
+        37463,
+        35702,
+        32166
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_CappaJuice",
+      "places": [
+        16396,
+        15529,
+        15059,
+        15179,
+        14393,
+        14279,
+        13510,
+        12457
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_Dawncore",
+      "places": [
+        74181,
+        65896,
+        63065,
+        60623,
+        58232,
+        56875,
+        53862,
+        48297
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_DeathsDefiance",
+      "places": [
+        29247,
+        31100,
+        31647,
+        30948,
+        29603,
+        28536,
+        26416,
+        23341
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_EternalPact",
+      "places": [
+        32680,
+        32031,
+        30646,
+        28739,
+        26543,
+        24933,
+        22487,
+        19940
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_Fishbones",
+      "places": [
+        36670,
+        41215,
+        41476,
+        40234,
+        37407,
+        35256,
+        32278,
+        27856
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_ForbiddenIdol",
+      "places": [
+        15102,
+        17789,
+        19871,
+        20811,
+        21370,
+        21914,
+        21387,
+        19773
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_GamblersBlade",
+      "places": [
+        153500,
+        147239,
+        136597,
+        125308,
+        112957,
+        104062,
+        92906,
+        81678
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_GoldCollector",
+      "places": [
+        213488,
+        197053,
+        181192,
+        169003,
+        155708,
+        145171,
+        131322,
+        114115
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_HellfireHatchet",
+      "places": [
+        28175,
+        31720,
+        30520,
+        28926,
+        26534,
+        24591,
+        22155,
+        19211
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_HorizonFocus",
+      "places": [
+        22831,
+        20454,
+        18227,
+        17260,
+        16336,
+        16222,
+        15555,
+        15796
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_Hullcrusher",
+      "places": [
+        29500,
+        30675,
+        30353,
+        29849,
+        27940,
+        26825,
+        24901,
+        21388
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_InfinityForce",
+      "places": [
+        67776,
+        68254,
+        68634,
+        67789,
+        61348,
+        55884,
+        48379,
+        40555
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_LichBane",
+      "places": [
+        47808,
+        42701,
+        40510,
+        38572,
+        35483,
+        33054,
+        29579,
+        25009
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_LightshieldCrest",
+      "places": [
+        55449,
+        52941,
+        50735,
+        47601,
+        43207,
+        40221,
+        36223,
+        30396
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_LudensTempest",
+      "places": [
+        30351,
+        34142,
+        35770,
+        35685,
+        33866,
+        32715,
+        29790,
+        26182
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_Manazane",
+      "places": [
+        51828,
+        50309,
+        49899,
+        49165,
+        47384,
+        46702,
+        44822,
+        40472
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_Mittens",
+      "places": [
+        30659,
+        30002,
+        29330,
+        28473,
+        27067,
+        25867,
+        24318,
+        21262
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_MogulsMail",
+      "places": [
+        179586,
+        165574,
+        162025,
+        157338,
+        148471,
+        144589,
+        135356,
+        123923
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_NavoriFlickerblade",
+      "places": [
+        59531,
+        68816,
+        68685,
+        65367,
+        60778,
+        57057,
+        50339,
+        41996
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_RapidFireCannon",
+      "places": [
+        27633,
+        31571,
+        33598,
+        34732,
+        33939,
+        34172,
+        31915,
+        28225
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_SeekersArmguard",
+      "places": [
+        36465,
+        33625,
+        33201,
+        33321,
+        31858,
+        32046,
+        30736,
+        28084
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_SilvermereDawn",
+      "places": [
+        21350,
+        20014,
+        19555,
+        19654,
+        18940,
+        19228,
+        18620,
+        17242
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_StatikkShiv",
+      "places": [
+        35905,
+        39854,
+        38829,
+        37147,
+        33296,
+        30709,
+        27204,
+        22379
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_TheIndomitable",
+      "places": [
+        56027,
+        53954,
+        54155,
+        53075,
+        49160,
+        45284,
+        40803,
+        34797
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_TitanicHydra",
+      "places": [
+        36991,
+        35466,
+        31785,
+        29379,
+        26329,
+        24976,
+        22299,
+        19796
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_VoidGauntlet",
+      "places": [
+        26789,
+        26879,
+        27287,
+        26871,
+        25657,
+        25004,
+        23591,
+        20472
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_WitsEnd",
+      "places": [
+        34915,
+        36118,
+        34100,
+        32503,
+        29663,
+        27259,
+        24345,
+        20200
+      ]
+    },
+    {
+      "itemName": "DA_Artifact_ZhonyasParadox",
+      "places": [
+        30153,
+        26353,
+        25594,
+        24880,
+        22527,
+        19784,
+        17413,
+        15722
+      ]
+    },
+    {
+      "itemName": "DA_Bard19_UniqueItem",
+      "places": [
+        163755,
+        119358,
+        152648,
+        174012,
+        189273,
+        225196,
+        269937,
+        355683
+      ]
+    },
+    {
+      "itemName": "DA_BlastPotion18",
+      "places": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_Bloodthirster",
+      "places": [
+        2333390,
+        2163852,
+        2033222,
+        1901662,
+        1697029,
+        1544843,
+        1342727,
+        1040358
+      ]
+    },
+    {
+      "itemName": "DA_BloodthirsterRadiant",
+      "places": [
+        34684,
+        27971,
+        25422,
+        24136,
+        22423,
+        21140,
+        19341,
+        16563
+      ]
+    },
+    {
+      "itemName": "DA_BlueBuff",
+      "places": [
+        1905427,
+        1757126,
+        1660609,
+        1549133,
+        1374731,
+        1255312,
+        1099912,
+        868711
+      ]
+    },
+    {
+      "itemName": "DA_BlueBuffRadiant",
+      "places": [
+        42531,
+        33395,
+        30709,
+        28787,
+        27002,
+        25674,
+        23972,
+        21061
+      ]
+    },
+    {
+      "itemName": "DA_Bodyguard19_Emblem",
+      "places": [
+        237919,
+        188331,
+        161166,
+        148697,
+        131161,
+        115970,
+        100415,
+        84752
+      ]
+    },
+    {
+      "itemName": "DA_BrambleVest",
+      "places": [
+        900513,
+        956194,
+        888480,
+        792313,
+        656705,
+        564969,
+        471278,
+        353597
+      ]
+    },
+    {
+      "itemName": "DA_BrambleVestRadiant",
+      "places": [
+        7417,
+        6847,
+        6848,
+        6462,
+        5909,
+        5182,
+        4649,
+        3922
+      ]
+    },
+    {
+      "itemName": "DA_ChaliceOfPower",
+      "places": [
+        68845,
+        61882,
+        63691,
+        63333,
+        60832,
+        60622,
+        57761,
+        52723
+      ]
+    },
+    {
+      "itemName": "DA_Choreographer19_Emblem",
+      "places": [
+        208917,
+        158463,
+        119011,
+        102057,
+        88509,
+        75336,
+        64673,
+        57228
+      ]
+    },
+    {
+      "itemName": "DA_Component_BFSword",
+      "places": [
+        281676,
+        311594,
+        349541,
+        367826,
+        366970,
+        378119,
+        395136,
+        494403
+      ]
+    },
+    {
+      "itemName": "DA_Component_ChainVest",
+      "places": [
+        298035,
+        320410,
+        352726,
+        364334,
+        353587,
+        358073,
+        364364,
+        445403
+      ]
+    },
+    {
+      "itemName": "DA_Component_FryingPan",
+      "places": [
+        14038,
+        16559,
+        16106,
+        16384,
+        16428,
+        17219,
+        18972,
+        26063
+      ]
+    },
+    {
+      "itemName": "DA_Component_GiantsBelt",
+      "places": [
+        406033,
+        429750,
+        478867,
+        499107,
+        492226,
+        503347,
+        520960,
+        645295
+      ]
+    },
+    {
+      "itemName": "DA_Component_NeedlesslyLargeRod",
+      "places": [
+        312823,
+        340607,
+        383855,
+        401886,
+        396149,
+        405129,
+        413751,
+        493735
+      ]
+    },
+    {
+      "itemName": "DA_Component_NegatronCloak",
+      "places": [
+        279493,
+        306824,
+        335684,
+        347454,
+        341958,
+        345527,
+        351578,
+        430891
+      ]
+    },
+    {
+      "itemName": "DA_Component_RecurveBow",
+      "places": [
+        320267,
+        344645,
+        381331,
+        396002,
+        390501,
+        395990,
+        402759,
+        489715
+      ]
+    },
+    {
+      "itemName": "DA_Component_SparringGloves",
+      "places": [
+        247149,
+        273433,
+        306877,
+        318221,
+        313525,
+        317325,
+        320328,
+        384785
+      ]
+    },
+    {
+      "itemName": "DA_Component_Spatula",
+      "places": [
+        17263,
+        21381,
+        23109,
+        24453,
+        24054,
+        25721,
+        27231,
+        32770
+      ]
+    },
+    {
+      "itemName": "DA_Component_TearOfTheGoddess",
+      "places": [
+        296729,
+        321299,
+        356923,
+        370140,
+        361714,
+        364390,
+        368148,
+        440966
+      ]
+    },
+    {
+      "itemName": "DA_Crownguard",
+      "places": [
+        2321926,
+        2162056,
+        1952105,
+        1770468,
+        1572876,
+        1434310,
+        1292060,
+        1035033
+      ]
+    },
+    {
+      "itemName": "DA_CrownguardRadiant",
+      "places": [
+        9700,
+        10279,
+        10302,
+        10762,
+        10664,
+        10785,
+        10803,
+        10760
+      ]
+    },
+    {
+      "itemName": "DA_Deathblade",
+      "places": [
+        1545329,
+        1576036,
+        1457700,
+        1335710,
+        1178252,
+        1055398,
+        912419,
+        713505
+      ]
+    },
+    {
+      "itemName": "DA_DeathbladeRadiant",
+      "places": [
+        39486,
+        39116,
+        36503,
+        34095,
+        31861,
+        29814,
+        27223,
+        22814
+      ]
+    },
+    {
+      "itemName": "DA_DemonVision19_Emblem",
+      "places": [
+        146169,
+        174756,
+        167308,
+        157837,
+        139543,
+        119348,
+        97638,
+        78510
+      ]
+    },
+    {
+      "itemName": "DA_DragonsClaw",
+      "places": [
+        1204821,
+        1252775,
+        1192998,
+        1103775,
+        963994,
+        868938,
+        754606,
+        589135
+      ]
+    },
+    {
+      "itemName": "DA_DragonsClawRadiant",
+      "places": [
+        11378,
+        10598,
+        10758,
+        10246,
+        9375,
+        9087,
+        8189,
+        7142
+      ]
+    },
+    {
+      "itemName": "DA_EdgeOfNight",
+      "places": [
+        1473007,
+        1512370,
+        1371006,
+        1232555,
+        1060259,
+        918695,
+        768693,
+        569922
+      ]
+    },
+    {
+      "itemName": "DA_EdgeOfNightRadiant",
+      "places": [
+        21584,
+        18241,
+        16538,
+        15096,
+        13532,
+        12579,
+        10884,
+        9218
+      ]
+    },
+    {
+      "itemName": "DA_Evenshroud",
+      "places": [
+        1118654,
+        1112997,
+        1010851,
+        906212,
+        778334,
+        676706,
+        572439,
+        423909
+      ]
+    },
+    {
+      "itemName": "DA_EvenshroudRadiant",
+      "places": [
+        4312,
+        3688,
+        3432,
+        3416,
+        2991,
+        2807,
+        2459,
+        2186
+      ]
+    },
+    {
+      "itemName": "DA_Frontman19_Emblem",
+      "places": [
+        209857,
+        169215,
+        142183,
+        132507,
+        120230,
+        106151,
+        90763,
+        74907
+      ]
+    },
+    {
+      "itemName": "DA_GargoyleStoneplate",
+      "places": [
+        6565553,
+        6431174,
+        6276599,
+        5999037,
+        5571786,
+        5283343,
+        4844973,
+        4043981
+      ]
+    },
+    {
+      "itemName": "DA_GargoyleStoneplate_Radiant",
+      "places": [
+        55829,
+        54877,
+        52284,
+        49625,
+        46071,
+        43853,
+        40894,
+        35815
+      ]
+    },
+    {
+      "itemName": "DA_GiantSlayer",
+      "places": [
+        1789118,
+        1853598,
+        1776190,
+        1629652,
+        1420567,
+        1263251,
+        1070021,
+        776495
+      ]
+    },
+    {
+      "itemName": "DA_GiantSlayer_Radiant",
+      "places": [
+        37332,
+        37987,
+        34801,
+        31870,
+        27977,
+        24895,
+        21498,
+        17282
+      ]
+    },
+    {
+      "itemName": "DA_GlitterBomb19_Emblem",
+      "places": [
+        1569,
+        1083,
+        961,
+        824,
+        704,
+        602,
+        505,
+        377
+      ]
+    },
+    {
+      "itemName": "DA_GuinsoosRageblade",
+      "places": [
+        3689544,
+        4021363,
+        4104666,
+        3997384,
+        3684435,
+        3446269,
+        3054563,
+        2488935
+      ]
+    },
+    {
+      "itemName": "DA_GuinsoosRagebladeRadiant",
+      "places": [
+        64437,
+        68006,
+        63837,
+        59055,
+        52530,
+        47785,
+        41396,
+        34284
+      ]
+    },
+    {
+      "itemName": "DA_HandOfJustice",
+      "places": [
+        2107570,
+        2250330,
+        2134576,
+        1935970,
+        1666428,
+        1464839,
+        1233019,
+        924383
+      ]
+    },
+    {
+      "itemName": "DA_HandOfJusticeRadiant",
+      "places": [
+        51275,
+        44685,
+        39503,
+        35549,
+        31946,
+        29888,
+        26779,
+        22739
+      ]
+    },
+    {
+      "itemName": "DA_HealthPotion18",
+      "places": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_HealthPotion18_Radiant",
+      "places": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_Heartsteel19_Emblem",
+      "places": [
+        166043,
+        156385,
+        147185,
+        143341,
+        134185,
+        124328,
+        113104,
+        99171
+      ]
+    },
+    {
+      "itemName": "DA_Heavenscale19_DangerousItem",
+      "places": [
+        230081,
+        106482,
+        94756,
+        96120,
+        85446,
+        76569,
+        60860,
+        44604
+      ]
+    },
+    {
+      "itemName": "DA_Heavenscale19_HeavenlyPrayer",
+      "places": [
+        112339,
+        90935,
+        76675,
+        76318,
+        59090,
+        41057,
+        19319,
+        4422
+      ]
+    },
+    {
+      "itemName": "DA_HextechGunblade",
+      "places": [
+        1168299,
+        1168024,
+        1098187,
+        1005307,
+        865514,
+        759986,
+        641119,
+        477607
+      ]
+    },
+    {
+      "itemName": "DA_HextechGunbladeRadiant",
+      "places": [
+        13639,
+        12583,
+        11607,
+        11025,
+        9998,
+        9004,
+        7908,
+        6803
+      ]
+    },
+    {
+      "itemName": "DA_Hitmaker19_Emblem",
+      "places": [
+        356501,
+        275555,
+        189578,
+        152024,
+        127854,
+        112106,
+        99267,
+        90391
+      ]
+    },
+    {
+      "itemName": "DA_IllBeats19_Emblem",
+      "places": [
+        189905,
+        169392,
+        143565,
+        131685,
+        121993,
+        114534,
+        105839,
+        93847
+      ]
+    },
+    {
+      "itemName": "DA_InfinityEdge",
+      "places": [
+        3261892,
+        3163212,
+        3062910,
+        2946299,
+        2738285,
+        2599601,
+        2369123,
+        1964617
+      ]
+    },
+    {
+      "itemName": "DA_InfinityEdgeRadiant",
+      "places": [
+        78325,
+        62627,
+        54404,
+        49841,
+        45594,
+        42731,
+        39512,
+        34026
+      ]
+    },
+    {
+      "itemName": "DA_IonicSpark",
+      "places": [
+        990570,
+        918925,
+        824745,
+        745366,
+        635395,
+        535439,
+        430970,
+        305425
+      ]
+    },
+    {
+      "itemName": "DA_IonicSpark19_Emblem",
+      "places": [
+        141092,
+        134764,
+        134931,
+        135790,
+        127930,
+        117685,
+        100684,
+        82191
+      ]
+    },
+    {
+      "itemName": "DA_IonicSparkRadiant",
+      "places": [
+        6572,
+        5510,
+        5153,
+        4922,
+        4331,
+        3935,
+        3421,
+        2872
+      ]
+    },
+    {
+      "itemName": "DA_Item_Artifact_TalismanOfAscension",
+      "places": [
+        34922,
+        39194,
+        39972,
+        39688,
+        36143,
+        33652,
+        28784,
+        22846
+      ]
+    },
+    {
+      "itemName": "DA_Jazz19_Emblem",
+      "places": [
+        102561,
+        90170,
+        82877,
+        84013,
+        79831,
+        76014,
+        73342,
+        75073
+      ]
+    },
+    {
+      "itemName": "DA_JeweledGauntlet",
+      "places": [
+        3649069,
+        3533158,
+        3466308,
+        3274704,
+        2975678,
+        2752889,
+        2468480,
+        2021789
+      ]
+    },
+    {
+      "itemName": "DA_JeweledGauntletRadiant",
+      "places": [
+        59513,
+        54901,
+        51794,
+        47911,
+        42875,
+        40032,
+        36762,
+        31681
+      ]
+    },
+    {
+      "itemName": "DA_Juggernaut19_Emblem",
+      "places": [
+        165916,
+        134512,
+        111454,
+        101574,
+        89512,
+        76960,
+        65116,
+        58183
+      ]
+    },
+    {
+      "itemName": "DA_KDA19_Emblem",
+      "places": [
+        233415,
+        201801,
+        184223,
+        179542,
+        172348,
+        174160,
+        178314,
+        181196
+      ]
+    },
+    {
+      "itemName": "DA_KrakensFury",
+      "places": [
+        842938,
+        997986,
+        967771,
+        898492,
+        789662,
+        701437,
+        596630,
+        457561
+      ]
+    },
+    {
+      "itemName": "DA_KrakensFury_Radiant",
+      "places": [
+        14360,
+        16983,
+        16307,
+        14666,
+        13078,
+        11554,
+        9930,
+        8177
+      ]
+    },
+    {
+      "itemName": "DA_LastWhisper",
+      "places": [
+        2203455,
+        2136996,
+        1993607,
+        1861298,
+        1695470,
+        1579722,
+        1436187,
+        1180751
+      ]
+    },
+    {
+      "itemName": "DA_LastWhisperRadiant",
+      "places": [
+        19295,
+        20225,
+        18860,
+        17045,
+        15277,
+        14001,
+        12585,
+        10211
+      ]
+    },
+    {
+      "itemName": "DA_ManaPotion18",
+      "places": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "itemName": "DA_Manager19_Emblem",
+      "places": [
+        245140,
+        174894,
+        152453,
+        147376,
+        140862,
+        138180,
+        135495,
+        129867
+      ]
+    },
+    {
+      "itemName": "DA_Morellonomicon",
+      "places": [
+        2527459,
+        2078249,
+        1857078,
+        1679685,
+        1482022,
+        1344921,
+        1205913,
+        969198
+      ]
+    },
+    {
+      "itemName": "DA_MorellonomiconRadiant",
+      "places": [
+        15206,
+        12258,
+        11050,
+        10445,
+        9767,
+        9132,
+        8771,
+        7982
+      ]
+    },
+    {
+      "itemName": "DA_Mosher19_Emblem",
+      "places": [
+        463331,
+        336267,
+        246347,
+        199769,
+        167292,
+        141913,
+        120178,
+        100994
+      ]
+    },
+    {
+      "itemName": "DA_NashorsTooth",
+      "places": [
+        869423,
+        873557,
+        827858,
+        752205,
+        646713,
+        564447,
+        478819,
+        366014
+      ]
+    },
+    {
+      "itemName": "DA_NashorsToothRadiant",
+      "places": [
+        9110,
+        8957,
+        8855,
+        8891,
+        8168,
+        7847,
+        7438,
+        6617
+      ]
+    },
+    {
+      "itemName": "DA_Oceansong19_Emblem",
+      "places": [
+        169894,
+        194976,
+        170145,
+        151475,
+        132191,
+        116979,
+        102298,
+        88999
+      ]
+    },
+    {
+      "itemName": "DA_Pentakill19_Emblem",
+      "places": [
+        204082,
+        222160,
+        205515,
+        188791,
+        165496,
+        139652,
+        113262,
+        86940
+      ]
+    },
+    {
+      "itemName": "DA_ProtectorsVow",
+      "places": [
+        1702630,
+        1726719,
+        1591356,
+        1425979,
+        1224795,
+        1093188,
+        981614,
+        851808
+      ]
+    },
+    {
+      "itemName": "DA_ProtectorsVowRadiant",
+      "places": [
+        13289,
+        12728,
+        12291,
+        12023,
+        11405,
+        10965,
+        10789,
+        10966
+      ]
+    },
+    {
+      "itemName": "DA_Quicksilver",
+      "places": [
+        518811,
+        531480,
+        480606,
+        426397,
+        356083,
+        299850,
+        241521,
+        172105
+      ]
+    },
+    {
+      "itemName": "DA_QuicksilverRadiant",
+      "places": [
+        4781,
+        4335,
+        4261,
+        4263,
+        3954,
+        3613,
+        3253,
+        3078
+      ]
+    },
+    {
+      "itemName": "DA_RabadonsDeathcap",
+      "places": [
+        1662596,
+        1660270,
+        1558680,
+        1419347,
+        1227394,
+        1086587,
+        937989,
+        730286
+      ]
+    },
+    {
+      "itemName": "DA_RabadonsDeathcap_Radiant",
+      "places": [
+        42446,
+        40634,
+        38376,
+        36210,
+        32732,
+        30576,
+        27645,
+        23776
+      ]
+    },
+    {
+      "itemName": "DA_RanduinsOmen",
+      "places": [
+        59919,
+        66081,
+        75020,
+        79879,
+        80167,
+        82514,
+        80606,
+        72342
+      ]
+    },
+    {
+      "itemName": "DA_RedBuff",
+      "places": [
+        1450002,
+        1405975,
+        1307305,
+        1196259,
+        1051687,
+        928015,
+        791122,
+        597807
+      ]
+    },
+    {
+      "itemName": "DA_RedBuffRadiant",
+      "places": [
+        12573,
+        12605,
+        12494,
+        11697,
+        10447,
+        9375,
+        8143,
+        6489
+      ]
+    },
+    {
+      "itemName": "DA_Renegade19_Emblem",
+      "places": [
+        186172,
+        189566,
+        164838,
+        152383,
+        137614,
+        123905,
+        112998,
+        105576
+      ]
+    },
+    {
+      "itemName": "DA_SpearOfShojin",
+      "places": [
+        4602598,
+        3884732,
+        3624746,
+        3418671,
+        3162051,
+        3061203,
+        2908721,
+        2531575
+      ]
+    },
+    {
+      "itemName": "DA_SpearOfShojinRadiant",
+      "places": [
+        55904,
+        40584,
+        35805,
+        34240,
+        32600,
+        32606,
+        32033,
+        29711
+      ]
+    },
+    {
+      "itemName": "DA_SpiritVisage",
+      "places": [
+        3780561,
+        3701457,
+        3549951,
+        3329244,
+        2998006,
+        2753294,
+        2443105,
+        1954271
+      ]
+    },
+    {
+      "itemName": "DA_SpiritVisage_Radiant",
+      "places": [
+        45297,
+        43750,
+        41070,
+        38887,
+        35074,
+        32664,
+        29271,
+        25252
+      ]
+    },
+    {
+      "itemName": "DA_SteadfastHeart",
+      "places": [
+        990245,
+        1013433,
+        947289,
+        847663,
+        705595,
+        605511,
+        510922,
+        387996
+      ]
+    },
+    {
+      "itemName": "DA_SteadfastHeartRadiant",
+      "places": [
+        6153,
+        5871,
+        6040,
+        6026,
+        5919,
+        5525,
+        5319,
+        4700
+      ]
+    },
+    {
+      "itemName": "DA_SteraksGage",
+      "places": [
+        1642176,
+        1570948,
+        1429304,
+        1267084,
+        1080606,
+        937850,
+        798182,
+        609289
+      ]
+    },
+    {
+      "itemName": "DA_SteraksGageRadiant",
+      "places": [
+        24687,
+        17815,
+        14803,
+        13080,
+        11232,
+        10239,
+        9281,
+        8064
+      ]
+    },
+    {
+      "itemName": "DA_StrikersFlail",
+      "places": [
+        1824030,
+        1753291,
+        1610289,
+        1446351,
+        1255389,
+        1120790,
+        986478,
+        791217
+      ]
+    },
+    {
+      "itemName": "DA_StrikersFlailRadiant",
+      "places": [
+        38095,
+        34476,
+        30763,
+        27761,
+        24885,
+        23143,
+        20420,
+        18133
+      ]
+    },
+    {
+      "itemName": "DA_SunfireCape",
+      "places": [
+        1796432,
+        1902416,
+        1834673,
+        1697349,
+        1478808,
+        1308870,
+        1099283,
+        809762
+      ]
+    },
+    {
+      "itemName": "DA_SunfireCape_Radiant",
+      "places": [
+        8793,
+        8835,
+        8877,
+        8488,
+        7588,
+        6758,
+        5826,
+        4979
+      ]
+    },
+    {
+      "itemName": "DA_Swiftstriker19_Emblem",
+      "places": [
+        303268,
+        252272,
+        204503,
+        185350,
+        165179,
+        143949,
+        124745,
+        105790
+      ]
+    },
+    {
+      "itemName": "DA_TacticiansCape",
+      "places": [
+        85401,
+        77998,
+        73370,
+        69451,
+        61105,
+        55504,
+        49548,
+        43299
+      ]
+    },
+    {
+      "itemName": "DA_TacticiansCrown",
+      "places": [
+        308571,
+        221813,
+        192287,
+        172126,
+        147404,
+        125835,
+        107084,
+        89600
+      ]
+    },
+    {
+      "itemName": "DA_TacticiansShield",
+      "places": [
+        30331,
+        25699,
+        23023,
+        20616,
+        17066,
+        12815,
+        9843,
+        8280
+      ]
+    },
+    {
+      "itemName": "DA_ThiefsGloves",
+      "places": [
+        3180697,
+        2817098,
+        2430249,
+        2181073,
+        1868153,
+        1603066,
+        1327196,
+        991467
+      ]
+    },
+    {
+      "itemName": "DA_ThiefsGlovesRadiant",
+      "places": [
+        100229,
+        99297,
+        93976,
+        87421,
+        76512,
+        67394,
+        54896,
+        43806
+      ]
+    },
+    {
+      "itemName": "DA_TitansResolve",
+      "places": [
+        1955035,
+        1730052,
+        1589751,
+        1472362,
+        1304508,
+        1185668,
+        1035063,
+        802091
+      ]
+    },
+    {
+      "itemName": "DA_TitansResolve_Radiant",
+      "places": [
+        30437,
+        23357,
+        20813,
+        19287,
+        17958,
+        16809,
+        15415,
+        12806
+      ]
+    },
+    {
+      "itemName": "DA_TrueDamage19_Emblem",
+      "places": [
+        124611,
+        110780,
+        97145,
+        90755,
+        81800,
+        75675,
+        69446,
+        68832
+      ]
+    },
+    {
+      "itemName": "DA_Virtuosos19_Emblem",
+      "places": [
+        180031,
+        148619,
+        137599,
+        135110,
+        126241,
+        119539,
+        111719,
+        103402
+      ]
+    },
+    {
+      "itemName": "DA_VoidStaff",
+      "places": [
+        2508797,
+        2153324,
+        1944146,
+        1754747,
+        1538335,
+        1382921,
+        1215965,
+        955561
+      ]
+    },
+    {
+      "itemName": "DA_VoidStaffRadiant",
+      "places": [
+        17263,
+        15421,
+        14786,
+        14307,
+        13234,
+        12501,
+        11684,
+        10466
+      ]
+    },
+    {
+      "itemName": "DA_WarmogsArmor",
+      "places": [
+        3721865,
+        3687351,
+        3559716,
+        3350492,
+        3008303,
+        2777969,
+        2462476,
+        1941629
+      ]
+    },
+    {
+      "itemName": "DA_WarmogsArmorRadiant",
+      "places": [
+        43971,
+        45365,
+        45322,
+        43197,
+        39887,
+        37372,
+        34165,
+        28514
+      ]
+    },
+    {
+      "itemName": "DA_ZZRotPortal",
+      "places": [
+        53304,
+        66074,
+        72019,
+        72813,
+        68709,
+        63685,
+        55454,
+        45245
+      ]
+    },
+    {
+      "itemName": "DA_ZekesHerald",
+      "places": [
+        56372,
+        59612,
+        62925,
+        63957,
+        61367,
+        59814,
+        55028,
+        46974
+      ]
+    },
+    {
+      "itemName": "TFT_Emblem_CHANGEME",
+      "places": [
+        202825,
+        176960,
+        156913,
+        149320,
+        137761,
+        126369,
+        112988,
+        97649
+      ]
+    }
+  ],
+  "games": [
+    {
+      "patch": "18.7",
+      "b_patch_version": "",
+      "count": 1087
+    },
+    {
+      "patch": "19.2",
+      "b_patch_version": "",
+      "count": 8052351
+    },
+    {
+      "patch": "19.1",
+      "b_patch_version": "c",
+      "count": 34175990
+    }
+  ],
+  "updated": 1797517220373,
+  "tft_set": "TFTSet19",
+  "queue_id": 1100
+}

@@ -4,11 +4,21 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T14:01:28.819000+00:00",
+  "updated_at": "2026-12-17T14:19:08.993000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1821105,
   "composition_count": 68,
+  "optional_data": {
+    "augment_tiers": {
+      "status": "ok",
+      "file": "augment_tiers.json"
+    },
+    "meta_items": {
+      "status": "ok",
+      "file": "meta_items.json"
+    }
+  },
   "available_metrics": [
     "games",
     "average_placement",
