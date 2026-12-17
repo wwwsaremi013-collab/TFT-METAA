@@ -380,11 +380,21 @@ async function loadGameData() {
   }
 }
 
+
 const COMPS_URL =
   'https://raw.githubusercontent.com/wwwsaremi013-collab/TFT-METAA/main/meta_comps.json';
 
+const AUGMENT_TIER_URL =
+  'https://raw.githubusercontent.com/wwwsaremi013-collab/TFT-METAA/main/augment_tiers.json';
+
+const META_ITEMS_URL =
+  'https://raw.githubusercontent.com/wwwsaremi013-collab/TFT-METAA/main/meta_items.json';
+
 let allCompositions = [];
 let detailPage = null;
+let activeComposition = null;
+let augmentTierGroups = [];
+let metaItemStatsById = new Map();
 
 function friendlyId(id) {
   return String(id || '')
@@ -522,6 +532,324 @@ function addDetailList(containerId, values) {
   });
 }
 
+function makeReferencePanel(
+  sectionId, panelId, heading, note, inputId, listId
+) {
+  let panel = document.getElementById(panelId);
+
+  if (panel) return document.getElementById(listId);
+
+  panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.id = panelId;
+
+  const title = document.createElement('h3');
+  title.textContent = heading;
+
+  const description = document.createElement('p');
+  description.textContent = note;
+
+  const input = document.createElement('input');
+  input.id = inputId;
+  input.placeholder = 'Search...';
+
+  const list = document.createElement('div');
+  list.id = listId;
+
+  input.addEventListener('input', () => {
+    const query = input.value.toLowerCase();
+
+    list.querySelectorAll('.entry').forEach(entry => {
+      entry.style.display =
+        entry.textContent.toLowerCase().includes(query)
+          ? 'flex' : 'none';
+    });
+  });
+
+  panel.append(title, description, input, list);
+  document.getElementById(sectionId).appendChild(panel);
+
+  return list;
+}
+
+function renderMetaAugmentTierPanel() {
+  const list = makeReferencePanel(
+    'augments',
+    'metaAugmentPanel',
+    'METATFT AUGMENT TIER LIST',
+    'Community tier recommendations. These are general suggestions, not composition-specific picks.',
+    'metaAugmentSearch',
+    'metaAugmentEntries'
+  );
+
+  list.innerHTML = '';
+
+  augmentTierGroups.forEach(group => {
+    const heading = document.createElement('h3');
+    heading.textContent = 'TIER ' + group.label;
+
+    if (/^#[0-9a-f]{6}$/i.test(group.color || '')) {
+      heading.style.color = group.color;
+    }
+
+    list.appendChild(heading);
+
+    (group.items || []).forEach(augment => {
+      const row = document.createElement('div');
+      row.className = 'entry';
+
+      const name = document.createElement('span');
+      name.textContent = friendlyId(augment.id);
+
+      const tier = document.createElement('span');
+      tier.textContent = group.label;
+      tier.style.marginLeft = 'auto';
+      tier.style.color = 'var(--gold)';
+      tier.style.fontWeight = 'bold';
+
+      row.append(name, tier);
+      list.appendChild(row);
+    });
+  });
+
+  if (!list.children.length) {
+    list.textContent = 'No augment tier data available.';
+  }
+}
+
+function calculateItemStats(item) {
+  const places = item.places;
+
+  if (!Array.isArray(places) || places.length !== 8) {
+    return null;
+  }
+
+  const games = places.reduce((sum, count) => sum + count, 0);
+  if (!games) return null;
+
+  const wins = places[0];
+  const top4 = places.slice(0, 4)
+    .reduce((sum, count) => sum + count, 0);
+
+  const weightedPlacement = places.reduce(
+    (sum, count, index) => sum + count * (index + 1),
+    0
+  );
+
+  return {
+    id: item.itemName,
+    games,
+    winRate: wins / games * 100,
+    top4Rate: top4 / games * 100,
+    averagePlacement: weightedPlacement / games
+  };
+}
+
+function renderMetaItemStatsPanel(itemsData) {
+  const list = makeReferencePanel(
+    'items',
+    'metaItemStatsPanel',
+    'META ITEM PERFORMANCE',
+    'Observed results of item holders across all ranks. These statistics are not Diamond+ only.',
+    'metaItemSearch',
+    'metaItemStatsList'
+  );
+
+  list.innerHTML = '';
+  metaItemStatsById.clear();
+
+  const currentSetNumber = Number(
+    String(itemsData.tft_set || '').match(/(\d+)$/)?.[1]
+  );
+
+  const stats = [];
+
+  (itemsData.results || []).forEach(item => {
+    const id = item.itemName || '';
+    if (!id || id === 'TFT_Emblem_CHANGEME') return;
+
+    const oldSet = id.match(/^DA_(\d+)_/);
+    if (
+      oldSet &&
+      currentSetNumber &&
+      Number(oldSet[1]) !== currentSetNumber
+    ) {
+      return;
+    }
+
+    const result = calculateItemStats(item);
+    if (!result) return;
+
+    metaItemStatsById.set(id, result);
+    stats.push(result);
+  });
+
+  stats.sort((a, b) =>
+    a.averagePlacement - b.averagePlacement
+  );
+
+  stats.filter(item => item.games >= 5000)
+    .slice(0, 70)
+    .forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'entry';
+
+      const info = document.createElement('div');
+      info.className = 'entry-info';
+
+      const title = document.createElement('div');
+      title.className = 'entry-name';
+      title.textContent = friendlyId(item.id);
+
+      const detail = document.createElement('div');
+      detail.className = 'entry-desc';
+      detail.textContent =
+        'Samples: ' + item.games.toLocaleString() +
+        ' · Holder Win Rate: ' + item.winRate.toFixed(1) + '%' +
+        ' · Holder Top 4: ' + item.top4Rate.toFixed(1) + '%' +
+        ' · Average: ' + item.averagePlacement.toFixed(2);
+
+      info.append(title, detail);
+      row.appendChild(info);
+      list.appendChild(row);
+    });
+
+  if (!list.children.length) {
+    list.textContent = 'No item statistics available.';
+  }
+}
+
+async function loadMetaReferenceData() {
+  try {
+    const response = await fetch(AUGMENT_TIER_URL + '?v=' + Date.now());
+    if (!response.ok) throw new Error('Augment tier HTTP ' + response.status);
+
+    const data = await response.json();
+
+    if (
+      data.tft_set &&
+      data.tier_list_set &&
+      data.tft_set !== data.tier_list_set
+    ) {
+      throw new Error('Augment tier list set mismatch');
+    }
+
+    const groups = data.content?.content?.tierList || [];
+
+    augmentTierGroups = groups.map(group => ({
+      label: group.label || '?',
+      color: group.color || '',
+      items: (group.content || []).filter(item =>
+        item.type === 'augment' &&
+        item.id &&
+        !item.id.startsWith('DA_18_')
+      )
+    }));
+
+    renderMetaAugmentTierPanel();
+
+  } catch(error) {
+    console.error('Augment tier data:', error);
+  }
+
+  try {
+    const response = await fetch(META_ITEMS_URL + '?v=' + Date.now());
+    if (!response.ok) throw new Error('Meta item HTTP ' + response.status);
+
+    const data = await response.json();
+    renderMetaItemStatsPanel(data);
+
+    if (activeComposition) {
+      openComposition(activeComposition);
+    }
+
+  } catch(error) {
+    console.error('Meta item data:', error);
+  }
+}
+
+function inferBuildRole(items) {
+  const ids = (items || []).join(' ').toLowerCase();
+
+  const tankItems = [
+    'gargoylestoneplate',
+    'warmogsarmor',
+    'spiritvisage',
+    'dragonsclaw',
+    'bramblevest',
+    'steadfastheart',
+    'protectorsvow'
+  ];
+
+  const carryItems = [
+    'deathblade',
+    'infinityedge',
+    'lastwhisper',
+    'guinsoosrageblade',
+    'jeweledgauntlet',
+    'rabadonsdeathcap',
+    'spearofshojin',
+    'voidstaff',
+    'bluebuff',
+    'krakensfury',
+    'giantslayer',
+    'strikersflail'
+  ];
+
+  const tankCount = tankItems.filter(x => ids.includes(x)).length;
+  const carryCount = carryItems.filter(x => ids.includes(x)).length;
+
+  if (tankCount >= 2 && tankCount > carryCount) {
+    return 'Likely Tank · inferred from defensive items';
+  }
+
+  if (carryCount >= 2 && carryCount > tankCount) {
+    return 'Likely Carry · inferred from offensive items';
+  }
+
+  return 'Role not inferred';
+}
+
+function renderDetailAugments(comp) {
+  const container = document.getElementById('detailAugments');
+  container.innerHTML = '';
+
+  if (comp.augments && comp.augments.length) {
+    const specific = document.createElement('p');
+    specific.textContent =
+      'Composition-specific source suggestions: ' +
+      comp.augments.map(friendlyId).join(', ');
+    container.appendChild(specific);
+  } else {
+    const missing = document.createElement('p');
+    missing.textContent =
+      'Composition-specific augment usage is not provided by this source.';
+    container.appendChild(missing);
+  }
+
+  const note = document.createElement('p');
+  note.textContent =
+    'General MetaTFT recommendations below. They are not specific to this composition.';
+  container.appendChild(note);
+
+  const bestGroups = augmentTierGroups.filter(group =>
+    ['S', 'A'].includes(String(group.label).toUpperCase())
+  );
+
+  bestGroups.forEach(group => {
+    const heading = document.createElement('h3');
+    heading.textContent = 'TIER ' + group.label;
+    container.appendChild(heading);
+
+    (group.items || []).slice(0, 8).forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'entry';
+      row.textContent = friendlyId(item.id);
+      container.appendChild(row);
+    });
+  });
+}
+
 function prepareDetailPage() {
   if (detailPage) return;
 
@@ -561,11 +889,11 @@ function prepareDetailPage() {
   `;
 
   document.querySelector('main').appendChild(detailPage);
-
   document.getElementById('backToComps').onclick = backToComps;
 }
 
 function openComposition(comp) {
+  activeComposition = comp;
   prepareDetailPage();
 
   document.querySelectorAll('main section').forEach(section => {
@@ -597,6 +925,11 @@ function openComposition(comp) {
   const builds = document.getElementById('detailBuilds');
   builds.innerHTML = '';
 
+  const buildNote = document.createElement('p');
+  buildNote.textContent =
+    'Role labels are estimates based on item types. Item-holder statistics are global, not composition-specific.';
+  builds.appendChild(buildNote);
+
   (comp.builds || []).forEach(build => {
     const row = document.createElement('div');
     row.className = 'entry';
@@ -605,39 +938,55 @@ function openComposition(comp) {
     const champion = document.createElement('h3');
     champion.textContent = friendlyId(build.champion);
 
+    const role = document.createElement('p');
+    role.textContent = inferBuildRole(build.items);
+    role.style.color = 'var(--gold)';
+
     const items = document.createElement('p');
     items.textContent =
       'Items: ' + (build.items || []).map(friendlyId).join(' · ');
 
     const stats = document.createElement('p');
     stats.textContent =
-      'Games: ' + Number(build.games || 0).toLocaleString() +
+      'Build samples: ' + Number(build.games || 0).toLocaleString() +
       ' · Average Placement: ' +
       (build.average_placement ?? 'N/A');
 
-    row.append(champion, items, stats);
+    const itemPerformance = document.createElement('div');
+    itemPerformance.className = 'entry-desc';
+
+    const itemLines = (build.items || []).map(id => {
+      const item = metaItemStatsById.get(id);
+      if (!item) return '';
+
+      return friendlyId(id) +
+        ': Holder Top 4 ' + item.top4Rate.toFixed(1) + '%' +
+        ' · Avg ' + item.averagePlacement.toFixed(2);
+    }).filter(Boolean);
+
+    itemPerformance.textContent = itemLines.length
+      ? 'Overall item-holder data: ' + itemLines.join(' | ')
+      : 'Overall item-holder statistics not available for these items.';
+
+    row.append(champion, role, items, stats, itemPerformance);
     builds.appendChild(row);
   });
 
-  if (!builds.children.length) {
+  if (!(comp.builds || []).length) {
     builds.textContent = 'No item builds available.';
   }
 
-  const augments = document.getElementById('detailAugments');
-  augments.textContent =
-    comp.augments && comp.augments.length
-      ? comp.augments.map(friendlyId).join(', ')
-      : 'Augment data is not provided for this composition yet.';
+  renderDetailAugments(comp);
 
   document.getElementById('detailLeveling').textContent =
     comp.leveling
       ? 'MetaTFT leveling recommendation: ' + comp.leveling +
-        '. Detailed stage-by-stage timings are not included.'
+        '. Detailed stage-by-stage timings and board positioning are not included in the source.'
       : 'No leveling data available.';
 }
 
 function backToComps() {
-  detailPage.classList.add('hidden');
+  if (detailPage) detailPage.classList.add('hidden');
   document.getElementById('comps').classList.remove('hidden');
 
   document.querySelectorAll('nav button').forEach(btn => {
@@ -652,10 +1001,7 @@ async function loadCompositions() {
 
   try {
     const response = await fetch(COMPS_URL + '?v=' + Date.now());
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
+    if (!response.ok) throw new Error('HTTP ' + response.status);
 
     const data = await response.json();
 
@@ -686,9 +1032,9 @@ async function loadCompositions() {
 
     renderCompositionList();
 
-    const previousClear = window.clearFilters;
+    const originalClearFilters = window.clearFilters;
     window.clearFilters = function() {
-      previousClear();
+      originalClearFilters();
       renderCompositionList();
     };
 
@@ -700,7 +1046,9 @@ async function loadCompositions() {
 }
 
 loadGameData();
-  loadCompositions();
+loadCompositions();
+loadMetaReferenceData();
+
 </script>
 </body>
 </html>
