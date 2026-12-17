@@ -7,7 +7,7 @@ import html
 from pathlib import Path
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]  # repository root for generated datasets
 
 BASE = "https://api-hc.metatft.com"
 COMPS_URL = BASE + "/tft-comps-api/comps_data?queue=1100"
