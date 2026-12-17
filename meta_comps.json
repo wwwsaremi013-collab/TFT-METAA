@@ -4,7 +4,7 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T20:26:57.710000+00:00",
+  "updated_at": "2026-12-17T20:28:47.672000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1974483,
@@ -24,7 +24,7 @@
     "average_placement",
     "item_builds",
     "leveling",
-    "composition_augment_recommendations_when_available"
+    "composition_augment_recommendations_with_source_labels"
   ],
   "unavailable_metrics": [
     "win_rate",
@@ -2361,7 +2361,13 @@
           "pick_rate": 0.53084
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad",
+        "DA_RollingForDays",
+        "DA_PrismaticTicket",
+        "DA_PatienceIsAVirtue"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Malzahar19",
@@ -2415,7 +2421,8 @@
         }
       ],
       "difficulty": -0.106,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431025",
@@ -3754,7 +3761,14 @@
           "pick_rate": 0.59663
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Renegade19_HighRolling",
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine",
+        "DA_TheTraitTree"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -3798,7 +3812,8 @@
         }
       ],
       "difficulty": -0.084,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431029",
@@ -5382,7 +5397,14 @@
           "pick_rate": 0.54089
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_Jazz19_DigOnThis",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad",
+        "DA_RollingForDays"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Bard19",
@@ -5436,7 +5458,8 @@
         }
       ],
       "difficulty": 0.049,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431023",
@@ -6251,7 +6274,12 @@
           "pick_rate": 0.58968
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Renekton19",
@@ -6303,7 +6331,8 @@
         }
       ],
       "difficulty": -0.163,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431041",
@@ -6433,7 +6462,13 @@
           "pick_rate": 0.58735
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_IonicSpark19_LightUpTheSky",
+        "DA_IonicSpark19_OurHeartsAligned",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine",
+        "DA_TheTraitTree"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -6477,7 +6512,8 @@
         }
       ],
       "difficulty": -0.07,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431035",
@@ -6775,7 +6811,14 @@
           "pick_rate": 0.54775
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_TrueDamage19_PainIntoPassion",
+        "DA_KDA19_RunningWild",
+        "DA_KDA19_StarPower",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Kennen19",
@@ -6825,7 +6868,8 @@
         }
       ],
       "difficulty": -0.081,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431053",
@@ -6937,7 +6981,13 @@
           "pick_rate": 0.50972
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine",
+        "DA_TheTraitTree"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Zoe19"
@@ -6983,7 +7033,8 @@
         }
       ],
       "difficulty": -0.062,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431058",
@@ -8105,7 +8156,14 @@
           "pick_rate": 0.55064
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_Jazz19_DigOnThis",
+        "DA_RollingForDays",
+        "DA_PrismaticTicket"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Renekton19",
@@ -8160,7 +8218,8 @@
         }
       ],
       "difficulty": -0.087,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431055",
@@ -8960,7 +9019,14 @@
           "pick_rate": 0.50845
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_KDA19_RunningWild",
+        "DA_KDA19_StarPower",
+        "DA_Augment19_Manager_StakeholderMeeting",
+        "DA_IonicSpark19_LightUpTheSky",
+        "DA_IonicSpark19_OurHeartsAligned"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Lux19",
@@ -9014,7 +9080,8 @@
         }
       ],
       "difficulty": -0.054,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431048",
@@ -9267,7 +9334,14 @@
           "pick_rate": 0.52361
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_Augment19_Manager_StakeholderMeeting",
+        "DA_Choreographer19_DanceParty",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad",
+        "DA_EpicRolldown"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -9311,7 +9385,8 @@
         }
       ],
       "difficulty": -0.07,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431037",
@@ -9415,7 +9490,14 @@
           "pick_rate": 0.52834
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_Choreographer19_DanceParty",
+        "DA_RollingForDays",
+        "DA_PrismaticTicket",
+        "DA_PatienceIsAVirtue"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Syndra19",
@@ -9466,7 +9548,8 @@
         }
       ],
       "difficulty": -0.119,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431039",
@@ -9582,7 +9665,14 @@
           "pick_rate": 0.54872
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_RollingForDays",
+        "DA_PrismaticTicket",
+        "DA_PatienceIsAVirtue"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Illaoi19",
@@ -9643,7 +9733,8 @@
         }
       ],
       "difficulty": -0.111,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431042",
@@ -9950,7 +10041,14 @@
           "pick_rate": 0.51646
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_TrueDamage19_PainIntoPassion",
+        "DA_Augment19_Manager_StakeholderMeeting",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad",
+        "DA_EpicRolldown"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Tibbers19"
@@ -9996,7 +10094,8 @@
         }
       ],
       "difficulty": -0.12,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431051",
@@ -10111,7 +10210,12 @@
           "pick_rate": 0.60859
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Renegade19_HighRolling",
+        "DA_RollingForDays",
+        "DA_PrismaticTicket",
+        "DA_PatienceIsAVirtue"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Illaoi19",
@@ -10165,7 +10269,8 @@
         }
       ],
       "difficulty": -0.063,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431063",
@@ -10438,7 +10543,14 @@
           "pick_rate": 0.62837
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_Augment19_Manager_StakeholderMeeting",
+        "DA_Jazz19_DigOnThis",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Seraphine19_Indie"
@@ -10484,7 +10596,8 @@
         }
       ],
       "difficulty": -0.112,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431061",
@@ -10585,7 +10698,13 @@
           "pick_rate": 0.57997
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_KDA19_RunningWild",
+        "DA_KDA19_StarPower",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Lillia19",
@@ -10638,7 +10757,8 @@
         }
       ],
       "difficulty": -0.24,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431054",
@@ -10747,7 +10867,12 @@
           "pick_rate": 0.51079
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Ashe19",
@@ -10802,7 +10927,8 @@
         }
       ],
       "difficulty": -0.159,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431066",
@@ -11245,7 +11371,12 @@
           "pick_rate": 0.6793
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_19_OceanSongCrown",
+        "DA_Oceansong19_EconAugment",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Zoe19",
@@ -11293,7 +11424,8 @@
         }
       ],
       "difficulty": -0.172,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431067",
@@ -11403,7 +11535,14 @@
           "pick_rate": 0.59867
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_Jazz19_DigOnThis",
+        "DA_Augment19_Heartsteel_BigSolo",
+        "DA_Augment19_Heartsteel_SmallSquad",
+        "DA_EpicRolldown"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -11447,7 +11586,8 @@
         }
       ],
       "difficulty": -0.036,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431065",
@@ -11550,7 +11690,11 @@
           "pick_rate": 0.6115
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_Pentakill19_GatheringStorm",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Karthus19",
@@ -11605,7 +11749,8 @@
         }
       ],
       "difficulty": -0.107,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     },
     {
       "id": "431064",
@@ -11706,7 +11851,14 @@
           "pick_rate": 0.67981
         }
       ],
-      "augments": [],
+      "augments": [
+        "DA_BodyguardTraining",
+        "DA_Swiftstriker19_DeathByAThousandCuts",
+        "DA_IonicSpark19_LightUpTheSky",
+        "DA_IonicSpark19_OurHeartsAligned",
+        "DA_EpicRolldown",
+        "DA_HoldTheLine"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Yunara19",
@@ -11757,7 +11909,8 @@
         }
       ],
       "difficulty": -0.194,
-      "augment_source": "unavailable"
+      "augment_source": "heuristic",
+      "augment_source_detail": "Trait and composition-size heuristic; not measured comp-specific performance"
     }
   ]
 }
