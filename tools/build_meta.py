@@ -1,6 +1,8 @@
 
 import json
 import urllib.request
+import re
+import html
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -102,6 +104,98 @@ def normalize_items(cluster):
     ]
 
 
+
+def slug_part(value):
+    text = str(value or "").lower()
+    text = re.sub(r"\b(indie|superstartrait|unique trait)\b", " ", text)
+    text = text.replace("ksante", "k-sante").replace("dr mundo", "dr-mundo")
+    text = text.replace("miss fortune", "miss-fortune").replace("renata glasc", "renata-glasc")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def build_role(items):
+    ids = "".join(str(x).lower() for x in (items or []))
+    tank = ("gargoylestoneplate", "warmogsarmor", "spiritvisage",
+            "dragonsclaw", "bramblevest", "steadfastheart", "protectorsvow",
+            "crownguard", "evenshroud", "sunfirecape", "ionicspark")
+    carry = ("deathblade", "infinityedge", "lastwhisper", "guinsoosrageblade",
+             "jeweledgauntlet", "rabadonsdeathcap", "spearofshojin",
+             "voidstaff", "bluebuff", "krakensfury", "giantslayer",
+             "strikersflail", "morellonomicon", "nashorstooth",
+             "handofjustice", "titansresolve")
+    t = sum(x in ids for x in tank)
+    d = sum(x in ids for x in carry)
+    return "tank" if t >= 2 and t > d else "carry" if d >= 2 and d > t else "flex"
+
+
+def fetch_noxu_augments(comp):
+    # Noxu publishes comp-specific augment recommendations in each guide.
+    # Only import them when the candidate page can be matched to the comp.
+    overrides = {
+        "431000": "juggernaut-ashe-lulu",
+        "431005": "bodyguard-jax-seraphine"
+    }
+    slug = overrides.get(str(comp.get("id")))
+    if not slug:
+        tags = comp.get("name_tags") or []
+        trait = next((x.get("name") for x in tags if x.get("type") == "trait"), None)
+        unit = next((x.get("name") for x in tags if x.get("type") == "unit"), None)
+        builds = sorted(comp.get("builds") or [], key=lambda x: x.get("games", 0), reverse=True)
+        carries = [x.get("champion") for x in builds if build_role(x.get("items")) == "carry"]
+        primary = unit or (carries[0] if carries else (builds[0].get("champion") if builds else None))
+        secondary = next((x for x in carries if x != primary), None)
+        if not secondary:
+            secondary = next((x.get("champion") for x in builds if x.get("champion") != primary), None)
+        parts = [slug_part(x) for x in (trait, primary, secondary) if x]
+        slug = "-".join(x for x in parts if x)
+    if not slug:
+        return [], None
+
+    url = "https://noxutft.com/tft-comps/" + slug
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
+        with urllib.request.urlopen(request, timeout=25) as response:
+            page = response.read().decode("utf-8", "ignore")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+        title = html.unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))).lower() if title_match else ""
+        units = [slug_part(x) for x in (comp.get("units") or [])]
+        if units and not any(u and u in slug_part(title) for u in units):
+            return [], None
+
+        heading = re.search(r"Augments to look for", page, re.I)
+        if not heading:
+            return [], url
+        tail = page[heading.end():]
+        next_section = re.search(r"<h[1-3]\b", tail, re.I)
+        section = tail[:next_section.start()] if next_section else tail[:12000]
+        names = re.findall(r"<img\b[^>]*\balt=[\"']([^\"']+)[\"']", section, re.I)
+        result = []
+        for name in names:
+            name = html.unescape(re.sub(r"\s+", " ", name)).strip()
+            if name and name.lower() not in ("image", "icon") and name not in result:
+                result.append(name)
+        return result, url
+    except Exception as error:
+        print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
+        return [], None
+
+
+def enrich_composition_augments(compositions):
+    enriched = 0
+    for comp in compositions:
+        if comp.get("augments"):
+            continue
+        augments, source_url = fetch_noxu_augments(comp)
+        if augments:
+            comp["augments"] = augments
+            comp["augment_source"] = "NoxuTFT comp guide"
+            comp["augment_source_url"] = source_url
+            enriched += 1
+        else:
+            comp["augment_source"] = "unavailable"
+    print("Composition augment recommendations imported from Noxu guides:", enriched)
+
+
 def normalize_composition(cluster_id, cluster):
     overall = cluster.get("overall") or {}
 
@@ -150,6 +244,8 @@ def main():
         if comp:
             compositions.append(comp)
 
+    enrich_composition_augments(compositions)
+
     compositions.sort(
         key=lambda comp: (
             comp["average_placement"],
@@ -191,7 +287,8 @@ def main():
             "games",
             "average_placement",
             "item_builds",
-            "leveling"
+            "leveling",
+            "composition_augment_recommendations_when_available"
         ],
         "unavailable_metrics": [
             "win_rate",
