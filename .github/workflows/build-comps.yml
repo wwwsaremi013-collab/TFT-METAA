@@ -3,6 +3,10 @@ name: Build TFT Compositions
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'tools/build_meta.py'
+      - '.github/workflows/build-comps.yml'
 
 permissions:
   contents: write
