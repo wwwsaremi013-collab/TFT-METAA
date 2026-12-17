@@ -4,22 +4,55 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
-URL = (
-    "https://api-hc.metatft.com/tft-comps-api/"
-    "comps_data?queue=1100"
-)
+ROOT = Path(__file__).resolve().parents[1]
 
-OUTPUT = Path(__file__).resolve().parents[1] / "meta_comps.json"
+BASE = "https://api-hc.metatft.com"
+COMPS_URL = BASE + "/tft-comps-api/comps_data?queue=1100"
+
+OPTIONAL_DATASETS = {
+    "augment_tiers": BASE + "/tft-stat-api/augments_tiers",
+    "meta_items": BASE + "/tft-stat-api/items?queue=1100",
+}
 
 
-def fetch_data():
+def fetch_json(url):
     request = urllib.request.Request(
-        URL,
-        headers={"User-Agent": "TFT-META/1.0"}
+        url,
+        headers={
+            "User-Agent": "TFT-META/1.0",
+            "Accept": "application/json"
+        }
     )
-
     with urllib.request.urlopen(request, timeout=120) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def save_json(path, data):
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+
+def fetch_optional(name, url):
+    path = ROOT / (name + ".json")
+
+    try:
+        payload = fetch_json(url)
+        save_json(path, payload)
+
+        count = len(payload) if isinstance(payload, (list, dict)) else 0
+        print(name + ": downloaded, records=" + str(count))
+
+        return {"status": "ok", "file": path.name}
+
+    except Exception as error:
+        print(name + ": unavailable - " + str(error))
+
+        if path.exists():
+            path.unlink()
+
+        return {"status": "unavailable", "error": str(error)}
 
 
 def split_ids(value):
@@ -57,32 +90,15 @@ def normalize_builds(raw_builds):
 def normalize_items(cluster):
     source = cluster.get("top_itemNames") or []
 
-    if source:
-        return [
-            {
-                "id": item.get("itemNames"),
-                "games": int(item.get("count") or 0),
-                "average_placement": number(item.get("avg")),
-                "pick_rate": number(item.get("pcnt"))
-            }
-            for item in source
-            if item.get("itemNames")
-        ]
-
-    fallback = cluster.get("build_items") or {}
-
     return [
         {
-            "id": item_id,
+            "id": item.get("itemNames"),
             "games": int(item.get("count") or 0),
             "average_placement": number(item.get("avg")),
             "pick_rate": number(item.get("pcnt"))
         }
-        for item_id, item in sorted(
-            fallback.items(),
-            key=lambda pair: pair[1].get("count", 0),
-            reverse=True
-        )
+        for item in source
+        if item.get("itemNames")
     ]
 
 
@@ -95,12 +111,10 @@ def normalize_composition(cluster_id, cluster):
     if games <= 0 or average is None:
         return None
 
-    names = cluster.get("name") or []
-
     return {
         "id": str(cluster_id),
         "name": cluster.get("name_string") or str(cluster_id),
-        "name_tags": names,
+        "name_tags": cluster.get("name") or [],
         "units": split_ids(cluster.get("units_string")),
         "traits": split_ids(cluster.get("traits_string")),
         "games": games,
@@ -120,23 +134,19 @@ def normalize_composition(cluster_id, cluster):
 
 
 def main():
-    payload = fetch_data()
+    payload = fetch_json(COMPS_URL)
 
     results = payload.get("results") or {}
     data = results.get("data") or {}
-
     clusters = data.get("cluster_details") or {}
 
     if not clusters:
-        raise RuntimeError(
-            "MetaTFT returned no composition clusters."
-        )
+        raise RuntimeError("No composition clusters returned.")
 
     compositions = []
 
     for cluster_id, cluster in clusters.items():
         comp = normalize_composition(cluster_id, cluster)
-
         if comp:
             compositions.append(comp)
 
@@ -147,11 +157,14 @@ def main():
         )
     )
 
-    overall_games = (
-        (results.get("games") or {})
-        .get("Overall", [{}])[0]
-        .get("count")
-    )
+    optional_status = {}
+
+    for name, url in OPTIONAL_DATASETS.items():
+        optional_status[name] = fetch_optional(name, url)
+
+    games_data = results.get("games") or {}
+    overall_rows = games_data.get("Overall") or [{}]
+    overall_games = overall_rows[0].get("count")
 
     updated = payload.get("updated")
     updated_at = None
@@ -165,14 +178,15 @@ def main():
     report = {
         "schema_version": 2,
         "source": "MetaTFT community composition data",
-        "source_url": URL,
-        "tft_set": payload.get("tft_set") or data.get("tft_set"),
+        "source_url": COMPS_URL,
+        "tft_set": data.get("tft_set") or payload.get("tft_set"),
         "queue_id": payload.get("queue_id", 1100),
         "updated_at": updated_at,
         "rank_scope": "Not provided by source",
         "region_scope": "Not provided by source",
         "overall_games": overall_games,
         "composition_count": len(compositions),
+        "optional_data": optional_status,
         "available_metrics": [
             "games",
             "average_placement",
@@ -188,22 +202,14 @@ def main():
         "compositions": compositions
     }
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-
-    with OUTPUT.open("w", encoding="utf-8") as file:
-        json.dump(
-            report,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
+    save_json(ROOT / "meta_comps.json", report)
 
     print(json.dumps({
         "set": report["tft_set"],
         "compositions": report["composition_count"],
         "overall_games": overall_games,
-        "output": str(OUTPUT),
-        "rank_scope": report["rank_scope"]
+        "optional_data": optional_status,
+        "output": "meta_comps.json"
     }, ensure_ascii=False, indent=2))
 
 
