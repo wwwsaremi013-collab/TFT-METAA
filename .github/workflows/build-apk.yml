@@ -1,5 +1,5 @@
 
-name: Build TFT Meta APK
+name: Build TFT Meta APK # rebuilt after composition data update
 
 on:
   workflow_dispatch:
