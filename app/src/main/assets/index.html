@@ -228,21 +228,25 @@ function renderSection(listId,countId,items,kind){
 }
 
 
-function getBestSet(data) {
-  const sets = data.setData || [];
 
-  if (!sets.length) {
-    throw new Error('Set data not found');
+function getBestSet(data) {
+  const sets = Array.isArray(data.setData) ? data.setData : [];
+
+  const currentSets = sets.filter(s =>
+    Number(s.number) === 19 &&
+    String(s.name || '').toLowerCase().includes('prismatic tour')
+  );
+
+  if (!currentSets.length) {
+    throw new Error('Set 19 Prismatic Tour not found');
   }
 
-  const latestNumber = Math.max(...sets.map(s => Number(s.number) || 0));
-  const latestSets = sets.filter(s => Number(s.number) === latestNumber);
-
-  return latestSets.reduce((best, current) =>
-    (current.champions || []).length > (best.champions || []).length
-      ? current : best
+  return currentSets.reduce((best, current) =>
+    (current.champions || []).length >
+    (best.champions || []).length ? current : best
   );
 }
+
 
 async function loadGameData() {
   const status = document.getElementById('dataStatus');
