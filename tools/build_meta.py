@@ -145,7 +145,7 @@ def fetch_noxu_catalog():
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
         with urllib.request.urlopen(request, timeout=40) as response:
             page = response.read().decode("utf-8", "ignore")
-        slugs = sorted(set(re.findall(r'href=["\\']/(?:tft-comps)/([a-z0-9-]+)', page, re.I)))
+        slugs = sorted(set(re.findall(r"href=['\"]/(?:tft-comps)/([a-z0-9-]+)", page, re.I)))
         print("Noxu guide index entries:", len(slugs))
         for slug in slugs:
             NOXU_GUIDE_CATALOG.append((slug, "https://noxutft.com/tft-comps/" + slug))
@@ -162,9 +162,9 @@ def parse_noxu_augments(url):
     if not heading:
         return []
     tail = page[heading.end():]
-    next_section = re.search(r"<h[1-3]\\b", tail, re.I)
+    next_section = re.search(r"<h[1-3]\b", tail, re.I)
     section = tail[:next_section.start()] if next_section else tail[:16000]
-    names = re.findall(r"<img\\b[^>]*\\balt=["\\']([^"\\']+)["\\']", section, re.I)
+    names = re.findall(r"<img\b[^>]*\balt=['\"]([^'\"]+)['\"]", section, re.I)
     result = []
     for name in names:
         name = html.unescape(re.sub(r"\\s+", " ", name)).strip()
