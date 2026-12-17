@@ -51,6 +51,22 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 .guide-note{font-size:11px;color:var(--muted);line-height:1.55}
 @media(min-width:700px){.guide-actions{grid-template-columns:1fr 1fr}}
 
+.hex-board{display:flex;flex-direction:column;gap:5px;margin:14px auto;max-width:560px}
+.hex-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hex-row:nth-child(even){padding-left:7.14%;padding-right:0}
+.hex-cell{min-width:0;aspect-ratio:1/1.12;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#302026;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 1px;text-align:center;overflow:hidden}
+.hex-cell img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 1px 2px #000)}
+.hex-cell span{font-size:clamp(7px,1.8vw,10px);line-height:1.05;color:#f4dfc8;overflow-wrap:anywhere}
+.hex-cell.front{background:#63303a}.hex-cell.mid{background:#45303a}.hex-cell.back{background:#293344}
+.hex-empty{opacity:.42}
+.board-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.board-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#63303a}
+.board-legend .mid-key:before{background:#45303a}.board-legend .back-key:before{background:#293344}
+.board-disclaimer{font-size:11px;color:#d4b68e;line-height:1.5}
+.early-list{display:flex;flex-wrap:wrap;gap:7px}
+.early-chip{padding:7px 10px;background:#24171c;border:1px solid var(--border);border-radius:18px;font-size:11px}
+
+
 </style>
 </head>
 <body>
@@ -991,14 +1007,20 @@ function prepareDetailPage() {
 
     <div class="panel">
       <h3>EARLY GAME & FINAL HEX BOARD</h3>
-      <p class="guide-note">Open the matching NoxuTFT guide inside the app to view its Early Game opener, final board, boards by level, carry/tank builds, item alternatives and composition-specific augments. The guide opens as a full page because NoxuTFT blocks embedded frames.</p>
+      <p class="guide-note">The local board below is a role-based visual suggestion generated from the available MetaTFT item builds. It is not an extracted Noxu formation or measured hex win-rate data.</p>
+      <h3>FINAL BOARD · POSITIONING SUGGESTION</h3>
+      <div id="detailBoard" class="hex-board" aria-label="Suggested TFT hex board"></div>
+      <div class="board-legend"><span>Frontline / likely tanks</span><span class="mid-key">Flex / other units</span><span class="back-key">Backline / likely carries</span></div>
+      <p class="board-disclaimer">Positioning is estimated from defensive/offensive item builds. Adjust for enemy threats, hooks, assassins and current combat conditions.</p>
+      <h3>EARLY GAME</h3>
+      <div id="detailEarlyGame" class="early-list"><span class="guide-note">Early-game units are not included in the MetaTFT composition dataset.</span></div>
+      <p class="guide-note">Open the matching community guide for its recorded opener, exact board variants by level, item alternatives and detailed leveling stages.</p>
       <div class="guide-actions">
-        <button class="action" id="openNoxuGuide">OPEN GUIDE IN APP</button>
+        <button class="action" id="openNoxuGuide">OPEN FULL COMPOSITION GUIDE</button>
         <a class="action" id="openNoxuLibrary" href="https://noxutft.com/tft-comps">BROWSE ALL GUIDES</a>
       </div>
       <p class="guide-note" id="guideMatchNote">Matching the guide to the composition...</p>
-      <div class="guide-open-note">The complete guide will open in this app's browser view. Use your Android Back button to return to the composition details.</div>
-      <p class="guide-note">NoxuTFT is an independent community source, not affiliated with Riot Games. Its board positions and early-game suggestions are based on recorded games, not guaranteed winning positions.</p>
+      <p class="guide-note">NoxuTFT is an independent community source, not affiliated with Riot Games. External guide data may use a different sample and patch from MetaTFT.</p>
     </div>
 
     <div class="panel">
@@ -1031,6 +1053,61 @@ function prepareDetailPage() {
   document.getElementById('backToComps').onclick = backToComps;
 }
 
+function renderSuggestedHexBoard(comp) {
+  const board = document.getElementById('detailBoard');
+  const early = document.getElementById('detailEarlyGame');
+  if (!board || !early) return;
+  board.innerHTML = '';
+  early.innerHTML = '<span class="guide-note">Early-game opener is not supplied in the MetaTFT dataset. Use the full guide for verified opener units.</span>';
+
+  const builds = new Map((comp.builds || []).map(build => [
+    build.champion, buildRoleKey(build.items)
+  ]));
+  const units = (comp.units || []).slice(0, 10);
+  const front = [], middle = [], back = [];
+  units.forEach(unit => {
+    const role = builds.get(unit);
+    if (role === 'tank') front.push(unit);
+    else if (role === 'carry') back.push(unit);
+    else middle.push(unit);
+  });
+
+  const slots = Array(28).fill(null);
+  const place = (list, indexes) => list.forEach((unit, i) => {
+    if (i < indexes.length) slots[indexes[i]] = unit;
+  });
+  place(front, [0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
+  place(middle, [14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
+  place(back, [21,22,23,24,25,26,27,14,15,16,17,18,19,20]);
+
+  for (let rowIndex=0; rowIndex<4; rowIndex++) {
+    const row = document.createElement('div');
+    row.className = 'hex-row';
+    for (let col=0; col<7; col++) {
+      const index=rowIndex*7+col;
+      const unit=slots[index];
+      const cell=document.createElement('div');
+      cell.className='hex-cell '+(rowIndex<2?'front':rowIndex===2?'mid':'back')+(unit?'':' hex-empty');
+      if(unit){
+        const icon=document.createElement('div');
+        appendIcon(icon,championAssetMap,unit,friendlyId(unit));
+        if(icon.firstChild)cell.appendChild(icon.firstChild);
+        const label=document.createElement('span');
+        label.textContent=friendlyId(unit);
+        cell.appendChild(label);
+        const role=builds.get(unit);
+        cell.title=friendlyId(unit)+(role==='tank'?' · likely tank':role==='carry'?' · likely carry':' · flex');
+      }else{
+        const label=document.createElement('span');
+        label.textContent='·';
+        cell.appendChild(label);
+      }
+      row.appendChild(cell);
+    }
+    board.appendChild(row);
+  }
+}
+
 function openComposition(comp) {
   activeComposition = comp;
   prepareDetailPage();
@@ -1060,6 +1137,8 @@ function openComposition(comp) {
   matchNote.textContent =
     'Guide match: ' + guideUrl.replace('https://noxutft.com/tft-comps/', '') +
     '. If this guide does not match the champion list, use BROWSE ALL GUIDES.';
+
+  renderSuggestedHexBoard(comp);
 
   addDetailList('detailUnits', comp.units, 'champion');
   addDetailList('detailTraits', comp.traits, 'trait');
