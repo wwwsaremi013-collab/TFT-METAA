@@ -1,183 +1,210 @@
+
 import json
 import urllib.request
-from collections import defaultdict, Counter
+from pathlib import Path
+from datetime import datetime, timezone
 
 URL = (
-    "https://api-hc.metatft.com/tft-explorer-api/recent_matches"
-    "?formatnoarray=true"
-    "&compact=true"
-    "&queue=1100"
-    "&patch=current"
-    "&days=14"
-    "&rank=CHALLENGER,DIAMOND,GRANDMASTER,MASTER"
-    "&permit_filter_adjustment=true"
+    "https://api-hc.metatft.com/tft-comps-api/"
+    "comps_data?queue=1100"
 )
 
-RANKS = {"DIAMOND", "MASTER", "GRANDMASTER", "CHALLENGER"}
-MIN_GAMES = 20
-SIMILARITY_THRESHOLD = 0.72
+OUTPUT = Path(__file__).resolve().parents[1] / "meta_comps.json"
 
 
 def fetch_data():
     request = urllib.request.Request(
         URL,
-        headers={"User-Agent": "TFT-META-Research/1.0"}
+        headers={"User-Agent": "TFT-META/1.0"}
     )
+
     with urllib.request.urlopen(request, timeout=120) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
-def get_units(player):
-    raw = player.get("unit_tier_numitems") or []
-    units = []
+def split_ids(value):
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if x]
 
-    for unit in raw:
-        if isinstance(unit, str):
-            parts = unit.split("_")
-            if len(parts) >= 3:
-                units.append("_".join(parts[:-2]))
+    if isinstance(value, str):
+        return [x.strip() for x in value.split(",") if x.strip()]
 
-    return sorted(set(units))
+    return []
 
 
-def similarity(a, b):
-    a = set(a)
-    b = set(b)
+def number(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
 
-    if not a or not b:
-        return 0
 
-    return len(a & b) / len(a | b)
+def normalize_builds(raw_builds):
+    result = []
+
+    for build in raw_builds or []:
+        result.append({
+            "champion": build.get("unit"),
+            "items": split_ids(build.get("buildName")),
+            "games": int(build.get("count") or 0),
+            "average_placement": number(build.get("avg")),
+            "score": number(build.get("score"))
+        })
+
+    return result
+
+
+def normalize_items(cluster):
+    source = cluster.get("top_itemNames") or []
+
+    if source:
+        return [
+            {
+                "id": item.get("itemNames"),
+                "games": int(item.get("count") or 0),
+                "average_placement": number(item.get("avg")),
+                "pick_rate": number(item.get("pcnt"))
+            }
+            for item in source
+            if item.get("itemNames")
+        ]
+
+    fallback = cluster.get("build_items") or {}
+
+    return [
+        {
+            "id": item_id,
+            "games": int(item.get("count") or 0),
+            "average_placement": number(item.get("avg")),
+            "pick_rate": number(item.get("pcnt"))
+        }
+        for item_id, item in sorted(
+            fallback.items(),
+            key=lambda pair: pair[1].get("count", 0),
+            reverse=True
+        )
+    ]
+
+
+def normalize_composition(cluster_id, cluster):
+    overall = cluster.get("overall") or {}
+
+    games = int(overall.get("count") or 0)
+    average = number(overall.get("avg"))
+
+    if games <= 0 or average is None:
+        return None
+
+    names = cluster.get("name") or []
+
+    return {
+        "id": str(cluster_id),
+        "name": cluster.get("name_string") or str(cluster_id),
+        "name_tags": names,
+        "units": split_ids(cluster.get("units_string")),
+        "traits": split_ids(cluster.get("traits_string")),
+        "games": games,
+        "average_placement": average,
+        "win_rate": None,
+        "top4_rate": None,
+        "builds": normalize_builds(cluster.get("builds")),
+        "top_items": normalize_items(cluster),
+        "augments": cluster.get("top_augments") or [],
+        "headliners": cluster.get("top_headliner") or [],
+        "star_units": cluster.get("stars") or [],
+        "four_star_units": cluster.get("stars_4") or [],
+        "leveling": cluster.get("levelling"),
+        "trends": cluster.get("trends") or [],
+        "difficulty": number(cluster.get("difficulty"))
+    }
 
 
 def main():
-    result = fetch_data()
-    players = result.get("data", [])
+    payload = fetch_data()
 
-    matches = defaultdict(list)
+    results = payload.get("results") or {}
+    data = results.get("data") or {}
 
-    for player in players:
-        rank = str(player.get("rank", "")).upper()
+    clusters = data.get("cluster_details") or {}
 
-        if rank not in RANKS:
-            continue
+    if not clusters:
+        raise RuntimeError(
+            "MetaTFT returned no composition clusters."
+        )
 
-        match_id = player.get("match_id")
-        if not match_id:
-            continue
+    compositions = []
 
-        units = get_units(player)
+    for cluster_id, cluster in clusters.items():
+        comp = normalize_composition(cluster_id, cluster)
 
-        if len(units) < 3:
-            continue
+        if comp:
+            compositions.append(comp)
 
-        try:
-            placement = int(player.get("placement", 8))
-        except (TypeError, ValueError):
-            continue
-
-        if placement < 1 or placement > 8:
-            continue
-
-        matches[match_id].append({
-            "units": units,
-            "placement": placement
-        })
-
-    exact_boards = defaultdict(list)
-
-    for match_players in matches.values():
-        for player in match_players:
-            key = tuple(player["units"])
-            exact_boards[key].append(player["placement"])
-
-    boards = sorted(
-        exact_boards.items(),
-        key=lambda item: len(item[1]),
-        reverse=True
+    compositions.sort(
+        key=lambda comp: (
+            comp["average_placement"],
+            -comp["games"]
+        )
     )
 
-    clusters = []
-
-    for units, placements in boards:
-        best_cluster = None
-        best_score = 0
-
-        for cluster in clusters:
-            score = similarity(units, cluster["representative"])
-
-            if score >= SIMILARITY_THRESHOLD and score > best_score:
-                best_score = score
-                best_cluster = cluster
-
-        if best_cluster is None:
-            clusters.append({
-                "representative": list(units),
-                "boards": [(list(units), placements)]
-            })
-        else:
-            best_cluster["boards"].append((list(units), placements))
-
-    output = []
-
-    for cluster in clusters:
-        all_placements = []
-        unit_counts = Counter()
-
-        for units, placements in cluster["boards"]:
-            all_placements.extend(placements)
-            unit_counts.update(units)
-
-        games = len(all_placements)
-
-        if games < MIN_GAMES:
-            continue
-
-        top4 = sum(1 for p in all_placements if p <= 4)
-        wins = sum(1 for p in all_placements if p == 1)
-
-        core_units = [
-            unit for unit, count in unit_counts.items()
-            if count / len(cluster["boards"]) >= 0.6
-        ]
-
-        output.append({
-            "units": sorted(core_units),
-            "games": games,
-            "win_rate": round(wins / games * 100, 2),
-            "top4_rate": round(top4 / games * 100, 2),
-            "average_placement": round(
-                sum(all_placements) / games, 2
-            )
-        })
-
-    output.sort(
-        key=lambda c: (
-            c["top4_rate"] * 0.5
-            + c["win_rate"] * 0.2
-            + (9 - c["average_placement"]) * 10 * 0.3
-        ),
-        reverse=True
+    overall_games = (
+        (results.get("games") or {})
+        .get("Overall", [{}])[0]
+        .get("count")
     )
+
+    updated = payload.get("updated")
+    updated_at = None
+
+    if updated:
+        updated_at = datetime.fromtimestamp(
+            updated / 1000,
+            tz=timezone.utc
+        ).isoformat()
 
     report = {
-        "source": "MetaTFT recent ranked matches",
-        "rank_filter": sorted(RANKS),
-        "minimum_games": MIN_GAMES,
-        "unique_matches": len(matches),
-        "compositions_found": len(output),
-        "compositions": output
+        "schema_version": 2,
+        "source": "MetaTFT community composition data",
+        "source_url": URL,
+        "tft_set": payload.get("tft_set") or data.get("tft_set"),
+        "queue_id": payload.get("queue_id", 1100),
+        "updated_at": updated_at,
+        "rank_scope": "Not provided by source",
+        "region_scope": "Not provided by source",
+        "overall_games": overall_games,
+        "composition_count": len(compositions),
+        "available_metrics": [
+            "games",
+            "average_placement",
+            "item_builds",
+            "leveling"
+        ],
+        "unavailable_metrics": [
+            "win_rate",
+            "top4_rate",
+            "rank_breakdown",
+            "region_breakdown"
+        ],
+        "compositions": compositions
     }
 
-    with open("meta_comps.json", "w", encoding="utf-8") as file:
-        json.dump(report, file, ensure_ascii=False, indent=2)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+
+    with OUTPUT.open("w", encoding="utf-8") as file:
+        json.dump(
+            report,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
 
     print(json.dumps({
-        "unique_matches": len(matches),
-        "compositions_found": len(output),
-        "minimum_games": MIN_GAMES,
-        "output_file": "meta_comps.json"
-    }, indent=2))
+        "set": report["tft_set"],
+        "compositions": report["composition_count"],
+        "overall_games": overall_games,
+        "output": str(OUTPUT),
+        "rank_scope": report["rank_scope"]
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
