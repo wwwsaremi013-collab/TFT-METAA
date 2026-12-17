@@ -174,28 +174,39 @@ def parse_noxu_augments(url):
 
 
 def fetch_noxu_augments(comp):
-    # Find the closest exact guide by matching champion names in its URL.
-    # Require at least two distinct unit matches; ambiguous matches are skipped.
-    units = []
-    for raw in comp.get("units") or []:
-        key = slug_part(raw).replace("-", "")
-        if key and key not in units:
-            units.append(key)
+    # Match the guide's headline carry and its best-performing supporting units.
+    tags = comp.get("name_tags") or []
+    primary_raw = next((x.get("name") for x in tags if x.get("type") == "unit"), None)
+    primary = slug_part(primary_raw).replace("-", "") if primary_raw else ""
+    trait_raw = next((x.get("name") for x in tags if x.get("type") == "trait"), None)
+    trait = slug_part(trait_raw).replace("-", "") if trait_raw else ""
+    builds = sorted(comp.get("builds") or [], key=lambda x: x.get("games", 0), reverse=True)
+    build_keys = []
+    for build in builds[:8]:
+        key = slug_part(build.get("champion")).replace("-", "")
+        if key and key not in [x[0] for x in build_keys]:
+            build_keys.append((key, int(build.get("games") or 0)))
     candidates = []
     for slug, url in fetch_noxu_catalog():
         compact = slug.replace("-", "")
-        matched = [unit for unit in units if len(unit) >= 3 and unit in compact]
-        if len(matched) >= 2:
-            candidates.append((len(matched), len(set(matched)), slug, url))
+        if primary and primary not in compact:
+            continue
+        matched = [(key, games) for key, games in build_keys if key in compact]
+        if len(matched) < 2:
+            continue
+        score = sum(min(games, 100000) for _, games in matched)
+        if trait and trait in compact:
+            score += 50000
+        candidates.append((score, len(matched), slug, url))
     if not candidates:
-        print("No matching Noxu guide for", comp.get("id"), comp.get("name"))
+        print("No confident Noxu guide for", comp.get("id"), comp.get("name"))
         return [], None
-    best_score = max((x[0], x[1]) for x in candidates)
-    best = [x for x in candidates if (x[0], x[1]) == best_score]
-    if len(best) != 1:
-        print("Ambiguous Noxu guide for", comp.get("id"), [x[2] for x in best])
+    candidates.sort(reverse=True)
+    best = candidates[0]
+    if len(candidates) > 1 and candidates[1][:2] == best[:2] and candidates[1][0] == best[0]:
+        print("Ambiguous Noxu guide for", comp.get("id"), [x[2] for x in candidates[:3]])
         return [], None
-    _, _, slug, url = best[0]
+    _, _, slug, url = best
     try:
         augments = parse_noxu_augments(url)
         if not augments:
