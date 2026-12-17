@@ -1077,8 +1077,8 @@ function renderSuggestedHexBoard(comp) {
     if (i < indexes.length) slots[indexes[i]] = unit;
   });
   place(front, [0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
-  place(middle, [14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
-  place(back, [21,22,23,24,25,26,27,14,15,16,17,18,19,20]);
+  place(middle, [14,15,16,17,18,19,20]);
+  place(back, [21,22,23,24,25,26,27]);
 
   for (let rowIndex=0; rowIndex<4; rowIndex++) {
     const row = document.createElement('div');
