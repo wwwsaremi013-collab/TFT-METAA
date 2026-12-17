@@ -160,29 +160,46 @@ def parse_noxu_augments(url):
     with urllib.request.urlopen(request, timeout=10) as response:
         page = response.read().decode("utf-8", "ignore")
     headings = list(re.finditer(r"Augments to look for", page, re.I))
-    if not headings:
-        return []
-    # The first occurrence can be a descriptive link; the last is the section heading.
-    tail = page[headings[-1].end():]
-    next_section = re.search(r"<h[1-3]\b", tail, re.I)
-    section = tail[:next_section.start()] if next_section else tail[:16000]
-    # Noxu stores each augment's actual name in a nested span inside cmp-aug.
-    names = re.findall(r"<span(?:\s[^>]*)?>([^<]+)</span>", section, re.I)
     result = []
-    for name in names:
-        name = html.unescape(re.sub(r"\s+", " ", name)).strip()
-        if name and name.lower() not in ("image", "icon", "augments chapter") and name not in result:
-            result.append(name)
+    if headings:
+        tail = page[headings[-1].end():]
+        next_section = re.search(r"<h[1-3]\b", tail, re.I)
+        section = tail[:next_section.start()] if next_section else tail[:16000]
+        # Noxu stores each augment's actual name in a nested span inside cmp-aug.
+        names = re.findall(r"<span(?:\s[^>]*)?>([^<]+)</span>", section, re.I)
+        for name in names:
+            name = html.unescape(re.sub(r"\s+", " ", name)).strip()
+            if name and name.lower() not in ("image", "icon", "augments chapter") and name not in result:
+                result.append(name)
+    if result:
+        return result
+
+    # Some guides omit the ranked augment section but give comp-specific
+    # late-game examples such as "Augments: ... such as X, Y and Z".
+    late = re.search(r"Augments:\s*([^<]+)", page, re.I)
+    if late:
+        text = html.unescape(re.sub(r"\s+", " ", late.group(1))).strip()
+        examples = re.search(r"such as\s+(.+?)(?:\.|$)", text, re.I)
+        if examples:
+            names = re.split(r",\s*|\s+and\s+", examples.group(1).strip())
+            for name in names:
+                name = name.strip(" .;")
+                if name and name not in result:
+                    result.append(name)
     return result
 
 
 def fetch_noxu_augments(comp):
-    # Match the guide's headline carry and its best-performing supporting units.
     tags = comp.get("name_tags") or []
     primary_raw = next((x.get("name") for x in tags if x.get("type") == "unit"), None)
     primary = slug_part(primary_raw).replace("-", "") if primary_raw else ""
-    trait_raw = next((x.get("name") for x in tags if x.get("type") == "trait"), None)
-    trait = slug_part(trait_raw).replace("-", "") if trait_raw else ""
+    trait_values = [x.get("name") for x in tags if x.get("type") == "trait"]
+    trait_values.extend(comp.get("traits") or [])
+    traits = []
+    for value in trait_values:
+        key = slug_part(value).replace("-", "")
+        if key and key not in traits:
+            traits.append(key)
     builds = sorted(comp.get("builds") or [], key=lambda x: x.get("games", 0), reverse=True)
     build_keys = []
     for build in builds[:8]:
@@ -195,11 +212,13 @@ def fetch_noxu_augments(comp):
         if primary and primary not in compact:
             continue
         matched = [(key, games) for key, games in build_keys if key in compact]
-        if len(matched) < 2:
+        trait_hits = [trait for trait in traits if len(trait) >= 4 and trait in compact]
+        if len(matched) < 2 and not (len(matched) >= 1 and trait_hits):
             continue
         score = sum(min(games, 100000) for _, games in matched)
-        if trait and trait in compact:
-            score += 50000
+        score += len(trait_hits) * 50000
+        # Prefer the guide whose slug names the headline carry first.
+        score -= compact.find(primary) * 10 if primary else 0
         candidates.append((score, len(matched), slug, url))
     if not candidates:
         print("No confident Noxu guide for", comp.get("id"), comp.get("name"))
