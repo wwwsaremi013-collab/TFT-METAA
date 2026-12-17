@@ -106,7 +106,12 @@ def normalize_items(cluster):
 
 
 def slug_part(value):
-    text = str(value or "").lower()
+    text = str(value or "").lower().strip()
+    # MetaTFT unit IDs include a DA_ prefix, set number and sometimes
+    # cosmetic suffixes (for example DA_Seraphine19_Indie).
+    text = re.sub(r"^da_", "", text)
+    text = re.sub(r"19", "", text)
+    text = re.sub(r"_(indie|superstartrait|unique.?trait).*", "", text)
     text = re.sub(r"\b(indie|superstartrait|unique trait)\b", " ", text)
     text = text.replace("ksante", "k-sante").replace("dr mundo", "dr-mundo")
     text = text.replace("miss fortune", "miss-fortune").replace("renata glasc", "renata-glasc")
