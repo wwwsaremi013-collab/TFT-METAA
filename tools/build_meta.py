@@ -162,32 +162,17 @@ def parse_noxu_augments(url):
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     if not headings:
         return []
-    if "bodyguard-jax-seraphine" in url:
-        pos = page.find("Augments to look for")
-        print("NOXU DEBUG", url, "len", len(page), "heading_count", len(headings), "trade", page.find("Trade Sector"), "snippet", page[max(0, pos-300):pos+1800])
     # The first occurrence can be a descriptive link; the last is the section heading.
     tail = page[headings[-1].end():]
     next_section = re.search(r"<h[1-3]\b", tail, re.I)
     section = tail[:next_section.start()] if next_section else tail[:16000]
+    # Noxu stores each augment's actual name in a nested span inside cmp-aug.
+    names = re.findall(r"<span(?:\s[^>]*)?>([^<]+)</span>", section, re.I)
     result = []
-    # Noxu's augment icons use the generic alt text "Image"; the actual
-    # augment name and tier are adjacent anchor text, not the img alt.
-    anchors = re.findall(r"<a\b[^>]*>(.*?)</a>", section, re.I | re.S)
-    for chunk in anchors:
-        plain = html.unescape(re.sub(r"<[^>]+>", " ", chunk))
-        plain = re.sub(r"\bImage\b", " ", plain, flags=re.I)
-        plain = re.sub(r"\s+[SABC]$", "", plain).strip()
-        plain = re.sub(r"\s+", " ", plain).strip()
-        if plain and len(plain) < 70 and plain.lower() not in ("image", "icon"):
-            if plain not in result:
-                result.append(plain)
-    # Fallback for pages where names are stored directly in image alt text.
-    if not result:
-        names = re.findall(r"<img\b[^>]*\balt=['\"]([^'\"]+)['\"]", section, re.I)
-        for name in names:
-            name = html.unescape(re.sub(r"\s+", " ", name)).strip()
-            if name and name.lower() not in ("image", "icon") and name not in result:
-                result.append(name)
+    for name in names:
+        name = html.unescape(re.sub(r"\s+", " ", name)).strip()
+        if name and name.lower() not in ("image", "icon", "augments chapter") and name not in result:
+            result.append(name)
     return result
 
 
