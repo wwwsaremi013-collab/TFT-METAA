@@ -20,24 +20,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build ranked compositions
+      - name: Build TFT data
         run: python tools/build_meta.py
 
-      - name: Save composition data to repository
+      - name: Save data to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add meta_comps.json
+          git add -A
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "Update TFT composition data"
+            git commit -m "Update TFT meta datasets"
             git push
           fi
 
-      - name: Upload composition data
+      - name: Upload data files
         uses: actions/upload-artifact@v4
         with:
           name: TFT-Meta-Data
-          path: meta_comps.json
-          if-no-files-found: error
+          path: |
+            meta_comps.json
+            augment_tiers.json
+            meta_items.json
+          if-no-files-found: warn
