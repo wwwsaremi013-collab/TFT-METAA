@@ -229,23 +229,26 @@ function renderSection(listId,countId,items,kind){
 
 
 
+
 function getBestSet(data) {
   const sets = Array.isArray(data.setData) ? data.setData : [];
 
-  const currentSets = sets.filter(s =>
-    Number(s.number) === 19 &&
-    String(s.name || '').toLowerCase().includes('prismatic tour')
+  const candidates = sets.filter(s =>
+    Number(s.number) === 19
   );
 
-  if (!currentSets.length) {
-    throw new Error('Set 19 Prismatic Tour not found');
+  if (!candidates.length) {
+    throw new Error('Set 19 data not found');
   }
 
-  return currentSets.reduce((best, current) =>
+  return candidates.reduce((best, current) =>
     (current.champions || []).length >
-    (best.champions || []).length ? current : best
+    (best.champions || []).length
+      ? current
+      : best
   );
 }
+
 
 
 async function loadGameData() {
