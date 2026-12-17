@@ -4,7 +4,7 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T20:20:56.658000+00:00",
+  "updated_at": "2026-12-17T20:22:56.816000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1964539,
@@ -163,7 +163,9 @@
           "pick_rate": 0.51536
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Jax19",
@@ -217,7 +219,8 @@
         }
       ],
       "difficulty": -0.032,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-jax-seraphine"
     },
     {
       "id": "431010",
@@ -333,7 +336,9 @@
           "pick_rate": 0.53259
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Qiyana19",
@@ -391,7 +396,8 @@
         }
       ],
       "difficulty": 0.029,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/renegade-qiyana-evelynn"
     },
     {
       "id": "431000",
@@ -520,7 +526,9 @@
           "pick_rate": 0.53989
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Ashe19",
@@ -575,7 +583,8 @@
         }
       ],
       "difficulty": -0.111,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/juggernaut-ashe-lulu"
     },
     {
       "id": "431003",
@@ -703,7 +712,9 @@
           "pick_rate": 0.55793
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Kennen19",
@@ -754,7 +765,8 @@
         }
       ],
       "difficulty": -0.09,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-seraphine-kennen"
     },
     {
       "id": "431007",
@@ -874,7 +886,9 @@
           "pick_rate": 0.55832
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -918,7 +932,8 @@
         }
       ],
       "difficulty": 0.028,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/swiftstriker-kayle-yorick"
     },
     {
       "id": "431022",
@@ -1040,7 +1055,9 @@
           "pick_rate": 0.58136
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Draven19",
@@ -1093,7 +1110,8 @@
         }
       ],
       "difficulty": -0.045,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/illbeats-draven-braum"
     },
     {
       "id": "431013",
@@ -1224,7 +1242,9 @@
           "pick_rate": 0.54927
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -1268,7 +1288,8 @@
         }
       ],
       "difficulty": 0.054,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/juggernaut-vayne-graves"
     },
     {
       "id": "431004",
@@ -1400,7 +1421,9 @@
           "pick_rate": 0.52048
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -1444,7 +1467,8 @@
         }
       ],
       "difficulty": -0.067,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/classical-jhin-thresh"
     },
     {
       "id": "431001",
@@ -1570,7 +1594,9 @@
           "pick_rate": 0.50814
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -1614,7 +1640,8 @@
         }
       ],
       "difficulty": -0.074,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/pentakill-mordekaiser-mel"
     },
     {
       "id": "431026",
@@ -1738,7 +1765,9 @@
           "pick_rate": 0.55744
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -1782,7 +1811,8 @@
         }
       ],
       "difficulty": -0.048,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/trickshot-vayne-zac"
     },
     {
       "id": "431011",
@@ -1909,7 +1939,9 @@
           "pick_rate": 0.52931
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -1953,7 +1985,8 @@
         }
       ],
       "difficulty": 0.053,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/jazz-ahri-yuumi"
     },
     {
       "id": "431008",
@@ -2078,7 +2111,9 @@
           "pick_rate": 0.58368
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Viego19",
@@ -2131,7 +2166,8 @@
         }
       ],
       "difficulty": -0.098,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/slayer-viego-amumu"
     },
     {
       "id": "431017",
@@ -2246,7 +2282,9 @@
           "pick_rate": 0.53074
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Malzahar19",
@@ -2300,7 +2338,8 @@
         }
       ],
       "difficulty": -0.11,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-alune-malzahar"
     },
     {
       "id": "431025",
@@ -2418,7 +2457,9 @@
           "pick_rate": 0.56591
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -2462,7 +2503,8 @@
         }
       ],
       "difficulty": -0.112,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/ionic-spark-jinx-shyvana"
     },
     {
       "id": "431034",
@@ -2587,7 +2629,9 @@
           "pick_rate": 0.50599
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -2631,7 +2675,8 @@
         }
       ],
       "difficulty": 0.137,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/rock-alistar-aurora"
     },
     {
       "id": "431014",
@@ -2752,7 +2797,9 @@
           "pick_rate": 0.58071
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -2796,7 +2843,8 @@
         }
       ],
       "difficulty": 0.041,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/jazz-jinx-shyvana"
     },
     {
       "id": "431032",
@@ -3070,7 +3118,9 @@
           "pick_rate": 0.79292
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Elise19",
@@ -3122,7 +3172,8 @@
         }
       ],
       "difficulty": -0.096,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/ionic-spark-elise-shyvana"
     },
     {
       "id": "431002",
@@ -3249,7 +3300,9 @@
           "pick_rate": 0.52124
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Draven19",
@@ -3303,7 +3356,8 @@
         }
       ],
       "difficulty": -0.02,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/trickshot-draven-kaisa"
     },
     {
       "id": "431009",
@@ -3417,7 +3471,9 @@
           "pick_rate": 0.77371
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -3461,7 +3517,8 @@
         }
       ],
       "difficulty": 0.017,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/choreographer-ahri-garen"
     },
     {
       "id": "431006",
@@ -3732,7 +3789,9 @@
           "pick_rate": 0.6673
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Sett19",
@@ -3782,7 +3841,8 @@
         }
       ],
       "difficulty": -0.041,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/heartsteel-sett-leona"
     },
     {
       "id": "431012",
@@ -4089,7 +4149,9 @@
           "pick_rate": 0.60085
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Draven19",
@@ -4141,7 +4203,8 @@
         }
       ],
       "difficulty": -0.029,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/trickshot-draven-kaisa"
     },
     {
       "id": "431015",
@@ -4264,7 +4327,9 @@
           "pick_rate": 0.50842
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Senna19",
@@ -4317,7 +4382,8 @@
         }
       ],
       "difficulty": -0.033,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/true-damage-senna-amumu"
     },
     {
       "id": "431028",
@@ -4438,7 +4504,9 @@
           "pick_rate": 0.50811
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Olaf19",
@@ -4491,7 +4559,8 @@
         }
       ],
       "difficulty": -0.084,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/juggernaut-olaf-zac"
     },
     {
       "id": "431020",
@@ -4614,7 +4683,9 @@
           "pick_rate": 0.58659
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -4658,7 +4729,8 @@
         }
       ],
       "difficulty": -0.191,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/pentakill-kayle-yorick"
     },
     {
       "id": "431019",
@@ -4788,7 +4860,9 @@
           "pick_rate": 0.5497
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Kobuko19",
@@ -4844,7 +4918,8 @@
         }
       ],
       "difficulty": -0.177,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/hyperpop-kobuko-ziggs"
     },
     {
       "id": "431031",
@@ -4972,7 +5047,9 @@
           "pick_rate": 0.53724
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -5016,7 +5093,8 @@
         }
       ],
       "difficulty": -0.042,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/choreographer-ahri-garen"
     },
     {
       "id": "431016",
@@ -5144,7 +5222,9 @@
           "pick_rate": 0.52311
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Lillia19",
@@ -5195,7 +5275,8 @@
         }
       ],
       "difficulty": -0.056,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/k-da-gragas-lillia"
     },
     {
       "id": "431024",
@@ -5476,7 +5557,9 @@
           "pick_rate": 0.56664
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Annie19",
@@ -5530,7 +5613,8 @@
         }
       ],
       "difficulty": -0.133,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/ionic-spark-annie-tibbers"
     },
     {
       "id": "431018",
@@ -5646,7 +5730,9 @@
           "pick_rate": 0.50807
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -5690,7 +5776,8 @@
         }
       ],
       "difficulty": -0.172,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/rock-vayne-yorick"
     },
     {
       "id": "431027",
@@ -6796,7 +6883,9 @@
           "pick_rate": 0.6063
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -6840,7 +6929,8 @@
         }
       ],
       "difficulty": -0.029,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/choreographer-ahri-garen"
     },
     {
       "id": "431045",
@@ -6967,7 +7057,9 @@
           "pick_rate": 0.51529
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -7011,7 +7103,8 @@
         }
       ],
       "difficulty": -0.103,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/slayer-yone-yasuo"
     },
     {
       "id": "431040",
@@ -7125,7 +7218,9 @@
           "pick_rate": 0.5294
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_RenataGlasc19",
@@ -7176,7 +7271,8 @@
         }
       ],
       "difficulty": -0.061,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-renata-glasc-jax"
     },
     {
       "id": "431047",
@@ -7285,7 +7381,9 @@
           "pick_rate": 0.76287
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Jax19",
@@ -7337,7 +7435,8 @@
         }
       ],
       "difficulty": -0.072,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-nasus-jax"
     },
     {
       "id": "431056",
@@ -7448,7 +7547,9 @@
           "pick_rate": 0.7142
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -7492,7 +7593,8 @@
         }
       ],
       "difficulty": 0.043,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/swiftstriker-zeri-dr-mundo"
     },
     {
       "id": "431036",
@@ -7922,7 +8024,9 @@
           "pick_rate": 0.52109
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -7966,7 +8070,8 @@
         }
       ],
       "difficulty": -0.028,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/heartsteel-garen-aphelios"
     },
     {
       "id": "431046",
@@ -8088,7 +8193,9 @@
           "pick_rate": 0.53991
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Ezreal19",
@@ -8135,7 +8242,8 @@
         }
       ],
       "difficulty": -0.182,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/renegade-swain-vayne"
     },
     {
       "id": "431049",
@@ -8246,7 +8354,9 @@
           "pick_rate": 0.53062
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -8290,7 +8400,8 @@
         }
       ],
       "difficulty": -0.109,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/heartsteel-aphelios-yone"
     },
     {
       "id": "431033",
@@ -8411,7 +8522,9 @@
           "pick_rate": 0.53755
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Karthus19",
@@ -8468,7 +8581,8 @@
         }
       ],
       "difficulty": -0.046,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/juggernaut-karthus-seraphine"
     },
     {
       "id": "431052",
@@ -8724,7 +8838,9 @@
           "pick_rate": 0.56679
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -8768,7 +8884,8 @@
         }
       ],
       "difficulty": -0.079,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/renegade-graves-aurora"
     },
     {
       "id": "431062",
@@ -9377,7 +9494,9 @@
           "pick_rate": 0.55087
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Ezreal19",
@@ -9436,7 +9555,8 @@
         }
       ],
       "difficulty": -0.033,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/encore-ezreal-nasus"
     },
     {
       "id": "431059",
@@ -9871,7 +9991,9 @@
           "pick_rate": 0.90127
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Malzahar19",
@@ -9918,7 +10040,8 @@
         }
       ],
       "difficulty": -0.128,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/prodigy-alune-malzahar"
     },
     {
       "id": "431060",
@@ -10501,7 +10624,9 @@
           "pick_rate": 0.53549
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [],
       "four_star_units": [],
@@ -10545,7 +10670,8 @@
         }
       ],
       "difficulty": -0.13,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/classical-jhin-thresh"
     },
     {
       "id": "431057",
@@ -10655,7 +10781,9 @@
           "pick_rate": 0.51486
         }
       ],
-      "augments": [],
+      "augments": [
+        "augments chapter"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Kayn19",
@@ -10707,7 +10835,8 @@
         }
       ],
       "difficulty": -0.074,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/slayer-kayn-katarina"
     },
     {
       "id": "431050",
