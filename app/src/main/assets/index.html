@@ -39,6 +39,19 @@ input{width:100%;padding:12px;margin:7px 0;background:#100a0c;color:var(--text);
 .hidden{display:none!important}
 footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 @media(min-width:600px){main{padding:24px}.entry img{width:56px;height:56px}}
+
+.detail-unit-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--border)}
+.detail-unit-row img{width:44px;height:44px;object-fit:contain;border:1px solid var(--border);border-radius:6px;background:#100a0c}
+.detail-item-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.item-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 7px;background:#120b0e;border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text)}
+.item-pill img{width:28px;height:28px;object-fit:contain}
+.guide-frame-wrap{background:#100a0c;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.guide-frame{display:block;width:100%;height:1750px;border:0;background:#100a0c}
+.guide-actions{display:grid;grid-template-columns:1fr;gap:8px}
+.guide-actions a{display:block;text-align:center;text-decoration:none}
+.guide-note{font-size:11px;color:var(--muted);line-height:1.55}
+@media(min-width:700px){.guide-frame{height:1900px}.guide-actions{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -113,6 +126,11 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 const DATA_URL='https://raw.communitydragon.org/latest/cdragon/tft/en_us.json';
 const RAW_GAME='https://raw.communitydragon.org/latest/game/';
 
+let championAssetMap = new Map();
+let itemAssetMap = new Map();
+let augmentAssetMap = new Map();
+let traitAssetMap = new Map();
+
 function showPage(id,button){
   document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
@@ -143,6 +161,45 @@ function cleanText(value){
   const div=document.createElement('div');
   div.innerHTML=String(value||'');
   return (div.textContent||'').replace(/\s+/g,' ').trim();
+}
+
+function assetKeyVariants(value){
+  const raw = String(value || '').toLowerCase();
+  const normalized = raw
+    .replace(/^da_/, '')
+    .replace(/19/g, '')
+    .replace(/_(indie|superstartrait|unique.?trait).*$/i, '')
+    .replace(/[^a-z0-9]/g, '');
+  const stripped = normalized
+    .replace(/^tft(item|champion|augment|trait)?/, '')
+    .replace(/^item/, '');
+  return [...new Set([normalized, stripped].filter(Boolean))];
+}
+
+function registerAsset(map, value, url){
+  if(!value || !url)return;
+  assetKeyVariants(value).forEach(key=>{
+    if(key && !map.has(key))map.set(key,url);
+  });
+}
+
+function findAsset(map, value){
+  for(const key of assetKeyVariants(value)){
+    if(map.has(key))return map.get(key);
+  }
+  return '';
+}
+
+function appendIcon(parent, map, id, alt){
+  const url = findAsset(map, id);
+  if(!url)return false;
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = alt || friendlyId(id);
+  img.loading = 'lazy';
+  img.onerror = ()=>{img.style.display='none';};
+  parent.appendChild(img);
+  return true;
 }
 
 function assetUrl(path){
@@ -235,18 +292,23 @@ function renderRiotList(listId, countId, payload, kind, version) {
   const container = document.getElementById(listId);
   container.innerHTML = '';
 
-  const items = Object.values(payload.data || {});
+  const items = Object.entries(payload.data || {});
   const folders = {
     champion: 'tft-champion',
     item: 'tft-item',
     augment: 'tft-augment',
     trait: 'tft-trait'
   };
+  const maps = {
+    champion: championAssetMap,
+    item: itemAssetMap,
+    augment: augmentAssetMap,
+    trait: traitAssetMap
+  };
 
   const seen = new Set();
-
-  items.forEach(item => {
-    const name = cleanText(item.name || item.id);
+  items.forEach(([key, item]) => {
+    const name = cleanText(item.name || item.id || key);
     if (!name || seen.has(name.toLowerCase())) return;
     seen.add(name.toLowerCase());
 
@@ -254,23 +316,26 @@ function renderRiotList(listId, countId, payload, kind, version) {
     entry.className = 'entry';
 
     const image = item.image || {};
-    const file = kind === 'champion'
-      ? (image.icon || image.full)
-      : image.full;
+    const file = kind === 'champion' ? (image.icon || image.full) : image.full;
+    let imageUrl = '';
 
     if (file) {
-      const img = document.createElement('img');
       const folder = image.group || folders[kind];
-
-      img.src =
-        'https://ddragon.leagueoflegends.com/cdn/' +
+      imageUrl = 'https://ddragon.leagueoflegends.com/cdn/' +
         version + '/img/' + folder + '/' + encodeURIComponent(file);
-
+      const img = document.createElement('img');
+      img.src = imageUrl;
       img.alt = name;
       img.loading = 'lazy';
       img.onerror = () => { img.style.display = 'none'; };
-
       entry.appendChild(img);
+    }
+
+    if (imageUrl) {
+      const map = maps[kind];
+      [key, item.id, item.apiName, item.name, item.displayName].forEach(alias=>
+        registerAsset(map, alias, imageUrl)
+      );
     }
 
     const info = document.createElement('div');
@@ -283,18 +348,12 @@ function renderRiotList(listId, countId, payload, kind, version) {
 
     const description = document.createElement('div');
     description.className = 'entry-desc';
-
     if (kind === 'champion' && item.cost) {
       description.textContent = 'Cost: ' + item.cost;
     } else {
-      description.textContent = cleanText(
-        item.description || item.desc || ''
-      );
+      description.textContent = cleanText(item.description || item.desc || '');
     }
-
-    if (description.textContent) {
-      info.appendChild(description);
-    }
+    if (description.textContent) info.appendChild(description);
 
     entry.appendChild(info);
     container.appendChild(entry);
@@ -302,10 +361,7 @@ function renderRiotList(listId, countId, payload, kind, version) {
 
   document.getElementById(countId).textContent =
     container.children.length + ' entries loaded';
-
-  if (!container.children.length) {
-    container.textContent = 'No data available.';
-  }
+  if (!container.children.length) container.textContent = 'No data available.';
 }
 
 async function loadGameData() {
@@ -515,7 +571,7 @@ function renderCompositionList() {
   }
 }
 
-function addDetailList(containerId, values) {
+function addDetailList(containerId, values, kind='champion') {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
 
@@ -525,10 +581,13 @@ function addDetailList(containerId, values) {
   }
 
   values.forEach(value => {
-    const chip = document.createElement('div');
-    chip.className = 'entry';
-    chip.textContent = friendlyId(value);
-    container.appendChild(chip);
+    const row = document.createElement('div');
+    row.className = kind === 'champion' ? 'detail-unit-row' : 'entry';
+    if (kind === 'champion') appendIcon(row, championAssetMap, value, friendlyId(value));
+    const label = document.createElement('span');
+    label.textContent = friendlyId(value);
+    row.appendChild(label);
+    container.appendChild(row);
   });
 }
 
@@ -810,6 +869,76 @@ function inferBuildRole(items) {
   return 'Role not inferred';
 }
 
+function buildRoleKey(items) {
+  const ids = (items || []).join(' ').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tankItems = [
+    'gargoylestoneplate','warmogsarmor','spiritvisage','dragonsclaw',
+    'bramblevest','steadfastheart','protectorsvow','crownguard',
+    'evenshroud','sunfirecape','ionicSpark'.toLowerCase()
+  ];
+  const carryItems = [
+    'deathblade','infinityedge','lastwhisper','guinsoosrageblade',
+    'jeweledgauntlet','rabadonsdeathcap','spearofshojin','voidstaff',
+    'bluebuff','krakensfury','giantslayer','strikersflail',
+    'morellonomicon','nashorstooth','handofjustice','titansresolve'
+  ];
+  const tankCount = tankItems.filter(x=>ids.includes(x)).length;
+  const carryCount = carryItems.filter(x=>ids.includes(x)).length;
+  if(tankCount >= 2 && tankCount > carryCount)return 'tank';
+  if(carryCount >= 2 && carryCount > tankCount)return 'carry';
+  return 'flex';
+}
+
+function noxuSlugPart(value) {
+  let text = friendlyId(value).toLowerCase();
+  text = text.replace(/\b(indie|superstartrait|unique trait)\b/g, ' ');
+  text = text.replace(/\bksante\b/g, 'k-sante');
+  text = text.replace(/\bdr mundo\b/g, 'dr-mundo');
+  text = text.replace(/\bmiss fortune\b/g, 'miss-fortune');
+  text = text.replace(/\brenata glasc\b/g, 'renata-glasc');
+  return text.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+const NOXU_GUIDE_OVERRIDES = {
+  '431000': 'juggernaut-ashe-lulu',
+  '431005': 'bodyguard-jax-seraphine'
+};
+
+function getNoxuGuideUrl(comp) {
+  const override = NOXU_GUIDE_OVERRIDES[String(comp.id)];
+  if (override) return 'https://noxutft.com/tft-comps/' + override;
+
+  const traitTag = (comp.name_tags || []).find(x=>x.type === 'trait');
+  const unitTag = (comp.name_tags || []).find(x=>x.type === 'unit');
+  const builds = [...(comp.builds || [])].sort((a,b)=>(b.games||0)-(a.games||0));
+  const carryBuilds = builds.filter(x=>buildRoleKey(x.items) === 'carry');
+
+  const primary = unitTag?.name || carryBuilds[0]?.champion || builds[0]?.champion;
+  const secondary = carryBuilds.find(x=>x.champion !== primary)?.champion ||
+    builds.find(x=>x.champion !== primary)?.champion;
+  const trait = traitTag?.name || (comp.traits || [])[0];
+
+  const parts = [trait, primary, secondary].filter(Boolean).map(noxuSlugPart).filter(Boolean);
+  if (parts.length >= 2) {
+    return 'https://noxutft.com/tft-comps/' + parts.join('-');
+  }
+  return 'https://noxutft.com/tft-comps';
+}
+
+function makeItemPill(itemId) {
+  const pill = document.createElement('span');
+  pill.className = 'item-pill';
+  const icon = document.createElement('span');
+  if (!appendIcon(icon, itemAssetMap, itemId, friendlyId(itemId))) {
+    icon.textContent = '◇';
+  }
+  pill.appendChild(icon);
+  const name = document.createElement('span');
+  name.textContent = friendlyId(itemId);
+  pill.appendChild(name);
+  return pill;
+}
+
 function renderDetailAugments(comp) {
   const container = document.getElementById('detailAugments');
   container.innerHTML = '';
@@ -856,11 +985,24 @@ function prepareDetailPage() {
   detailPage = document.createElement('section');
   detailPage.id = 'compDetail';
   detailPage.className = 'hidden';
-
   detailPage.innerHTML = `
     <button class="action" id="backToComps">← BACK TO COMPS</button>
     <h2 id="detailTitle">COMPOSITION GUIDE</h2>
     <div class="status" id="detailStats"></div>
+
+    <div class="panel">
+      <h3>EARLY GAME & FINAL HEX BOARD</h3>
+      <p class="guide-note">Full tactical guide for this composition: early-game opener, level-by-level boards, final board positioning, carry and tank item images, item alternatives, and composition-specific augments. Guide content is supplied by NoxuTFT and may open inside this app or in the full WebView.</p>
+      <div class="guide-actions">
+        <button class="action" id="openNoxuGuide">OPEN FULL GUIDE</button>
+        <a class="action" id="openNoxuLibrary" href="https://noxutft.com/tft-comps">BROWSE ALL GUIDES</a>
+      </div>
+      <p class="guide-note" id="guideMatchNote">Matching the guide to the composition...</p>
+      <div class="guide-frame-wrap">
+        <iframe class="guide-frame" id="noxuGuideFrame" title="TFT early game and final board guide" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="guide-note">NoxuTFT is an independent community guide, not affiliated with Riot Games. Its board positions and early-game suggestions are guide recommendations, not guaranteed winning positions.</p>
+    </div>
 
     <div class="panel">
       <h3>FINAL TEAM</h3>
@@ -883,7 +1025,7 @@ function prepareDetailPage() {
     </div>
 
     <div class="panel">
-      <h3>LEVELING GUIDE</h3>
+      <h3>LEVELING SUMMARY</h3>
       <div id="detailLeveling"></div>
     </div>
   `;
@@ -899,35 +1041,39 @@ function openComposition(comp) {
   document.querySelectorAll('main section').forEach(section => {
     section.classList.add('hidden');
   });
-
   detailPage.classList.remove('hidden');
 
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
+  document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
   document.querySelector('nav button').classList.add('active');
 
-  const tags = (comp.name_tags || [])
-    .map(x => friendlyId(x.name));
-
+  const tags = (comp.name_tags || []).map(x => friendlyId(x.name));
   document.getElementById('detailTitle').textContent =
     tags.length ? tags.join(' / ') : 'Composition ' + comp.id;
 
   document.getElementById('detailStats').textContent =
     'Games: ' + Number(comp.games).toLocaleString() +
-    ' · Average Placement: ' +
-    Number(comp.average_placement).toFixed(2) +
-    ' · Rank and region breakdown unavailable.';
+    ' · Average Placement: ' + Number(comp.average_placement).toFixed(2) +
+    ' · Rank and region breakdown are not provided by this source.';
 
-  addDetailList('detailUnits', comp.units);
-  addDetailList('detailTraits', comp.traits);
+  // Load the matching community guide: it contains opener, level boards and final positioning.
+  const guideUrl = getNoxuGuideUrl(comp);
+  const frame = document.getElementById('noxuGuideFrame');
+  const guideLink = document.getElementById('openNoxuGuide');
+  const matchNote = document.getElementById('guideMatchNote');
+  frame.src = guideUrl;
+  guideLink.onclick = () => { window.location.href = guideUrl; };
+  matchNote.textContent =
+    'Guide match: ' + guideUrl.replace('https://noxutft.com/tft-comps/', '') +
+    '. If this guide does not match the champion list, use BROWSE ALL GUIDES.';
+
+  addDetailList('detailUnits', comp.units, 'champion');
+  addDetailList('detailTraits', comp.traits, 'trait');
 
   const builds = document.getElementById('detailBuilds');
   builds.innerHTML = '';
-
   const buildNote = document.createElement('p');
   buildNote.textContent =
-    'Role labels are estimates based on item types. Item-holder statistics are global, not composition-specific.';
+    'Carry/Tank labels are estimates from the listed item types. Build samples and item-holder statistics are not composition-wide win rates.';
   builds.appendChild(buildNote);
 
   (comp.builds || []).forEach(build => {
@@ -935,54 +1081,48 @@ function openComposition(comp) {
     row.className = 'entry';
     row.style.display = 'block';
 
-    const champion = document.createElement('h3');
+    const championLine = document.createElement('div');
+    championLine.className = 'detail-unit-row';
+    appendIcon(championLine, championAssetMap, build.champion, friendlyId(build.champion));
+    const champion = document.createElement('strong');
     champion.textContent = friendlyId(build.champion);
+    championLine.appendChild(champion);
 
     const role = document.createElement('p');
     role.textContent = inferBuildRole(build.items);
     role.style.color = 'var(--gold)';
 
-    const items = document.createElement('p');
-    items.textContent =
-      'Items: ' + (build.items || []).map(friendlyId).join(' · ');
+    const itemRow = document.createElement('div');
+    itemRow.className = 'detail-item-row';
+    (build.items || []).forEach(id => itemRow.appendChild(makeItemPill(id)));
 
     const stats = document.createElement('p');
     stats.textContent =
       'Build samples: ' + Number(build.games || 0).toLocaleString() +
-      ' · Average Placement: ' +
-      (build.average_placement ?? 'N/A');
+      ' · Average Placement: ' + (build.average_placement ?? 'N/A');
 
     const itemPerformance = document.createElement('div');
     itemPerformance.className = 'entry-desc';
-
     const itemLines = (build.items || []).map(id => {
       const item = metaItemStatsById.get(id);
       if (!item) return '';
-
-      return friendlyId(id) +
-        ': Holder Top 4 ' + item.top4Rate.toFixed(1) + '%' +
-        ' · Avg ' + item.averagePlacement.toFixed(2);
+      return friendlyId(id) + ': Holder Top 4 ' + item.top4Rate.toFixed(1) +
+        '% · Avg ' + item.averagePlacement.toFixed(2);
     }).filter(Boolean);
-
     itemPerformance.textContent = itemLines.length
       ? 'Overall item-holder data: ' + itemLines.join(' | ')
       : 'Overall item-holder statistics not available for these items.';
 
-    row.append(champion, role, items, stats, itemPerformance);
+    row.append(championLine, role, itemRow, stats, itemPerformance);
     builds.appendChild(row);
   });
 
-  if (!(comp.builds || []).length) {
-    builds.textContent = 'No item builds available.';
-  }
+  if (!(comp.builds || []).length) builds.textContent = 'No item builds available.';
 
   renderDetailAugments(comp);
-
-  document.getElementById('detailLeveling').textContent =
-    comp.leveling
-      ? 'MetaTFT leveling recommendation: ' + comp.leveling +
-        '. Detailed stage-by-stage timings and board positioning are not included in the source.'
-      : 'No leveling data available.';
+  document.getElementById('detailLeveling').textContent = comp.leveling
+    ? 'MetaTFT leveling style: ' + comp.leveling + '. The detailed stage timing and boards are shown in the full guide above.'
+    : 'No leveling data available in the MetaTFT dataset. Check the full guide above.';
 }
 
 function backToComps() {
