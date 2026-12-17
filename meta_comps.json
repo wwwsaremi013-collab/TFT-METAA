@@ -4,7 +4,7 @@
   "source_url": "https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100",
   "tft_set": "TFTSet19",
   "queue_id": 1100,
-  "updated_at": "2026-12-17T19:46:40.026000+00:00",
+  "updated_at": "2026-12-17T20:14:54.236000+00:00",
   "rank_scope": "Not provided by source",
   "region_scope": "Not provided by source",
   "overall_games": 1964539,
@@ -163,7 +163,16 @@
           "pick_rate": 0.51536
         }
       ],
-      "augments": [],
+      "augments": [
+        "Trade Sector",
+        "Cooking Pot",
+        "Trade Sector+",
+        "Hold the Line",
+        "Prismatic Ticket",
+        "Rolling For Days",
+        "Advanced Loan",
+        "Boxing Lessons"
+      ],
       "headliners": [],
       "star_units": [
         "DA_Jax19",
@@ -217,7 +226,8 @@
         }
       ],
       "difficulty": -0.032,
-      "augment_source": "unavailable"
+      "augment_source": "NoxuTFT comp guide",
+      "augment_source_url": "https://noxutft.com/tft-comps/bodyguard-jax-seraphine"
     },
     {
       "id": "431010",
