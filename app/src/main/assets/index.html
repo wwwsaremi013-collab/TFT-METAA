@@ -45,12 +45,11 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 .detail-item-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
 .item-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 7px;background:#120b0e;border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text)}
 .item-pill img{width:28px;height:28px;object-fit:contain}
-.guide-frame-wrap{background:#100a0c;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.guide-frame{display:block;width:100%;height:1750px;border:0;background:#100a0c}
+.guide-open-note{background:#120b0e;border:1px solid var(--border);border-radius:8px;padding:14px;color:var(--muted);font-size:12px;line-height:1.6}
 .guide-actions{display:grid;grid-template-columns:1fr;gap:8px}
 .guide-actions a{display:block;text-align:center;text-decoration:none}
 .guide-note{font-size:11px;color:var(--muted);line-height:1.55}
-@media(min-width:700px){.guide-frame{height:1900px}.guide-actions{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.guide-actions{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
@@ -992,16 +991,14 @@ function prepareDetailPage() {
 
     <div class="panel">
       <h3>EARLY GAME & FINAL HEX BOARD</h3>
-      <p class="guide-note">Full tactical guide for this composition: early-game opener, level-by-level boards, final board positioning, carry and tank item images, item alternatives, and composition-specific augments. Guide content is supplied by NoxuTFT and may open inside this app or in the full WebView.</p>
+      <p class="guide-note">Open the matching NoxuTFT guide inside the app to view its Early Game opener, final board, boards by level, carry/tank builds, item alternatives and composition-specific augments. The guide opens as a full page because NoxuTFT blocks embedded frames.</p>
       <div class="guide-actions">
-        <button class="action" id="openNoxuGuide">OPEN FULL GUIDE</button>
+        <button class="action" id="openNoxuGuide">OPEN GUIDE IN APP</button>
         <a class="action" id="openNoxuLibrary" href="https://noxutft.com/tft-comps">BROWSE ALL GUIDES</a>
       </div>
       <p class="guide-note" id="guideMatchNote">Matching the guide to the composition...</p>
-      <div class="guide-frame-wrap">
-        <iframe class="guide-frame" id="noxuGuideFrame" title="TFT early game and final board guide" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-      <p class="guide-note">NoxuTFT is an independent community guide, not affiliated with Riot Games. Its board positions and early-game suggestions are guide recommendations, not guaranteed winning positions.</p>
+      <div class="guide-open-note">The complete guide will open in this app's browser view. Use your Android Back button to return to the composition details.</div>
+      <p class="guide-note">NoxuTFT is an independent community source, not affiliated with Riot Games. Its board positions and early-game suggestions are based on recorded games, not guaranteed winning positions.</p>
     </div>
 
     <div class="panel">
@@ -1057,10 +1054,8 @@ function openComposition(comp) {
 
   // Load the matching community guide: it contains opener, level boards and final positioning.
   const guideUrl = getNoxuGuideUrl(comp);
-  const frame = document.getElementById('noxuGuideFrame');
   const guideLink = document.getElementById('openNoxuGuide');
   const matchNote = document.getElementById('guideMatchNote');
-  frame.src = guideUrl;
   guideLink.onclick = () => { window.location.href = guideUrl; };
   matchNote.textContent =
     'Guide match: ' + guideUrl.replace('https://noxutft.com/tft-comps/', '') +
