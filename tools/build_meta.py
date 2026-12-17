@@ -1,5 +1,6 @@
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 import re
 import html
@@ -156,7 +157,7 @@ def fetch_noxu_catalog():
 
 def parse_noxu_augments(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(request, timeout=10) as response:
         page = response.read().decode("utf-8", "ignore")
     heading = re.search(r"Augments to look for", page, re.I)
     if not heading:
@@ -220,10 +221,12 @@ def fetch_noxu_augments(comp):
 
 def enrich_composition_augments(compositions):
     enriched = 0
-    for comp in compositions:
-        if comp.get("augments"):
-            continue
-        augments, source_url = fetch_noxu_augments(comp)
+    pending = [comp for comp in compositions if not comp.get("augments")]
+    # Load the index once, then fetch matched guides concurrently to keep CI fast.
+    fetch_noxu_catalog()
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        results = list(executor.map(fetch_noxu_augments, pending))
+    for comp, (augments, source_url) in zip(pending, results):
         if augments:
             comp["augments"] = augments
             comp["augment_source"] = "NoxuTFT comp guide"
