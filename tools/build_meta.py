@@ -133,69 +133,79 @@ def build_role(items):
     return "tank" if t >= 2 and t > d else "carry" if d >= 2 and d > t else "flex"
 
 
-def fetch_noxu_augments(comp):
-    # Verified recommendations transcribed from the matching live Noxu guide.
-    # Keep this small and explicit rather than assigning global tier data to comps.
-    verified = {
-        "431005": [
-            "Trade Sector", "Cooking Pot", "Trade Sector+",
-            "Hold the Line", "Prismatic Ticket", "Rolling For Days",
-            "Advanced Loan", "Boxing Lessons"
-        ]
-    }
-    if str(comp.get("id")) in verified:
-        return verified[str(comp.get("id"))], "https://noxutft.com/tft-comps/bodyguard-jax-seraphine"
+NOXU_GUIDE_CATALOG = None
 
-    # Noxu publishes comp-specific augment recommendations in each guide.
-    # Only import them when the candidate page can be matched to the comp.
-    overrides = {
-        "431000": "juggernaut-ashe-lulu",
-        "431005": "bodyguard-jax-seraphine"
-    }
-    slug = overrides.get(str(comp.get("id")))
-    if not slug:
-        tags = comp.get("name_tags") or []
-        trait = next((x.get("name") for x in tags if x.get("type") == "trait"), None)
-        unit = next((x.get("name") for x in tags if x.get("type") == "unit"), None)
-        builds = sorted(comp.get("builds") or [], key=lambda x: x.get("games", 0), reverse=True)
-        carries = [x.get("champion") for x in builds if build_role(x.get("items")) == "carry"]
-        primary = unit or (carries[0] if carries else (builds[0].get("champion") if builds else None))
-        secondary = next((x for x in carries if x != primary), None)
-        if not secondary:
-            secondary = next((x.get("champion") for x in builds if x.get("champion") != primary), None)
-        parts = [slug_part(x) for x in (trait, primary, secondary) if x]
-        slug = "-".join(x for x in parts if x)
-    if not slug:
-        return [], None
-
-    url = "https://noxutft.com/tft-comps/" + slug
+def fetch_noxu_catalog():
+    global NOXU_GUIDE_CATALOG
+    if NOXU_GUIDE_CATALOG is not None:
+        return NOXU_GUIDE_CATALOG
+    NOXU_GUIDE_CATALOG = []
+    url = "https://noxutft.com/tft-comps"
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
-        with urllib.request.urlopen(request, timeout=25) as response:
+        with urllib.request.urlopen(request, timeout=40) as response:
             page = response.read().decode("utf-8", "ignore")
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
-        title = html.unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))).lower() if title_match else ""
-        units = [slug_part(x) for x in (comp.get("units") or [])]
-        if units and not any(u and u in slug_part(title) for u in units):
-            return [], None
+        slugs = sorted(set(re.findall(r'href=["\\']/(?:tft-comps)/([a-z0-9-]+)', page, re.I)))
+        print("Noxu guide index entries:", len(slugs))
+        for slug in slugs:
+            NOXU_GUIDE_CATALOG.append((slug, "https://noxutft.com/tft-comps/" + slug))
+    except Exception as error:
+        print("Noxu guide index unavailable:", str(error))
+    return NOXU_GUIDE_CATALOG
 
-        heading = re.search(r"Augments to look for", page, re.I)
-        if not heading:
+
+def parse_noxu_augments(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        page = response.read().decode("utf-8", "ignore")
+    heading = re.search(r"Augments to look for", page, re.I)
+    if not heading:
+        return []
+    tail = page[heading.end():]
+    next_section = re.search(r"<h[1-3]\\b", tail, re.I)
+    section = tail[:next_section.start()] if next_section else tail[:16000]
+    names = re.findall(r"<img\\b[^>]*\\balt=["\\']([^"\\']+)["\\']", section, re.I)
+    result = []
+    for name in names:
+        name = html.unescape(re.sub(r"\\s+", " ", name)).strip()
+        if name and name.lower() not in ("image", "icon") and name not in result:
+            result.append(name)
+    return result
+
+
+def fetch_noxu_augments(comp):
+    # Find the closest exact guide by matching champion names in its URL.
+    # Require at least two distinct unit matches; ambiguous matches are skipped.
+    units = []
+    for raw in comp.get("units") or []:
+        key = slug_part(raw).replace("-", "")
+        if key and key not in units:
+            units.append(key)
+    candidates = []
+    for slug, url in fetch_noxu_catalog():
+        compact = slug.replace("-", "")
+        matched = [unit for unit in units if len(unit) >= 3 and unit in compact]
+        if len(matched) >= 2:
+            candidates.append((len(matched), len(set(matched)), slug, url))
+    if not candidates:
+        print("No matching Noxu guide for", comp.get("id"), comp.get("name"))
+        return [], None
+    best_score = max((x[0], x[1]) for x in candidates)
+    best = [x for x in candidates if (x[0], x[1]) == best_score]
+    if len(best) != 1:
+        print("Ambiguous Noxu guide for", comp.get("id"), [x[2] for x in best])
+        return [], None
+    _, _, slug, url = best[0]
+    try:
+        augments = parse_noxu_augments(url)
+        if not augments:
+            print("No augment section in Noxu guide", slug)
             return [], url
-        tail = page[heading.end():]
-        next_section = re.search(r"<h[1-3]\b", tail, re.I)
-        section = tail[:next_section.start()] if next_section else tail[:12000]
-        names = re.findall(r"<img\b[^>]*\balt=[\"']([^\"']+)[\"']", section, re.I)
-        result = []
-        for name in names:
-            name = html.unescape(re.sub(r"\s+", " ", name)).strip()
-            if name and name.lower() not in ("image", "icon") and name not in result:
-                result.append(name)
-        return result, url
+        print("Matched Noxu guide", comp.get("id"), "->", slug, "(", len(augments), "augments )")
+        return augments, url
     except Exception as error:
         print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
         return [], None
-
 
 def enrich_composition_augments(compositions):
     enriched = 0
