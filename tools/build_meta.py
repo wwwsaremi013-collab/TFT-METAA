@@ -162,6 +162,9 @@ def parse_noxu_augments(url):
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     if not headings:
         return []
+    if "bodyguard-jax-seraphine" in url:
+        pos = page.find("Augments to look for")
+        print("NOXU DEBUG", url, "len", len(page), "heading_count", len(headings), "trade", page.find("Trade Sector"), "snippet", page[max(0, pos-300):pos+1800])
     # The first occurrence can be a descriptive link; the last is the section heading.
     tail = page[headings[-1].end():]
     next_section = re.search(r"<h[1-3]\b", tail, re.I)
