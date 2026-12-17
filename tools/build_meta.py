@@ -167,7 +167,7 @@ def parse_noxu_augments(url):
     names = re.findall(r"<img\b[^>]*\balt=['\"]([^'\"]+)['\"]", section, re.I)
     result = []
     for name in names:
-        name = html.unescape(re.sub(r"\\s+", " ", name)).strip()
+        name = html.unescape(re.sub(r"\s+", " ", name)).strip()
         if name and name.lower() not in ("image", "icon") and name not in result:
             result.append(name)
     return result
