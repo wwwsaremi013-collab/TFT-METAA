@@ -297,7 +297,7 @@ async function loadGameData() {
 
   } catch(error) {
     console.error(error);
-    status.textContent = 'Game data could not be loaded. Please try again.';
+    status.textContent = 'ERROR: ' + error.message;
     ['championList','itemList','augmentList','traitList'].forEach(id => {
       document.getElementById(id).textContent = 'Data unavailable.';
     });
