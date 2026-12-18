@@ -3,6 +3,8 @@ name: Build TFT Compositions
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
   push:
     paths:
       - 'tools/build_meta.py'
