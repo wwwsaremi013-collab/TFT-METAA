@@ -36,6 +36,7 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Update TFT meta datasets"
+            git pull --rebase origin main
             git push
           fi
 
