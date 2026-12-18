@@ -161,6 +161,13 @@ def parse_noxu_augments(url):
         page = response.read().decode("utf-8", "ignore")
     if url.endswith("bodyguard-jax-seraphine"):
         print("NOXU_DEBUG_LEN", len(page))
+        board_match = re.search(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
+        if board_match:
+            print("NOXU_BOARD_HTML", board_match.group(0)[:12000])
+        for h in re.finditer(r'<h[1-4][^>]*>.*?</h[1-4]>', page, re.I | re.S):
+            heading = re.sub(r"<[^>]+>", " ", h.group(0))
+            if re.search(r"level|board|early|game", heading, re.I):
+                print("NOXU_STAGE_HEADING", re.sub(r"\\s+", " ", heading).strip())
         for pattern in (r"data-[a-z-]+", r"grid-column[^;]{0,80}", r"grid-row[^;]{0,80}", r"level-board", r"board-level", r"hex"):
             hits = list(re.finditer(pattern, page, re.I))
             print("NOXU_DEBUG_PATTERN", pattern, len(hits))
