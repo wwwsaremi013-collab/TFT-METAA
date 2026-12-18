@@ -933,6 +933,8 @@ const VERIFIED_NOXU_GUIDES = {
   '431064': 'https://noxutft.com/tft-comps/ionic-spark-yunara-shyvana'
 };
 function getNoxuGuideUrl(comp) {
+  const guide = String(comp?.noxu_guide_url || '').trim();
+  if (guide.startsWith('https://noxutft.com/tft-comps/')) return guide;
   return VERIFIED_NOXU_GUIDES[String(comp.id)] || '';
 }
 
