@@ -52,9 +52,8 @@ def fetch_optional(name, url):
     except Exception as error:
         print(name + ": unavailable - " + str(error))
 
-        if path.exists():
-            path.unlink()
-
+        # Keep the last known-good dataset. Do not delete it on a temporary
+        # upstream outage; the app can continue serving this cached snapshot.
         return {"status": "unavailable", "error": str(error)}
 
 
