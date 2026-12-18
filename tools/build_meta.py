@@ -315,7 +315,7 @@ def fetch_noxu_augments(comp):
     best = candidates[0]
     if len(candidates) > 1 and candidates[1][:2] == best[:2] and candidates[1][0] == best[0]:
         print("Ambiguous Noxu guide for", comp.get("id"), [x[2] for x in candidates[:3]])
-        return [], None, []
+        return [], None, [], {}
     _, _, slug, url = best
     try:
         augments, board, level_boards = parse_noxu_augments(url)
@@ -326,7 +326,7 @@ def fetch_noxu_augments(comp):
         return augments, url, board, level_boards
     except Exception as error:
         print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
-        return [], None, []
+        return [], None, [], {}
 
 def heuristic_composition_augments(comp):
     # Explicit fallback only when no comp-specific Noxu recommendations exist.
@@ -389,6 +389,8 @@ def enrich_composition_augments(compositions):
                 heuristic += 1
             else:
                 comp["augment_source"] = "unavailable"
+    level_board_count = sum(1 for comp in compositions if comp.get("noxu_level_boards"))
+    print("Compositions with recorded level boards:", level_board_count)
     print("Composition augment recommendations imported from Noxu guides:", enriched)
     print("Heuristic augment suggestions added for compositions without guide data:", heuristic)
 
