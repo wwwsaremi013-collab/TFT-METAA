@@ -392,19 +392,42 @@ function renderRiotList(listId, countId, payload, kind, version) {
   if (!container.children.length) container.textContent = 'No data available.';
 }
 
+
+// Network-first data sync with a local fallback for offline launches.
+async function fetchJsonWithCache(url, cacheKey) {
+  try {
+    const separator = url.includes('?') ? '&' : '?';
+    const response = await fetch(url + separator + 'v=' + Date.now(), {
+      cache: 'no-store'
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+
+    try {
+      localStorage.setItem('tftmeta-cache:' + cacheKey, JSON.stringify(data));
+      localStorage.setItem('tftmeta-cache-time:' + cacheKey, new Date().toISOString());
+    } catch (storageError) {
+      console.warn('Could not save offline cache:', storageError);
+    }
+    return data;
+  } catch (networkError) {
+    const cached = localStorage.getItem('tftmeta-cache:' + cacheKey);
+    if (cached) {
+      console.warn('Using cached data for', cacheKey, networkError);
+      return JSON.parse(cached);
+    }
+    throw networkError;
+  }
+}
+
 async function loadGameData() {
   const status = document.getElementById('dataStatus');
 
   try {
-    const versionResponse = await fetch(
-      'https://ddragon.leagueoflegends.com/api/versions.json'
+    const versions = await fetchJsonWithCache(
+      'https://ddragon.leagueoflegends.com/api/versions.json',
+      'ddragon-versions'
     );
-
-    if (!versionResponse.ok) {
-      throw new Error('Could not load Data Dragon versions');
-    }
-
-    const versions = await versionResponse.json();
     const version = versions[0];
 
     if (!version) throw new Error('No game version found');
@@ -414,11 +437,7 @@ async function loadGameData() {
       version + '/data/en_US/';
 
     async function getFile(file) {
-      const response = await fetch(base + file);
-      if (!response.ok) {
-        throw new Error(file + ' failed: HTTP ' + response.status);
-      }
-      return response.json();
+      return fetchJsonWithCache(base + file, 'ddragon-' + version + '-' + file);
     }
 
     const [champions, items, augments, traits] =
@@ -808,10 +827,7 @@ function renderMetaItemStatsPanel(itemsData) {
 
 async function loadMetaReferenceData() {
   try {
-    const response = await fetch(AUGMENT_TIER_URL + '?v=' + Date.now());
-    if (!response.ok) throw new Error('Augment tier HTTP ' + response.status);
-
-    const data = await response.json();
+    const data = await fetchJsonWithCache(AUGMENT_TIER_URL, 'augment-tiers');
 
     if (
       data.tft_set &&
@@ -840,10 +856,7 @@ async function loadMetaReferenceData() {
   }
 
   try {
-    const response = await fetch(META_ITEMS_URL + '?v=' + Date.now());
-    if (!response.ok) throw new Error('Meta item HTTP ' + response.status);
-
-    const data = await response.json();
+    const data = await fetchJsonWithCache(META_ITEMS_URL, 'meta-items');
     renderMetaItemStatsPanel(data);
 
     if (activeComposition) {
@@ -1224,10 +1237,7 @@ async function loadCompositions() {
   container.textContent = 'Loading compositions...';
 
   try {
-    const response = await fetch(COMPS_URL + '?v=' + Date.now());
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-
-    const data = await response.json();
+    const data = await fetchJsonWithCache(COMPS_URL, 'meta-compositions');
 
     if (!Array.isArray(data.compositions) ||
         !data.compositions.length) {
