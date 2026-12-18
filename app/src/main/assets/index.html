@@ -1007,7 +1007,7 @@ function prepareDetailPage() {
       <h3>LEVEL-BY-LEVEL BOARD · LEVEL 3–10</h3>
       <p class="guide-note">Choose a level to preview that stage. Each level has its own board; units may be added, replaced or repositioned. Unverified stages are clearly marked rather than guessed.</p>
       <div id="levelSelector" class="level-selector" role="group" aria-label="Select player level"></div>
-      <div class="level-summary" id="levelSummary">Select a level from 3 to 10.</div>
+      <div class="level-summary" id="levelSummary">Select a level from 1 to 10.</div>
       <div id="detailBoard" class="hex-board" aria-label="TFT level board"></div>
       <div class="board-legend"><span>Frontline</span><span class="mid-key">Middle</span><span class="back-key">Backline</span></div>
       <div id="levelUnits" class="level-units"></div>
@@ -1056,7 +1056,7 @@ function prepareDetailPage() {
 let selectedCompositionLevel = 10;
 function renderLevelSelector(comp) {
   const selector=document.getElementById('levelSelector'); selector.innerHTML='';
-  for(let level=3;level<=10;level++){
+  for(let level=1;level<=10;level++){
     const button=document.createElement('button'); button.type='button';
     button.className='level-button'+(level===selectedCompositionLevel?' active':'');
     button.textContent='LV '+level; button.setAttribute('aria-pressed',String(level===selectedCompositionLevel));
