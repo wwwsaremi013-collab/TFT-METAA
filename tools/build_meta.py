@@ -160,7 +160,14 @@ def parse_noxu_augments(url):
     with urllib.request.urlopen(request, timeout=20) as response:
         page = response.read().decode("utf-8", "ignore")
 
-    # Noxu's final-board figure records the most common winning-board hexes.
+    # TEMP DEBUG: inspect Noxu's per-level board payload.
+    if "bodyguard-jax-seraphine" in url:
+        print("NOXU_STAGE_DEBUG", "figures=", len(re.findall(r"<figure[^>]*tft-board[^>]*>", page, re.I)), "tft_board=", page.lower().count("tft-board"), "tft_cell=", page.lower().count("tft-cell"), "scripts=", page.lower().count("<script"), "level4=", page.lower().count("lvl 4"), "level5=", page.lower().count("lvl 5"))
+        for match in re.finditer(r"<script[^>]*>(.*?)</script>", page, re.I | re.S):
+            body = match.group(1)
+            if re.search(r"board|level|tft-cell", body, re.I):
+                print("NOXU_STAGE_SCRIPT", re.sub(r"\\s+", " ", body)[:2500])
+    # Noxu's board figures record winning-board hexes.
     board = []
     figures = re.findall(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
     if figures:
