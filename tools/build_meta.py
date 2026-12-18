@@ -163,7 +163,18 @@ def parse_noxu_augments(url):
     # TEMP DEBUG: inspect Noxu's per-level board payload.
     if "bodyguard-jax-seraphine" in url:
         print("NOXU_STAGE_DEBUG", "figures=", len(re.findall(r"<figure[^>]*tft-board[^>]*>", page, re.I)), "tft_board=", page.lower().count("tft-board"), "tft_cell=", page.lower().count("tft-cell"), "scripts=", page.lower().count("<script"), "level4=", page.lower().count("lvl 4"), "level5=", page.lower().count("lvl 5"))
-        marker = re.search(r"The board at every level", page, re.I)
+        lvp_start = page.find('data-lvp-data')
+        if lvp_start >= 0:
+            try:
+                lvp_open = page.find('>', lvp_start) + 1
+                lvp_end = page.find('</script>', lvp_open)
+                payload = json.loads(page[lvp_open:lvp_end])
+                print('NOXU_LVP_KEYS', list(payload.keys()), 'variants', list((payload.get('v') or {}).keys()))
+                for key, value in (payload.get('v') or {}).items():
+                    print('NOXU_LVP_BOARD', key, 'win', value.get('w'), 'avg', value.get('a'), 'games', value.get('g'), 'units', value.get('u'))
+            except Exception as error:
+                print('NOXU_LVP_PARSE_ERROR', str(error))
+        marker = re.search(r'The board at every level', page, re.I)
         if marker:
             print("NOXU_LEVEL_SECTION_HTML", re.sub(r"\\s+", " ", page[marker.start()-1000:marker.start()+12000]))
         for match in re.finditer(r"<script[^>]*>(.*?)</script>", page, re.I | re.S):
