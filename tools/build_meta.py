@@ -160,28 +160,7 @@ def parse_noxu_augments(url):
     with urllib.request.urlopen(request, timeout=20) as response:
         page = response.read().decode("utf-8", "ignore")
 
-    # TEMP DEBUG: inspect Noxu's per-level board payload.
-    if "bodyguard-jax-seraphine" in url:
-        print("NOXU_STAGE_DEBUG", "figures=", len(re.findall(r"<figure[^>]*tft-board[^>]*>", page, re.I)), "tft_board=", page.lower().count("tft-board"), "tft_cell=", page.lower().count("tft-cell"), "scripts=", page.lower().count("<script"), "level4=", page.lower().count("lvl 4"), "level5=", page.lower().count("lvl 5"))
-        lvp_start = page.find('data-lvp-data')
-        if lvp_start >= 0:
-            try:
-                lvp_open = page.find('>', lvp_start) + 1
-                lvp_end = page.find('</script>', lvp_open)
-                payload = json.loads(page[lvp_open:lvp_end])
-                print('NOXU_LVP_KEYS', list(payload.keys()), 'variants', list((payload.get('v') or {}).keys()))
-                for key, value in (payload.get('v') or {}).items():
-                    print('NOXU_LVP_BOARD', key, 'win', value.get('w'), 'avg', value.get('a'), 'games', value.get('g'), 'units', value.get('u'))
-            except Exception as error:
-                print('NOXU_LVP_PARSE_ERROR', str(error))
-        marker = re.search(r'The board at every level', page, re.I)
-        if marker:
-            print("NOXU_LEVEL_SECTION_HTML", re.sub(r"\\s+", " ", page[marker.start()-1000:marker.start()+12000]))
-        for match in re.finditer(r"<script[^>]*>(.*?)</script>", page, re.I | re.S):
-            body = match.group(1)
-            if re.search(r"board|level|tft-cell", body, re.I):
-                print("NOXU_STAGE_SCRIPT", re.sub(r"\\s+", " ", body)[:2500])
-    # Noxu's board figures record winning-board hexes.
+    # Final winning-board positions.
     board = []
     figures = re.findall(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
     if figures:
@@ -204,6 +183,74 @@ def parse_noxu_augments(url):
                 "items": items,
                 "stars": len(re.sub(r"<[^>]+>", "", stars.group(1))) if stars else 1
             })
+
+    # Noxu embeds recorded boards by level in its application/json payload.
+    # Each unit row is [champion_index, row, column, star_code, item_index...].
+    level_boards = {}
+    lvp_start = page.find("data-lvp-data")
+    if lvp_start >= 0:
+        try:
+            lvp_open = page.find(">", lvp_start) + 1
+            lvp_end = page.find("</script>", lvp_open)
+            payload = json.loads(page[lvp_open:lvp_end])
+            champions = payload.get("c") or []
+            items = payload.get("i") or []
+            variants = payload.get("v") or {}
+            grouped = {}
+            for variant_key, variant in variants.items():
+                try:
+                    level = int(float(variant_key))
+                except (TypeError, ValueError):
+                    continue
+                if level < 4 or level > 10:
+                    continue
+                grouped.setdefault(level, []).append((variant_key, variant))
+
+            for level, options in grouped.items():
+                # Prefer the variant with the largest recorded sample.
+                variant_key, variant = max(
+                    options,
+                    key=lambda pair: (
+                        int((pair[1] or {}).get("g") or 0),
+                        1 if pair[0] == str(level) else 0
+                    )
+                )
+                units = []
+                for unit in (variant or {}).get("u") or []:
+                    if len(unit) < 4:
+                        continue
+                    try:
+                        champion_index, row, column, star_code = [int(value) for value in unit[:4]]
+                        champion = champions[champion_index]
+                    except (IndexError, TypeError, ValueError):
+                        continue
+                    if row < 1 or row > 4 or column < 1 or column > 7:
+                        continue
+                    item_ids = []
+                    for item_index in unit[4:]:
+                        try:
+                            item_ids.append(items[int(item_index)][0])
+                        except (IndexError, TypeError, ValueError):
+                            continue
+                    # Noxu's hex rows alternate by half a cell.
+                    x = (column - 1) * 13.333333 + (6.666667 if row % 2 else 0)
+                    y = (4 - row) * 20.1064 + 5.792
+                    units.append({
+                        "champion": champion[0],
+                        "name": champion[1],
+                        "x": round(x, 4),
+                        "y": round(y, 4),
+                        "items": item_ids[:3],
+                        "stars": 3 if star_code == 1 else (2 if star_code == 2 else 1)
+                    })
+                if units:
+                    level_boards[str(level)] = {
+                        "units": units,
+                        "win_rate": (variant or {}).get("w"),
+                        "average_placement": (variant or {}).get("a"),
+                        "games": (variant or {}).get("g"),
+                        "variant": variant_key
+                    }
 
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     result = []
@@ -228,8 +275,7 @@ def parse_noxu_augments(url):
                         result.append(name)
                 if result:
                     break
-    return result, board
-
+    return result, board, level_boards
 
 def fetch_noxu_augments(comp):
     tags = comp.get("name_tags") or []
@@ -264,7 +310,7 @@ def fetch_noxu_augments(comp):
         candidates.append((score, len(matched), slug, url))
     if not candidates:
         print("No confident Noxu guide for", comp.get("id"), comp.get("name"))
-        return [], None, []
+        return [], None, [], {}
     candidates.sort(reverse=True)
     best = candidates[0]
     if len(candidates) > 1 and candidates[1][:2] == best[:2] and candidates[1][0] == best[0]:
@@ -272,12 +318,12 @@ def fetch_noxu_augments(comp):
         return [], None, []
     _, _, slug, url = best
     try:
-        augments, board = parse_noxu_augments(url)
+        augments, board, level_boards = parse_noxu_augments(url)
         if not augments:
             print("No augment section in Noxu guide", slug)
-            return [], url, board
+            return [], url, board, level_boards
         print("Matched Noxu guide", comp.get("id"), "->", slug, "(", len(augments), "augments,", len(board), "board units )")
-        return augments, url, board
+        return augments, url, board, level_boards
     except Exception as error:
         print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
         return [], None, []
@@ -322,9 +368,11 @@ def enrich_composition_augments(compositions):
     fetch_noxu_catalog()
     with ThreadPoolExecutor(max_workers=8) as executor:
         results = list(executor.map(fetch_noxu_augments, pending))
-    for comp, (augments, source_url, board) in zip(pending, results):
+    for comp, (augments, source_url, board, level_boards) in zip(pending, results):
         if board:
             comp["noxu_board"] = board
+        if level_boards:
+            comp["noxu_level_boards"] = level_boards
         if source_url:
             comp["noxu_guide_url"] = source_url
         if augments:
