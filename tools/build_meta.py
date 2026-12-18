@@ -159,6 +159,13 @@ def parse_noxu_augments(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
     with urllib.request.urlopen(request, timeout=10) as response:
         page = response.read().decode("utf-8", "ignore")
+    if url.endswith("bodyguard-jax-seraphine"):
+        print("NOXU_DEBUG_LEN", len(page))
+        for pattern in (r"data-[a-z-]+", r"grid-column[^;]{0,80}", r"grid-row[^;]{0,80}", r"level-board", r"board-level", r"hex"):
+            hits = list(re.finditer(pattern, page, re.I))
+            print("NOXU_DEBUG_PATTERN", pattern, len(hits))
+            for hit in hits[:4]:
+                print("NOXU_DEBUG_SNIP", page[max(0, hit.start()-180):min(len(page), hit.end()+260)].replace("\\n", " ")[:500])
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     result = []
     if headings:
