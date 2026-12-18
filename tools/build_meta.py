@@ -157,52 +157,57 @@ def fetch_noxu_catalog():
 
 def parse_noxu_augments(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 TFT-META/1.0"})
-    with urllib.request.urlopen(request, timeout=10) as response:
+    with urllib.request.urlopen(request, timeout=20) as response:
         page = response.read().decode("utf-8", "ignore")
-    if url.endswith("bodyguard-jax-seraphine"):
-        print("NOXU_DEBUG_LEN", len(page))
-        board_match = re.search(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
-        if board_match:
-            print("NOXU_BOARD_HTML", board_match.group(0)[:12000])
-        for h in re.finditer(r'<h[1-4][^>]*>.*?</h[1-4]>', page, re.I | re.S):
-            heading = re.sub(r"<[^>]+>", " ", h.group(0))
-            if re.search(r"level|board|early|game", heading, re.I):
-                print("NOXU_STAGE_HEADING", re.sub(r"\\s+", " ", heading).strip())
-        for pattern in (r"data-[a-z-]+", r"grid-column[^;]{0,80}", r"grid-row[^;]{0,80}", r"level-board", r"board-level", r"hex"):
-            hits = list(re.finditer(pattern, page, re.I))
-            print("NOXU_DEBUG_PATTERN", pattern, len(hits))
-            for hit in hits[:4]:
-                print("NOXU_DEBUG_SNIP", page[max(0, hit.start()-180):min(len(page), hit.end()+260)].replace("\\n", " ")[:500])
+
+    # Noxu's final-board figure records the most common winning-board hexes.
+    board = []
+    figures = re.findall(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
+    if figures:
+        figure = figures[0]
+        for cell in re.finditer(r'<div class="tft-cell" style="([^"]*)"[^>]*>(.*?)</div>(?=\s*<div class="tft-cell"|\s*</div>\s*</div>)', figure, re.I | re.S):
+            style, body = cell.groups()
+            left = re.search(r'left:\s*([0-9.]+)%', style)
+            top = re.search(r'top:\s*([0-9.]+)%', style)
+            champion = re.search(r'data-tt="champ:([^"]+)"', body, re.I)
+            if not (left and top and champion):
+                continue
+            items = re.findall(r'data-tt="item:([^"]+)"', body, re.I)
+            alt = re.search(r'<img class="tft-hex-img"[^>]*alt="([^"]+)"', body, re.I)
+            stars = re.search(r'class="tft-stars"[^>]*>(.*?)</span>', body, re.I | re.S)
+            board.append({
+                "champion": html.unescape(champion.group(1)),
+                "name": html.unescape(alt.group(1)) if alt else champion.group(1),
+                "x": float(left.group(1)),
+                "y": float(top.group(1)),
+                "items": items,
+                "stars": len(re.sub(r"<[^>]+>", "", stars.group(1))) if stars else 1
+            })
+
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     result = []
     if headings:
         tail = page[headings[-1].end():]
         next_section = re.search(r"<h[1-3]\b", tail, re.I)
         section = tail[:next_section.start()] if next_section else tail[:16000]
-        # Noxu stores each augment's actual name in a nested span inside cmp-aug.
         names = re.findall(r"<span(?:\s[^>]*)?>([^<]+)</span>", section, re.I)
         for name in names:
             name = html.unescape(re.sub(r"\s+", " ", name)).strip()
             if name and name.lower() not in ("image", "icon", "augments chapter") and name not in result:
                 result.append(name)
-    if result:
-        return result
-
-    # Some guides omit the ranked augment section but give comp-specific
-    # late-game examples such as "Augments: ... such as X, Y and Z".
-    late_sections = list(re.finditer(r"Augments:\s*([^<]+)", page, re.I))
-    for late in reversed(late_sections):
-        text = html.unescape(re.sub(r"\s+", " ", late.group(1))).strip()
-        examples = re.search(r"such as\s+(.+?)(?:\.|$)", text, re.I)
-        if examples:
-            names = re.split(r",\s*|\s+and\s+", examples.group(1).strip())
-            for name in names:
-                name = name.strip(" .;")
-                if name and name not in result:
-                    result.append(name)
-            if result:
-                break
-    return result
+    if not result:
+        late_sections = list(re.finditer(r"Augments:\s*([^<]+)", page, re.I))
+        for late in reversed(late_sections):
+            text = html.unescape(re.sub(r"\s+", " ", late.group(1))).strip()
+            examples = re.search(r"such as\s+(.+?)(?:\.|$)", text, re.I)
+            if examples:
+                for name in re.split(r",\s*|\s+and\s+", examples.group(1).strip()):
+                    name = name.strip(" .;")
+                    if name and name not in result:
+                        result.append(name)
+                if result:
+                    break
+    return result, board
 
 
 def fetch_noxu_augments(comp):
@@ -246,15 +251,15 @@ def fetch_noxu_augments(comp):
         return [], None
     _, _, slug, url = best
     try:
-        augments = parse_noxu_augments(url)
+        augments, board = parse_noxu_augments(url)
         if not augments:
             print("No augment section in Noxu guide", slug)
-            return [], url
-        print("Matched Noxu guide", comp.get("id"), "->", slug, "(", len(augments), "augments )")
-        return augments, url
+            return [], url, board
+        print("Matched Noxu guide", comp.get("id"), "->", slug, "(", len(augments), "augments,", len(board), "board units )")
+        return augments, url, board
     except Exception as error:
         print("Noxu augment guide unavailable for", comp.get("id"), slug, str(error))
-        return [], None
+        return [], None, []
 
 def heuristic_composition_augments(comp):
     # Explicit fallback only when no comp-specific Noxu recommendations exist.
@@ -296,7 +301,11 @@ def enrich_composition_augments(compositions):
     fetch_noxu_catalog()
     with ThreadPoolExecutor(max_workers=8) as executor:
         results = list(executor.map(fetch_noxu_augments, pending))
-    for comp, (augments, source_url) in zip(pending, results):
+    for comp, (augments, source_url, board) in zip(pending, results):
+        if board:
+            comp["noxu_board"] = board
+        if source_url:
+            comp["noxu_guide_url"] = source_url
         if augments:
             comp["augments"] = augments
             comp["augment_source"] = "NoxuTFT comp guide"
