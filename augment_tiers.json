@@ -28,14 +28,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_BaronsLair",
-              "type": "augment"
-            },
-            {
-              "id": "DA_PrismaticTicket",
-              "type": "augment"
-            },
-            {
               "id": "DA_TheTraitTree",
               "type": "augment"
             },
@@ -45,10 +37,6 @@
             },
             {
               "id": "DA_RollingForDays",
-              "type": "augment"
-            },
-            {
-              "id": "DA_BranchingOut",
               "type": "augment"
             },
             {
@@ -68,6 +56,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_Renegade19_HighRolling",
+              "type": "augment"
+            },
+            {
               "id": "DA_TwinGuardians",
               "type": "augment"
             },
@@ -81,6 +73,10 @@
             },
             {
               "id": "DA_VIPAccessIIPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PrismaticTicket",
               "type": "augment"
             }
           ],
@@ -107,10 +103,6 @@
             },
             {
               "id": "DA_CaretakersAlly",
-              "type": "augment"
-            },
-            {
-              "id": "DA_LatentForge",
               "type": "augment"
             },
             {
@@ -178,6 +170,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_BranchingOut",
+              "type": "augment"
+            },
+            {
               "id": "DA_StandUnited",
               "type": "augment"
             },
@@ -191,10 +187,6 @@
             },
             {
               "id": "DA_SwordSmith1",
-              "type": "augment"
-            },
-            {
-              "id": "DA_PandorasBench",
               "type": "augment"
             },
             {
@@ -298,10 +290,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_SoloLeveling",
-              "type": "augment"
-            },
-            {
               "id": "DA_SoloPlate",
               "type": "augment"
             },
@@ -311,10 +299,6 @@
             },
             {
               "id": "DA_SpreadingRootsPlus",
-              "type": "augment"
-            },
-            {
-              "id": "DA_KDA19_RunningWild",
               "type": "augment"
             },
             {
@@ -386,14 +370,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_Augment19_Manager_StakeholderMeeting",
-              "type": "augment"
-            },
-            {
-              "id": "DA_Augment19_Manager_StakeholderMeetingLate",
-              "type": "augment"
-            },
-            {
               "id": "DA_WandOverflow",
               "type": "augment"
             },
@@ -442,10 +418,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_OceanSongCrown",
-              "type": "augment"
-            },
-            {
               "id": "DA_OneBuffTwoBuff",
               "type": "augment"
             },
@@ -463,10 +435,6 @@
             },
             {
               "id": "DA_WorththeWaitII",
-              "type": "augment"
-            },
-            {
-              "id": "DA_BonusGift",
               "type": "augment"
             },
             {
@@ -498,15 +466,51 @@
               "type": "augment"
             },
             {
-              "id": "DA_Classical19_CombatAugment",
-              "type": "augment"
-            },
-            {
               "id": "DA_CyberneticUplink_Gold",
               "type": "augment"
             },
             {
-              "id": "DA_Renegade19_HighRolling",
+              "id": "DA_19_IllBeatsCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_ManagementTrack",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ShimmerscaleEssence",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_LightUpTheSky",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TraitLadder",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BaronsLair",
+              "type": "augment"
+            },
+            {
+              "id": "DA_TheTower",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_AimHigh",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_SwiftstrikerCrown",
               "type": "augment"
             }
           ],
@@ -549,10 +553,6 @@
             },
             {
               "id": "DA_Dummify",
-              "type": "augment"
-            },
-            {
-              "id": "DA_ElectrochargeI",
               "type": "augment"
             },
             {
@@ -616,6 +616,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_LatentForge",
+              "type": "augment"
+            },
+            {
               "id": "DA_LoadedDice",
               "type": "augment"
             },
@@ -652,15 +656,7 @@
               "type": "augment"
             },
             {
-              "id": "DA_TheTower",
-              "type": "augment"
-            },
-            {
               "id": "DA_TeamBuilding",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_OceanSongCirclet",
               "type": "augment"
             },
             {
@@ -676,15 +672,19 @@
               "type": "augment"
             },
             {
+              "id": "DA_Augment19_Manager_StakeholderMeeting",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+              "type": "augment"
+            },
+            {
               "id": "DA_ZekesHeraldAugment",
               "type": "augment"
             },
             {
               "id": "DA_ArmorStand",
-              "type": "augment"
-            },
-            {
-              "id": "DA_Glitterbomb19_RerollExe",
               "type": "augment"
             },
             {
@@ -696,6 +696,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_BonusGift",
+              "type": "augment"
+            },
+            {
               "id": "DA_Ascension",
               "type": "augment"
             },
@@ -704,7 +708,7 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_AimHigh",
+              "id": "DA_Classical19_CombatAugment",
               "type": "augment"
             },
             {
@@ -716,7 +720,7 @@
               "type": "augment"
             },
             {
-              "id": "DA_IonicSpark19_LightUpTheSky",
+              "id": "DA_SoloLeveling",
               "type": "augment"
             },
             {
@@ -744,10 +748,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_IonicSpark19_ForeverBurningBrighter",
-              "type": "augment"
-            },
-            {
               "id": "DA_BonusGiftPlus",
               "type": "augment"
             },
@@ -772,11 +772,19 @@
               "type": "augment"
             },
             {
+              "id": "DA_Glitterbomb19_RerollExe",
+              "type": "augment"
+            },
+            {
               "id": "DA_Epoch",
               "type": "augment"
             },
             {
               "id": "DA_BacklineBlueprint",
+              "type": "augment"
+            },
+            {
+              "id": "DA_KDA19_RunningWild",
               "type": "augment"
             },
             {
@@ -960,14 +968,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_BirthdayPresent",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_RenegadeCrown",
-              "type": "augment"
-            },
-            {
               "id": "DA_19_VirtuososCrown",
               "type": "augment"
             },
@@ -1008,6 +1008,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_19_OceanSongCrown",
+              "type": "augment"
+            },
+            {
               "id": "DA_Royalties",
               "type": "augment"
             },
@@ -1041,14 +1045,6 @@
             },
             {
               "id": "DA_PandorasItemsIIPlus",
-              "type": "augment"
-            },
-            {
-              "id": "DA_ShimmerscaleEssence",
-              "type": "augment"
-            },
-            {
-              "id": "DA_URF",
               "type": "augment"
             },
             {
@@ -1088,6 +1084,10 @@
               "type": "augment"
             },
             {
+              "id": "DA_19_IllBeatsCirclet",
+              "type": "augment"
+            },
+            {
               "id": "DA_UrfsGrabBag",
               "type": "augment"
             },
@@ -1120,10 +1120,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_RenegadeCirclet",
-              "type": "augment"
-            },
-            {
               "id": "DA_RadiantRelic",
               "type": "augment"
             },
@@ -1136,15 +1132,7 @@
               "type": "augment"
             },
             {
-              "id": "DA_TraitLadder",
-              "type": "augment"
-            },
-            {
               "id": "DA_Min_Max",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_SwiftstrikerCrown",
               "type": "augment"
             },
             {
@@ -1157,10 +1145,6 @@
             },
             {
               "id": "DA_19_HitmakerCrown",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_IllBeatsCrown",
               "type": "augment"
             },
             {
@@ -1193,14 +1177,6 @@
             },
             {
               "id": "DA_BandOfThieves",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_KDACrown",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_KDACirclet",
               "type": "augment"
             },
             {
@@ -1237,6 +1213,18 @@
             },
             {
               "id": "DA_NoScoutNoPivot",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ElectrochargeI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_PandorasBench",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Sett19_HeroAugment",
               "type": "augment"
             }
           ],
@@ -1318,10 +1306,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_Augment19_Manager_ManagementTrack",
-              "type": "augment"
-            },
-            {
               "id": "DA_Augment19_Manager_ManagementTrackPlus",
               "type": "augment"
             },
@@ -1342,10 +1326,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_IllBeatsCirclet",
-              "type": "augment"
-            },
-            {
               "id": "DA_19_MosherCirclet",
               "type": "augment"
             },
@@ -1363,10 +1343,6 @@
             },
             {
               "id": "DA_19_ArcanistCirclet",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_TrueDamagePrismaticTour",
               "type": "augment"
             },
             {
@@ -1430,19 +1406,39 @@
               "type": "augment"
             },
             {
-              "id": "DA_CursedCrown",
-              "type": "augment"
-            },
-            {
-              "id": "DA_Sett19_HeroAugment",
-              "type": "augment"
-            },
-            {
               "id": "DA_19_HundredPercentChanceOfSlay",
               "type": "augment"
             },
             {
               "id": "DA_StatsOnStats",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDACrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_KDACirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_ForeverBurningBrighter",
+              "type": "augment"
+            },
+            {
+              "id": "DA_URF",
+              "type": "augment"
+            },
+            {
+              "id": "DA_BirthdayPresent",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_OceanSongCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_TrueDamagePrismaticTour",
               "type": "augment"
             }
           ],
@@ -1477,6 +1473,10 @@
             },
             {
               "id": "DA_19_HeartsteelPrismaticTourPlus",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CursedCrown",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-17T11:32:00.307Z",
+    "updated_at": "2026-12-18T06:28:53.920Z",
     "content_id": "dfd85639"
   },
-  "updated": 1797539274362,
+  "updated": 1797580692015,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
