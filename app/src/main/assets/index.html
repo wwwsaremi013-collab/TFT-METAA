@@ -63,6 +63,19 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 .board-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#63303a}
 .board-legend .mid-key:before{background:#45303a}.board-legend .back-key:before{background:#293344}
 .board-disclaimer{font-size:11px;color:#d4b68e;line-height:1.5}
+.level-selector{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0}
+.level-button{padding:10px 2px;border:1px solid var(--border);border-radius:6px;background:#1a1014;color:var(--muted);font-size:11px;font-weight:bold}
+.level-button.active{background:#7c2534;border-color:var(--gold);color:#fff1d5;box-shadow:0 0 10px #9f263655}
+.level-summary{padding:10px;background:#241519;border-left:3px solid var(--gold);font-size:12px;color:#f0d7b6;border-radius:4px}
+.level-unavailable{display:flex;align-items:center;justify-content:center;min-height:120px;padding:20px;border:1px dashed #72515a;border-radius:8px;color:var(--muted);font-size:12px;text-align:center}
+.hex-item-icons{display:flex;gap:1px;justify-content:center;margin-top:1px}
+.hex-item-icons img{width:12px;height:12px;object-fit:contain}
+.level-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.level-unit-card{display:flex;align-items:center;gap:7px;min-width:0;padding:7px;background:#1b1115;border:1px solid var(--border);border-radius:6px}
+.level-unit-card>img{width:34px;height:34px;object-fit:contain}
+.level-unit-info{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:11px}
+@media(max-width:420px){.level-unit-card{padding:5px}.level-unit-card>img{width:28px;height:28px}.level-units{grid-template-columns:1fr}}
+
 .early-list{display:flex;flex-wrap:wrap;gap:7px}
 .early-chip{padding:7px 10px;background:#24171c;border:1px solid var(--border);border-radius:18px;font-size:11px}
 
@@ -914,30 +927,13 @@ function noxuSlugPart(value) {
   return text.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-const NOXU_GUIDE_OVERRIDES = {
-  '431000': 'juggernaut-ashe-lulu',
-  '431005': 'bodyguard-jax-seraphine'
+const VERIFIED_NOXU_GUIDES = {
+  '431000': 'https://noxutft.com/tft-comps/juggernaut-ashe-lulu',
+  '431005': 'https://noxutft.com/tft-comps/bodyguard-jax-seraphine',
+  '431064': 'https://noxutft.com/tft-comps/ionic-spark-yunara-shyvana'
 };
-
 function getNoxuGuideUrl(comp) {
-  const override = NOXU_GUIDE_OVERRIDES[String(comp.id)];
-  if (override) return 'https://noxutft.com/tft-comps/' + override;
-
-  const traitTag = (comp.name_tags || []).find(x=>x.type === 'trait');
-  const unitTag = (comp.name_tags || []).find(x=>x.type === 'unit');
-  const builds = [...(comp.builds || [])].sort((a,b)=>(b.games||0)-(a.games||0));
-  const carryBuilds = builds.filter(x=>buildRoleKey(x.items) === 'carry');
-
-  const primary = unitTag?.name || carryBuilds[0]?.champion || builds[0]?.champion;
-  const secondary = carryBuilds.find(x=>x.champion !== primary)?.champion ||
-    builds.find(x=>x.champion !== primary)?.champion;
-  const trait = traitTag?.name || (comp.traits || [])[0];
-
-  const parts = [trait, primary, secondary].filter(Boolean).map(noxuSlugPart).filter(Boolean);
-  if (parts.length >= 2) {
-    return 'https://noxutft.com/tft-comps/' + parts.join('-');
-  }
-  return 'https://noxutft.com/tft-comps';
+  return VERIFIED_NOXU_GUIDES[String(comp.id)] || '';
 }
 
 function makeItemPill(itemId) {
@@ -1008,12 +1004,14 @@ function prepareDetailPage() {
     <div class="status" id="detailStats"></div>
 
     <div class="panel">
-      <h3>EARLY GAME & FINAL HEX BOARD</h3>
-      <p class="guide-note">The local board below is a role-based visual suggestion generated from the available MetaTFT item builds. It is not an extracted Noxu formation or measured hex win-rate data.</p>
-      <h3>FINAL BOARD · POSITIONING SUGGESTION</h3>
-      <div id="detailBoard" class="hex-board" aria-label="Suggested TFT hex board"></div>
-      <div class="board-legend"><span>Frontline / likely tanks</span><span class="mid-key">Flex / other units</span><span class="back-key">Backline / likely carries</span></div>
-      <p class="board-disclaimer">Positioning is estimated from defensive/offensive item builds. Adjust for enemy threats, hooks, assassins and current combat conditions.</p>
+      <h3>LEVEL-BY-LEVEL BOARD · LEVEL 3–10</h3>
+      <p class="guide-note">Choose a level to preview that stage. Each level has its own board; units may be added, replaced or repositioned. Unverified stages are clearly marked rather than guessed.</p>
+      <div id="levelSelector" class="level-selector" role="group" aria-label="Select player level"></div>
+      <div class="level-summary" id="levelSummary">Select a level from 3 to 10.</div>
+      <div id="detailBoard" class="hex-board" aria-label="TFT level board"></div>
+      <div class="board-legend"><span>Frontline</span><span class="mid-key">Middle</span><span class="back-key">Backline</span></div>
+      <div id="levelUnits" class="level-units"></div>
+      <p class="board-disclaimer" id="levelDisclaimer">Exact per-level positioning and item data will only be shown when a matching source provides it.</p>
       <h3>EARLY GAME</h3>
       <div id="detailEarlyGame" class="early-list"><span class="guide-note">Early-game units are not included in the MetaTFT composition dataset.</span></div>
       <p class="guide-note">Open the matching community guide for its recorded opener, exact board variants by level, item alternatives and detailed leveling stages.</p>
@@ -1055,61 +1053,63 @@ function prepareDetailPage() {
   document.getElementById('backToComps').onclick = backToComps;
 }
 
-function renderSuggestedHexBoard(comp) {
-  const board = document.getElementById('detailBoard');
-  const early = document.getElementById('detailEarlyGame');
-  if (!board || !early) return;
-  board.innerHTML = '';
-  early.innerHTML = '<span class="guide-note">Early-game opener is not supplied in the MetaTFT dataset. Use the full guide for verified opener units.</span>';
-
-  const builds = new Map((comp.builds || []).map(build => [
-    build.champion, buildRoleKey(build.items)
-  ]));
-  const units = (comp.units || []).slice(0, 10);
-  const front = [], middle = [], back = [];
-  units.forEach(unit => {
-    const role = builds.get(unit);
-    if (role === 'tank') front.push(unit);
-    else if (role === 'carry') back.push(unit);
-    else middle.push(unit);
-  });
-
-  const slots = Array(28).fill(null);
-  const place = (list, indexes) => list.forEach((unit, i) => {
-    if (i < indexes.length) slots[indexes[i]] = unit;
-  });
-  place(front, [0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
-  place(middle, [14,15,16,17,18,19,20]);
-  place(back, [21,22,23,24,25,26,27]);
-
-  for (let rowIndex=0; rowIndex<4; rowIndex++) {
-    const row = document.createElement('div');
-    row.className = 'hex-row';
-    for (let col=0; col<7; col++) {
-      const index=rowIndex*7+col;
-      const unit=slots[index];
-      const cell=document.createElement('div');
-      cell.className='hex-cell '+(rowIndex<2?'front':rowIndex===2?'mid':'back')+(unit?'':' hex-empty');
-      if(unit){
-        const icon=document.createElement('div');
-        appendIcon(icon,championAssetMap,unit,friendlyId(unit));
-        if(icon.firstChild)cell.appendChild(icon.firstChild);
-        const label=document.createElement('span');
-        label.textContent=friendlyId(unit);
-        cell.appendChild(label);
-        const role=builds.get(unit);
-        cell.title=friendlyId(unit)+(role==='tank'?' · likely tank':role==='carry'?' · likely carry':' · flex');
-      }else{
-        const label=document.createElement('span');
-        label.textContent='·';
-        cell.appendChild(label);
-      }
-      row.appendChild(cell);
-    }
-    board.appendChild(row);
+let selectedCompositionLevel = 10;
+function renderLevelSelector(comp) {
+  const selector=document.getElementById('levelSelector'); selector.innerHTML='';
+  for(let level=3;level<=10;level++){
+    const button=document.createElement('button'); button.type='button';
+    button.className='level-button'+(level===selectedCompositionLevel?' active':'');
+    button.textContent='LV '+level; button.setAttribute('aria-pressed',String(level===selectedCompositionLevel));
+    button.onclick=()=>{selectedCompositionLevel=level;renderLevelSelector(comp);renderLevelBoard(comp,level);};
+    selector.appendChild(button);
   }
 }
-
+function renderLevelBoard(comp,level) {
+  const board=document.getElementById('detailBoard'), summary=document.getElementById('levelSummary');
+  const unitsPanel=document.getElementById('levelUnits'), disclaimer=document.getElementById('levelDisclaimer');
+  if(!board||!summary||!unitsPanel||!disclaimer)return;
+  board.innerHTML=''; unitsPanel.innerHTML='';
+  if(level!==10){
+    board.classList.add('level-unavailable'); summary.textContent='LEVEL '+level+' · Stage-specific data unavailable';
+    board.textContent='No verified board for this level yet.';
+    unitsPanel.textContent='No sourced roster, substitutions or hex coordinates are available for level '+level+'.';
+    disclaimer.textContent='This stage is intentionally left blank. The app will not invent units, placements or item assignments.';
+    return;
+  }
+  board.classList.remove('level-unavailable');
+  const builds=new Map((comp.builds||[]).map(build=>[build.champion,build]));
+  const units=(comp.units||[]).slice(0,10), front=[],middle=[],back=[];
+  units.forEach(unit=>{const role=buildRoleKey(builds.get(unit)?.items||[]);if(role==='tank')front.push(unit);else if(role==='carry')back.push(unit);else middle.push(unit);});
+  const slots=Array(28).fill(null), place=(list,indexes)=>list.forEach((unit,i)=>{if(i<indexes.length)slots[indexes[i]]=unit;});
+  place(front,[0,1,2,3,4,5,6,7,8,9,10,11,12,13]);place(middle,[14,15,16,17,18,19,20]);place(back,[21,22,23,24,25,26,27]);
+  for(let rowIndex=0;rowIndex<4;rowIndex++){
+    const row=document.createElement('div');row.className='hex-row';
+    for(let col=0;col<7;col++){
+      const index=rowIndex*7+col,unit=slots[index],cell=document.createElement('div');
+      cell.className='hex-cell '+(rowIndex<2?'front':rowIndex===2?'mid':'back')+(unit?'':' hex-empty');
+      if(unit){
+        const build=builds.get(unit),icon=document.createElement('div');appendIcon(icon,championAssetMap,unit,friendlyId(unit));if(icon.firstChild)cell.appendChild(icon.firstChild);
+        const label=document.createElement('span');label.textContent=friendlyId(unit);cell.appendChild(label);
+        const itemIcons=document.createElement('div');itemIcons.className='hex-item-icons';
+        (build?.items||[]).slice(0,3).forEach(id=>{const url=findAsset(itemAssetMap,id);if(url){const img=document.createElement('img');img.src=url;img.alt=friendlyId(id);itemIcons.appendChild(img);}});
+        if(itemIcons.childNodes.length)cell.appendChild(itemIcons);
+        cell.title=friendlyId(unit)+' · '+(build?.items||[]).map(friendlyId).join(', ');
+      }else{const label=document.createElement('span');label.textContent='·';cell.appendChild(label);}
+      row.appendChild(cell);
+    }board.appendChild(row);
+  }
+  summary.textContent='LEVEL 10 · Final roster · '+units.length+' champions';
+  units.forEach(unit=>{
+    const build=builds.get(unit),card=document.createElement('div');card.className='level-unit-card';
+    appendIcon(card,championAssetMap,unit,friendlyId(unit));
+    const info=document.createElement('div');info.className='level-unit-info';
+    const name=document.createElement('strong');name.textContent=friendlyId(unit);
+    const items=document.createElement('div');items.className='entry-desc';
+    items.textContent=(build?.items||[]).length?(build.items||[]).map(friendlyId).join(' · '):'No item build supplied';
+    info.append(name,items);card.appendChild(info);unitsPanel.appendChild(card);
+  });
+  disclaimer.textContent='Preview only: final roster and item builds come from MetaTFT. Hex positions and frontline/carry grouping are visual estimates, not verified Noxu coordinates or measured placement data.';
+}
 function openComposition(comp) {
   activeComposition = comp;
   prepareDetailPage();
@@ -1132,15 +1132,11 @@ function openComposition(comp) {
     ' · Rank and region breakdown are not provided by this source.';
 
   // Load the matching community guide: it contains opener, level boards and final positioning.
-  const guideUrl = getNoxuGuideUrl(comp);
-  const guideLink = document.getElementById('openNoxuGuide');
-  const matchNote = document.getElementById('guideMatchNote');
-  guideLink.onclick = () => { window.location.href = guideUrl; };
-  matchNote.textContent =
-    'Guide match: ' + guideUrl.replace('https://noxutft.com/tft-comps/', '') +
-    '. If this guide does not match the champion list, use BROWSE ALL GUIDES.';
-
-  renderSuggestedHexBoard(comp);
+  const guideUrl=getNoxuGuideUrl(comp),guideLink=document.getElementById('openNoxuGuide');
+  const matchNote=document.getElementById('guideMatchNote');
+  if(guideUrl){guideLink.classList.remove('hidden');guideLink.onclick=()=>{window.location.href=guideUrl;};matchNote.textContent='Verified guide link for this composition.';}
+  else{guideLink.classList.add('hidden');guideLink.onclick=null;matchNote.textContent='No verified matching Noxu guide URL is recorded. Browse the guide library instead.';}
+  selectedCompositionLevel=10;renderLevelSelector(comp);renderLevelBoard(comp,selectedCompositionLevel);
 
   addDetailList('detailUnits', comp.units, 'champion');
   addDetailList('detailTraits', comp.traits, 'trait');
