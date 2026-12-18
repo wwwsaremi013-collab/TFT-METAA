@@ -1009,7 +1009,7 @@ function prepareDetailPage() {
       <h3>LEVEL-BY-LEVEL BOARD · LEVEL 3–10</h3>
       <p class="guide-note">Choose a level to preview that stage. Each level has its own board; units may be added, replaced or repositioned. Unverified stages are clearly marked rather than guessed.</p>
       <div id="levelSelector" class="level-selector" role="group" aria-label="Select player level"></div>
-      <div class="level-summary" id="levelSummary">Select a level from 1 to 10.</div>
+      <div class="level-summary" id="levelSummary">Select a level from 3 to 10.</div>
       <div id="detailBoard" class="hex-board" aria-label="TFT level board"></div>
       <div class="board-legend"><span>Frontline</span><span class="mid-key">Middle</span><span class="back-key">Backline</span></div>
       <div id="levelUnits" class="level-units"></div>
@@ -1058,7 +1058,7 @@ function prepareDetailPage() {
 let selectedCompositionLevel = 10;
 function renderLevelSelector(comp) {
   const selector=document.getElementById('levelSelector'); selector.innerHTML='';
-  for(let level=1;level<=10;level++){
+  for(let level=3;level<=10;level++){
     const button=document.createElement('button'); button.type='button';
     button.className='level-button'+(level===selectedCompositionLevel?' active':'');
     button.textContent='LV '+level; button.setAttribute('aria-pressed',String(level===selectedCompositionLevel));
@@ -1071,13 +1071,22 @@ function renderLevelBoard(comp,level) {
   const unitsPanel=document.getElementById('levelUnits'), disclaimer=document.getElementById('levelDisclaimer');
   if(!board||!summary||!unitsPanel||!disclaimer)return;
   board.innerHTML=''; unitsPanel.innerHTML='';
-  const sourcedBoard=Array.isArray(comp.noxu_board)?comp.noxu_board:[];
-  if(level!==10 || !sourcedBoard.length){
+  const levelData=(comp.noxu_level_boards||{})[String(level)]||null;
+  let sourcedBoard=levelData&&Array.isArray(levelData.units)?levelData.units:[];
+  let isLevelFallback=false;
+  if(!sourcedBoard.length && level===10 && Array.isArray(comp.noxu_board) && comp.noxu_board.length){
+    sourcedBoard=comp.noxu_board; isLevelFallback=true;
+  }
+  if(!sourcedBoard.length){
     board.classList.add('level-unavailable'); board.classList.remove('noxu-positioned');
-    summary.textContent='LEVEL '+level+' · '+(level===10?'Verified board unavailable':'Stage-specific data unavailable');
-    board.textContent=level===10?'No verified board coordinates are available for this composition.':'No verified board for this level yet.';
-    unitsPanel.textContent='The source does not provide a verified roster, substitutions and item assignments for this level.';
-    disclaimer.textContent='No units or positions are invented. The level selector only displays stages for which source data is available.';
+    summary.textContent='LEVEL '+level+' · '+(level===3?'Opening stage · no measured board':'No recorded board for this level');
+    board.textContent=level===3
+      ?'Noxu does not publish a measured level 3 hex board for this composition.'
+      :'No verified level-specific board is available for this composition.';
+    unitsPanel.textContent=level===3
+      ?'The guide may include an opening lineup and level-up timing, but no exact level 3 roster and hex coordinates are recorded.'
+      :'No units or positions are invented; this stage is left blank because the source has no recorded board.';
+    disclaimer.textContent='Recorded Noxu board data is available from level 4 onward when the guide has enough matches.';
     return;
   }
   board.classList.remove('level-unavailable'); board.classList.add('noxu-positioned');
@@ -1097,13 +1106,20 @@ function renderLevelBoard(comp,level) {
     const card=document.createElement('div');card.className='level-unit-card';
     appendIcon(card,championAssetMap,entry.champion,friendlyId(entry.champion));
     const info=document.createElement('div');info.className='level-unit-info';
-    const name=document.createElement('strong');name.textContent=(entry.name||friendlyId(entry.champion))+(Number(entry.stars)>1?' · '+entry.stars+'★':'');
+    const stars=Number(entry.stars)>1?' · '+entry.stars+'★':'';
+    const name=document.createElement('strong');name.textContent=(entry.name||friendlyId(entry.champion))+stars;
     const items=document.createElement('div');items.className='entry-desc';
     items.textContent=(entry.items||[]).length?entry.items.map(friendlyId).join(' · '):'No item assignment shown by source';
     info.append(name,items);card.appendChild(info);unitsPanel.appendChild(card);
   });
-  summary.textContent='LEVEL 10 · Noxu most-common winning-board positions · '+sourcedBoard.length+' champions';
-  disclaimer.textContent='Verified composition-specific board positions and item assignments from the matching Noxu guide. This is the guide’s most-common winning-board layout, not a per-level progression board.';
+  const statParts=[];
+  if(levelData&&Number.isFinite(Number(levelData.win_rate)))statParts.push(Number(levelData.win_rate).toFixed(1)+'% WR');
+  if(levelData&&Number.isFinite(Number(levelData.average_placement)))statParts.push(Number(levelData.average_placement).toFixed(2)+' avg place');
+  if(levelData&&levelData.games)statParts.push(Number(levelData.games).toLocaleString()+' games');
+  summary.textContent='LEVEL '+level+' · '+sourcedBoard.length+' champions'+(statParts.length?' · '+statParts.join(' · '):'');
+  disclaimer.textContent=isLevelFallback
+    ?'Fallback to the guide’s final winning-board layout; no separate level 10 board was recorded.'
+    :'Recorded Noxu board-by-level variant with the largest sample for this level. Positions and item assignments come from the matching composition guide.';
 }
 
 function openComposition(comp) {
