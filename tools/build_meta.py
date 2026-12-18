@@ -251,6 +251,8 @@ def parse_noxu_augments(url):
                         "games": (variant or {}).get("g"),
                         "variant": variant_key
                     }
+        except Exception as error:
+            print("Noxu level-board data parse failed", url, str(error))
 
     headings = list(re.finditer(r"Augments to look for", page, re.I))
     result = []
