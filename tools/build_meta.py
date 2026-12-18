@@ -165,8 +165,8 @@ def parse_noxu_augments(url):
     figures = re.findall(r'<figure class="tft-board".*?</figure>', page, re.I | re.S)
     if figures:
         figure = figures[0]
-        for cell in re.finditer(r'<div class="tft-cell" style="([^"]*)"[^>]*>(.*?)</div>(?=\s*<div class="tft-cell"|\s*</div>\s*</div>)', figure, re.I | re.S):
-            style, body = cell.groups()
+        cells = re.findall(r'<div class="tft-cell" style="([^"]*)"[^>]*>(.*?)(?=<div class="tft-cell"|</div>\s*</div>\s*</div>)', figure, re.I | re.S)
+        for style, body in cells:
             left = re.search(r'left:\s*([0-9.]+)%', style)
             top = re.search(r'top:\s*([0-9.]+)%', style)
             champion = re.search(r'data-tt="champ:([^"]+)"', body, re.I)
@@ -243,12 +243,12 @@ def fetch_noxu_augments(comp):
         candidates.append((score, len(matched), slug, url))
     if not candidates:
         print("No confident Noxu guide for", comp.get("id"), comp.get("name"))
-        return [], None
+        return [], None, []
     candidates.sort(reverse=True)
     best = candidates[0]
     if len(candidates) > 1 and candidates[1][:2] == best[:2] and candidates[1][0] == best[0]:
         print("Ambiguous Noxu guide for", comp.get("id"), [x[2] for x in candidates[:3]])
-        return [], None
+        return [], None, []
     _, _, slug, url = best
     try:
         augments, board = parse_noxu_augments(url)
