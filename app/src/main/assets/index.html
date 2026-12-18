@@ -52,7 +52,7 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 @media(min-width:700px){.guide-actions{grid-template-columns:1fr 1fr}}
 
 .hex-board{display:flex;flex-direction:column;gap:5px;margin:14px auto;max-width:560px}
-.hex-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hex-board.noxu-positioned{display:block;position:relative;aspect-ratio:1.7713;width:100%;max-width:560px;margin:14px auto;overflow:hidden;background:radial-gradient(ellipse at center,#35252b 0%,#1a1218 78%);border:1px solid var(--border);border-radius:8px}.hex-board.noxu-positioned .hex-cell{position:absolute;width:12.6%;height:22.3%;transform:translate(-50%,-50%);padding:1px}.hex-board.noxu-positioned .hex-cell img{width:62%;height:62%}.hex-board.noxu-positioned .hex-cell span{font-size:clamp(6px,1.5vw,9px)}.hex-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .hex-row:nth-child(even){padding-left:7.14%;padding-right:0}
 .hex-cell{min-width:0;aspect-ratio:1/1.12;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#302026;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 1px;text-align:center;overflow:hidden}
 .hex-cell img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 1px 2px #000)}
@@ -1069,47 +1069,41 @@ function renderLevelBoard(comp,level) {
   const unitsPanel=document.getElementById('levelUnits'), disclaimer=document.getElementById('levelDisclaimer');
   if(!board||!summary||!unitsPanel||!disclaimer)return;
   board.innerHTML=''; unitsPanel.innerHTML='';
-  if(level!==10){
-    board.classList.add('level-unavailable'); summary.textContent='LEVEL '+level+' · Stage-specific data unavailable';
-    board.textContent='No verified board for this level yet.';
-    unitsPanel.textContent='No sourced roster, substitutions or hex coordinates are available for level '+level+'.';
-    disclaimer.textContent='This stage is intentionally left blank. The app will not invent units, placements or item assignments.';
+  const sourcedBoard=Array.isArray(comp.noxu_board)?comp.noxu_board:[];
+  if(level!==10 || !sourcedBoard.length){
+    board.classList.add('level-unavailable'); board.classList.remove('noxu-positioned');
+    summary.textContent='LEVEL '+level+' · '+(level===10?'Verified board unavailable':'Stage-specific data unavailable');
+    board.textContent=level===10?'No verified board coordinates are available for this composition.':'No verified board for this level yet.';
+    unitsPanel.textContent='The source does not provide a verified roster, substitutions and item assignments for this level.';
+    disclaimer.textContent='No units or positions are invented. The level selector only displays stages for which source data is available.';
     return;
   }
-  board.classList.remove('level-unavailable');
-  const builds=new Map((comp.builds||[]).map(build=>[build.champion,build]));
-  const units=(comp.units||[]).slice(0,10), front=[],middle=[],back=[];
-  units.forEach(unit=>{const role=buildRoleKey(builds.get(unit)?.items||[]);if(role==='tank')front.push(unit);else if(role==='carry')back.push(unit);else middle.push(unit);});
-  const slots=Array(28).fill(null), place=(list,indexes)=>list.forEach((unit,i)=>{if(i<indexes.length)slots[indexes[i]]=unit;});
-  place(front,[0,1,2,3,4,5,6,7,8,9,10,11,12,13]);place(middle,[14,15,16,17,18,19,20]);place(back,[21,22,23,24,25,26,27]);
-  for(let rowIndex=0;rowIndex<4;rowIndex++){
-    const row=document.createElement('div');row.className='hex-row';
-    for(let col=0;col<7;col++){
-      const index=rowIndex*7+col,unit=slots[index],cell=document.createElement('div');
-      cell.className='hex-cell '+(rowIndex<2?'front':rowIndex===2?'mid':'back')+(unit?'':' hex-empty');
-      if(unit){
-        const build=builds.get(unit),icon=document.createElement('div');appendIcon(icon,championAssetMap,unit,friendlyId(unit));if(icon.firstChild)cell.appendChild(icon.firstChild);
-        const label=document.createElement('span');label.textContent=friendlyId(unit);cell.appendChild(label);
-        const itemIcons=document.createElement('div');itemIcons.className='hex-item-icons';
-        (build?.items||[]).slice(0,3).forEach(id=>{const url=findAsset(itemAssetMap,id);if(url){const img=document.createElement('img');img.src=url;img.alt=friendlyId(id);itemIcons.appendChild(img);}});
-        if(itemIcons.childNodes.length)cell.appendChild(itemIcons);
-        cell.title=friendlyId(unit)+' · '+(build?.items||[]).map(friendlyId).join(', ');
-      }else{const label=document.createElement('span');label.textContent='·';cell.appendChild(label);}
-      row.appendChild(cell);
-    }board.appendChild(row);
-  }
-  summary.textContent='LEVEL 10 · Final roster · '+units.length+' champions';
-  units.forEach(unit=>{
-    const build=builds.get(unit),card=document.createElement('div');card.className='level-unit-card';
-    appendIcon(card,championAssetMap,unit,friendlyId(unit));
+  board.classList.remove('level-unavailable'); board.classList.add('noxu-positioned');
+  sourcedBoard.forEach(entry=>{
+    const cell=document.createElement('div');
+    const y=Number(entry.y)||0;
+    cell.className='hex-cell '+(y<35?'front':y<60?'mid':'back');
+    cell.style.left=Number(entry.x)+'%'; cell.style.top=y+'%';
+    const icon=document.createElement('div');appendIcon(icon,championAssetMap,entry.champion,friendlyId(entry.champion));
+    if(icon.firstChild)cell.appendChild(icon.firstChild);
+    const label=document.createElement('span');label.textContent=entry.name||friendlyId(entry.champion);cell.appendChild(label);
+    const itemIcons=document.createElement('div');itemIcons.className='hex-item-icons';
+    (entry.items||[]).slice(0,3).forEach(id=>{const url=findAsset(itemAssetMap,id);if(url){const img=document.createElement('img');img.src=url;img.alt=friendlyId(id);itemIcons.appendChild(img);}});
+    if(itemIcons.childNodes.length)cell.appendChild(itemIcons);
+    cell.title=(entry.name||friendlyId(entry.champion))+' · '+(entry.items||[]).map(friendlyId).join(', ');
+    board.appendChild(cell);
+    const card=document.createElement('div');card.className='level-unit-card';
+    appendIcon(card,championAssetMap,entry.champion,friendlyId(entry.champion));
     const info=document.createElement('div');info.className='level-unit-info';
-    const name=document.createElement('strong');name.textContent=friendlyId(unit);
+    const name=document.createElement('strong');name.textContent=(entry.name||friendlyId(entry.champion))+(Number(entry.stars)>1?' · '+entry.stars+'★':'');
     const items=document.createElement('div');items.className='entry-desc';
-    items.textContent=(build?.items||[]).length?(build.items||[]).map(friendlyId).join(' · '):'No item build supplied';
+    items.textContent=(entry.items||[]).length?entry.items.map(friendlyId).join(' · '):'No item assignment shown by source';
     info.append(name,items);card.appendChild(info);unitsPanel.appendChild(card);
   });
-  disclaimer.textContent='Preview only: final roster and item builds come from MetaTFT. Hex positions and frontline/carry grouping are visual estimates, not verified Noxu coordinates or measured placement data.';
+  summary.textContent='LEVEL 10 · Noxu most-common winning-board positions · '+sourcedBoard.length+' champions';
+  disclaimer.textContent='Verified composition-specific board positions and item assignments from the matching Noxu guide. This is the guide’s most-common winning-board layout, not a per-level progression board.';
 }
+
 function openComposition(comp) {
   activeComposition = comp;
   prepareDetailPage();
