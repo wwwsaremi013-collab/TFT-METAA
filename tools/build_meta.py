@@ -163,6 +163,9 @@ def parse_noxu_augments(url):
     # TEMP DEBUG: inspect Noxu's per-level board payload.
     if "bodyguard-jax-seraphine" in url:
         print("NOXU_STAGE_DEBUG", "figures=", len(re.findall(r"<figure[^>]*tft-board[^>]*>", page, re.I)), "tft_board=", page.lower().count("tft-board"), "tft_cell=", page.lower().count("tft-cell"), "scripts=", page.lower().count("<script"), "level4=", page.lower().count("lvl 4"), "level5=", page.lower().count("lvl 5"))
+        marker = re.search(r"The board at every level", page, re.I)
+        if marker:
+            print("NOXU_LEVEL_SECTION_HTML", re.sub(r"\\s+", " ", page[marker.start()-1000:marker.start()+12000]))
         for match in re.finditer(r"<script[^>]*>(.*?)</script>", page, re.I | re.S):
             body = match.group(1)
             if re.search(r"board|level|tft-cell", body, re.I):
