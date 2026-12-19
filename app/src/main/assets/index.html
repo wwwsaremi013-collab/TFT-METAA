@@ -45,6 +45,12 @@ footer{text-align:center;padding:25px;color:#806d6b;font-size:10px}
 .detail-item-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
 .item-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 7px;background:#120b0e;border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text)}
 .item-pill img{width:28px;height:28px;object-fit:contain}
+.augment-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.augment-row{display:flex;align-items:center;gap:11px;min-height:58px;padding:7px 10px;background:#120b0e;border:1px solid var(--border);border-radius:7px}
+.augment-row img{width:44px;height:44px;object-fit:contain;flex:0 0 44px;border:1px solid #68404a;border-radius:6px;background:#1b1115}
+.augment-row .augment-fallback{width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;color:var(--gold);font-size:22px}
+.augment-row .augment-label{font-size:13px;font-weight:bold;color:var(--text);line-height:1.35}
+.augment-row .augment-tier{margin-left:auto;color:var(--gold);font-size:10px;font-weight:bold}
 .guide-open-note{background:#120b0e;border:1px solid var(--border);border-radius:8px;padding:14px;color:var(--muted);font-size:12px;line-height:1.6}
 .guide-actions{display:grid;grid-template-columns:1fr;gap:8px}
 .guide-actions a{display:block;text-align:center;text-decoration:none}
@@ -969,24 +975,47 @@ function renderDetailAugments(comp) {
   const container = document.getElementById('detailAugments');
   container.innerHTML = '';
 
+  function addAugmentRow(list, id, tier) {
+    const row = document.createElement('div');
+    row.className = 'augment-row';
+    const icon = document.createElement('span');
+    if (!appendIcon(icon, augmentAssetMap, id, friendlyId(id))) {
+      icon.className = 'augment-fallback';
+      icon.textContent = '✦';
+    }
+    row.appendChild(icon);
+    const label = document.createElement('span');
+    label.className = 'augment-label';
+    label.textContent = friendlyId(id);
+    row.appendChild(label);
+    if (tier) {
+      const badge = document.createElement('span');
+      badge.className = 'augment-tier';
+      badge.textContent = 'TIER ' + tier;
+      row.appendChild(badge);
+    }
+    row.title = friendlyId(id);
+    list.appendChild(row);
+  }
+
   if (comp.augments && comp.augments.length) {
     const specific = document.createElement('p');
-    specific.textContent =
-      (comp.augment_source === 'heuristic'
-        ? 'Heuristic suggestions (not measured comp-specific stats): '
-        : 'Composition-specific source suggestions (NoxuTFT): ') +
-      comp.augments.map(friendlyId).join(', ');
+    specific.textContent = comp.augment_source === 'heuristic'
+      ? 'Heuristic suggestions (not measured comp-specific stats):'
+      : 'Composition-specific source suggestions (NoxuTFT):';
     container.appendChild(specific);
+    const specificList = document.createElement('div');
+    specificList.className = 'augment-list';
+    comp.augments.forEach(id => addAugmentRow(specificList, id));
+    container.appendChild(specificList);
   } else {
     const missing = document.createElement('p');
-    missing.textContent =
-      'Composition-specific augment usage is not provided by this source.';
+    missing.textContent = 'Composition-specific augment usage is not provided by this source.';
     container.appendChild(missing);
   }
 
   const note = document.createElement('p');
-  note.textContent =
-    'General MetaTFT recommendations below. They are not specific to this composition.';
+  note.textContent = 'General MetaTFT recommendations below. They are not specific to this composition.';
   container.appendChild(note);
 
   const bestGroups = augmentTierGroups.filter(group =>
@@ -997,13 +1026,12 @@ function renderDetailAugments(comp) {
     const heading = document.createElement('h3');
     heading.textContent = 'TIER ' + group.label;
     container.appendChild(heading);
-
+    const list = document.createElement('div');
+    list.className = 'augment-list';
     (group.items || []).slice(0, 8).forEach(item => {
-      const row = document.createElement('div');
-      row.className = 'entry';
-      row.textContent = friendlyId(item.id);
-      container.appendChild(row);
+      addAugmentRow(list, item.id, group.label);
     });
+    container.appendChild(list);
   });
 }
 
