@@ -1024,10 +1024,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_Oceansong19_EconAugment",
-              "type": "augment"
-            },
-            {
               "id": "DA_19_TrueDamageCrown",
               "type": "augment"
             },
@@ -1431,6 +1427,10 @@
             },
             {
               "id": "DA_Annie19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Oceansong19_EconAugment",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-19T20:35:03.747Z",
+    "updated_at": "2026-12-20T10:48:22.259Z",
     "content_id": "dfd85639"
   },
-  "updated": 1797743274616,
+  "updated": 1797769410012,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
