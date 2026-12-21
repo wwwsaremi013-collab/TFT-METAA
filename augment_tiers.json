@@ -1052,10 +1052,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_MosherCrown",
-              "type": "augment"
-            },
-            {
               "id": "DA_LivingForge",
               "type": "augment"
             },
@@ -1431,6 +1427,10 @@
             },
             {
               "id": "DA_Oceansong19_EconAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_MosherCrown",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-20T10:48:22.259Z",
+    "updated_at": "2026-12-21T12:42:27.557Z",
     "content_id": "dfd85639"
   },
-  "updated": 1797831825754,
+  "updated": 1797867046868,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
