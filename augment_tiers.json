@@ -350,10 +350,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_StarOfTheShow",
-              "type": "augment"
-            },
-            {
               "id": "DA_NestingAnvilsPlus",
               "type": "augment"
             },
@@ -491,6 +487,10 @@
             },
             {
               "id": "DA_MadScience",
+              "type": "augment"
+            },
+            {
+              "id": "DA_SubmitToThePit",
               "type": "augment"
             }
           ],
@@ -669,10 +669,6 @@
             },
             {
               "id": "DA_ZZRotAugment",
-              "type": "augment"
-            },
-            {
-              "id": "DA_SubmitToThePit",
               "type": "augment"
             },
             {
@@ -1157,6 +1153,10 @@
             },
             {
               "id": "DA_KickStart",
+              "type": "augment"
+            },
+            {
+              "id": "DA_StarOfTheShow",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-21T12:42:27.557Z",
+    "updated_at": "2026-12-23T13:05:26.323Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798005953452,
+  "updated": 1798033988860,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
