@@ -82,6 +82,10 @@
             {
               "id": "DA_BronzeForLifeII",
               "type": "augment"
+            },
+            {
+              "id": "DA_TheTower",
+              "type": "augment"
             }
           ],
           "label": "S",
@@ -438,10 +442,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_TheTower",
-              "type": "augment"
-            },
-            {
               "id": "DA_19_AimHigh",
               "type": "augment"
             },
@@ -492,6 +492,10 @@
             {
               "id": "DA_SubmitToThePit",
               "type": "augment"
+            },
+            {
+              "id": "DA_CapitalGainsI",
+              "type": "augment"
             }
           ],
           "label": "A",
@@ -505,10 +509,6 @@
             },
             {
               "id": "DA_FourFourTime",
-              "type": "augment"
-            },
-            {
-              "id": "DA_CapitalGainsI",
               "type": "augment"
             },
             {
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-23T13:05:26.323Z",
+    "updated_at": "2026-12-23T19:10:21.265Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798033988860,
+  "updated": 1798066836768,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
