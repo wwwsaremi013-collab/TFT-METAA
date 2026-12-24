@@ -90,6 +90,10 @@
             {
               "id": "DA_Renegade19_HighRolling",
               "type": "augment"
+            },
+            {
+              "id": "DA_CheatCode",
+              "type": "augment"
             }
           ],
           "label": "S",
@@ -331,10 +335,6 @@
             },
             {
               "id": "DA_InvestedPlusPlus",
-              "type": "augment"
-            },
-            {
-              "id": "DA_CheatCode",
               "type": "augment"
             },
             {
@@ -1158,6 +1158,10 @@
             {
               "id": "DA_StarOfTheShow",
               "type": "augment"
+            },
+            {
+              "id": "DA_Jazz19_DigOnThis",
+              "type": "augment"
             }
           ],
           "label": "B",
@@ -1415,10 +1419,6 @@
             },
             {
               "id": "DA_DemonVision19_RockAllNite",
-              "type": "augment"
-            },
-            {
-              "id": "DA_Jazz19_DigOnThis",
               "type": "augment"
             },
             {
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-24T11:19:24.728Z",
+    "updated_at": "2026-12-24T21:30:08.281Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798120692571,
+  "updated": 1798153078775,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
