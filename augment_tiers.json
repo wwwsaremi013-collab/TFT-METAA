@@ -64,14 +64,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_RenegadeCrown",
-              "type": "augment"
-            },
-            {
-              "id": "DA_19_RenegadeCirclet",
-              "type": "augment"
-            },
-            {
               "id": "DA_WorldTour",
               "type": "augment"
             },
@@ -495,6 +487,14 @@
             },
             {
               "id": "DA_CapitalGainsI",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_RenegadeCirclet",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-24T21:30:08.281Z",
+    "updated_at": "2026-12-28T21:13:38.227Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798440301799,
+  "updated": 1798497015159,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
