@@ -86,6 +86,14 @@
             {
               "id": "DA_CheatCode",
               "type": "augment"
+            },
+            {
+              "id": "DA_BaronsLair",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ThreeStepsAhead",
+              "type": "augment"
             }
           ],
           "label": "S",
@@ -322,10 +330,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_ThreeStepsAhead",
-              "type": "augment"
-            },
-            {
               "id": "DA_InvestedPlusPlus",
               "type": "augment"
             },
@@ -423,10 +427,6 @@
             },
             {
               "id": "DA_TraitLadder",
-              "type": "augment"
-            },
-            {
-              "id": "DA_BaronsLair",
               "type": "augment"
             },
             {
@@ -1024,10 +1024,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_19_JazzCrown",
-              "type": "augment"
-            },
-            {
               "id": "DA_CheatCodePrismatic",
               "type": "augment"
             },
@@ -1255,6 +1251,10 @@
             },
             {
               "id": "DA_19_SwiftstrikerCirclet",
+              "type": "augment"
+            },
+            {
+              "id": "DA_19_JazzCrown",
               "type": "augment"
             },
             {
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-30T02:35:47.605Z",
+    "updated_at": "2026-12-30T16:58:45.999Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798612618289,
+  "updated": 1798659381992,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
