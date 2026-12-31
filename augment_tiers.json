@@ -1084,10 +1084,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_Lillia19_HeroAugment",
-              "type": "augment"
-            },
-            {
               "id": "DA_Kennen19_HeroAugment",
               "type": "augment"
             },
@@ -1097,10 +1093,6 @@
             },
             {
               "id": "DA_PandorasBench",
-              "type": "augment"
-            },
-            {
-              "id": "DA_Sett19_HeroAugment",
               "type": "augment"
             },
             {
@@ -1431,6 +1423,14 @@
             },
             {
               "id": "DA_19_MosherCrown",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Lillia19_HeroAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_Sett19_HeroAugment",
               "type": "augment"
             }
           ],
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2026-12-30T16:58:45.999Z",
+    "updated_at": "2026-12-30T23:47:28.088Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798659381992,
+  "updated": 1798698607391,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
