@@ -52,10 +52,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_VIPAccessII",
-              "type": "augment"
-            },
-            {
               "id": "DA_VIPAccessIIPlus",
               "type": "augment"
             },
@@ -97,6 +93,10 @@
             },
             {
               "id": "DA_ShimmerscaleEssence",
+              "type": "augment"
+            },
+            {
+              "id": "DA_CheatCodeGold",
               "type": "augment"
             }
           ],
@@ -202,10 +202,6 @@
               "type": "augment"
             },
             {
-              "id": "DA_CheatCodeGold",
-              "type": "augment"
-            },
-            {
               "id": "DA_GlassCannon_Gold",
               "type": "augment"
             },
@@ -223,10 +219,6 @@
             },
             {
               "id": "DA_BoosterPackPlusPlus",
-              "type": "augment"
-            },
-            {
-              "id": "DA_ChaliceOfPowerAugment",
               "type": "augment"
             },
             {
@@ -496,6 +488,18 @@
             {
               "id": "DA_Augment19_Manager_ManagementTrack",
               "type": "augment"
+            },
+            {
+              "id": "DA_ArcaneViktory",
+              "type": "augment"
+            },
+            {
+              "id": "DA_VIPAccessII",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ForgedInStrength",
+              "type": "augment"
             }
           ],
           "label": "A",
@@ -640,15 +644,7 @@
               "type": "augment"
             },
             {
-              "id": "DA_ForgedInStrength",
-              "type": "augment"
-            },
-            {
               "id": "DA_AdvancedLoanPlus",
-              "type": "augment"
-            },
-            {
-              "id": "DA_ArcaneViktory",
               "type": "augment"
             },
             {
@@ -669,6 +665,10 @@
             },
             {
               "id": "DA_ZZRotAugment",
+              "type": "augment"
+            },
+            {
+              "id": "DA_ChaliceOfPowerAugment",
               "type": "augment"
             },
             {
@@ -737,10 +737,6 @@
             },
             {
               "id": "DA_ConstructACompanion",
-              "type": "augment"
-            },
-            {
-              "id": "DA_ElectrochargeII",
               "type": "augment"
             },
             {
@@ -1150,6 +1146,10 @@
             {
               "id": "DA_Jazz19_DigOnThis",
               "type": "augment"
+            },
+            {
+              "id": "DA_IonicSpark19_ForeverBurningBrighter",
+              "type": "augment"
             }
           ],
           "label": "B",
@@ -1318,15 +1318,15 @@
               "type": "augment"
             },
             {
+              "id": "DA_ElectrochargeII",
+              "type": "augment"
+            },
+            {
               "id": "DA_Augment19_Heartsteel_SmallSquad",
               "type": "augment"
             },
             {
               "id": "DA_Glitterbomb19_RerollExe",
-              "type": "augment"
-            },
-            {
-              "id": "DA_IonicSpark19_ForeverBurningBrighter",
               "type": "augment"
             },
             {
@@ -2838,10 +2838,10 @@
       }
     },
     "created_at": "2026-11-24T21:26:40.995Z",
-    "updated_at": "2027-01-01T13:55:56.139Z",
+    "updated_at": "2027-01-01T22:26:42.586Z",
     "content_id": "dfd85639"
   },
-  "updated": 1798833189320,
+  "updated": 1798871341298,
   "tft_set": "TFTSet19",
   "tier_list_set": "TFTSet19",
   "queue_id": 1100
